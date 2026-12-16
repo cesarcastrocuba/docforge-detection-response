@@ -1,0 +1,29 @@
+# Figures the handbook does not give. Each one is illustrative and needs the
+# author's approval before a document uses it (status: proposed -> approved).
+case: ransomware-72-hours
+assumptions:
+  - id: client-profile
+    value: "Quillmere Retail Group as the reference retailer; the remaining on-premises data centre of the enterprise architecture cases' data centre exit; the cyber recovery vault of the security architecture cases, in service since July 2026 after its first full exercise in August; the northern distribution centre as one of the two largest; the warehouse management system upgraded to a new version in early September 2026, after the vault's first exercise"
+    used_in: [case, incident-report, postmortem, ir-playbook, deck]
+    why: "The detection cases reuse the architecture trilogy's enterprise and the security cases' vault; the handbook gives no dates and does not name the distribution centre's rank."
+    status: proposed
+  - id: calendar
+    value: "the incident from Friday 18 September 2026 (local times CEST, UTC+2; hours counted from the declaration at 23:45); the contractor sign-in at 22:05; the correction published on Monday 21 September at 09:30; the NIS2 notification on Monday at 18:00; customers notified on Wednesday 23 September; the NIS2 final report on 16 October; the incident closed on 22 October; the review of the statement on 2 October and its postmortem on 9 October; the incident report on 23 October; the board deck on 30 October; playbook PB-01 1.0.0 on 23 August 2024 with the incident response plan, 1.1.0 on 14 March 2025 after the executive exercise and 2.0.0 on 6 November 2026"
+    used_in: [case, incident-report, postmortem, ir-playbook, deck]
+    why: "The handbook gives a Friday, clock times on the night and hours from the start, not dates."
+    status: proposed
+  - id: incident-details
+    value: "the incident number INC-2026-039; the contractor account protected by a password alone on the legacy remote access service; the jump servers on the automatic isolation exception list with the backup servers; about 41 GB actually transferred against the 300 GB claimed; the time and scope of the correction; the root cause conditions beyond those the handbook names; corrective actions CA-01 to CA-10 with owners and dates; the customer and staff contact volumes"
+    used_in: [incident-report, deck]
+    why: "The handbook gives the entry, the path, the encryption, the 72-hour timeline, costs and two follow-ups, not the full analysis."
+    status: proposed
+  - id: statement-review
+    value: "the statement review's incident number COM-2026-007; the drafting and approval chain on the night (communications lead drafting from the ransomware template at hour 6, legal review at hour 9, the crisis lead approving at hour 10 without the forensic lead); the fact sheet at hour 10 saying the data taken was unknown; the actions CO-01 to CO-08; customer service call volumes"
+    used_in: [postmortem, deck]
+    why: "The handbook gives the phrase, its origin in late legal review, the discovery at hour 50 and the new approval rule, not the review."
+    status: proposed
+  - id: playbook
+    value: "playbook number PB-01, its versions and its 20 steps, owners, decisions and target times; the jump server removed from the isolation exception list; the statement gate; the shift plan within six hours"
+    used_in: [ir-playbook]
+    why: "The handbook describes the playbook's shape and the changes after the incident, not its steps."
+    status: proposed

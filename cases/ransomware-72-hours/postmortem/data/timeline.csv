@@ -1,0 +1,16 @@
+time,event,source
+2026-09-19T00:40:00+02:00,The crisis team convenes in the out-of-band tenant; the communications lead is asked for a holding statement,Crisis decision log
+2026-09-19T03:45:00+02:00,"Fact sheet version 2: data claimed 300 GB, contents unknown; the file servers hold employee data",Fact sheet
+2026-09-19T05:45:00+02:00,"The communications lead drafts the holding statement from the ransomware template: aware, investigating, experts engaged, updates to follow",Statement drafts
+2026-09-19T08:40:00+02:00,"Legal review adds that no customer data has been affected, reasoning that customer systems run in the cloud and were not reached",Statement drafts
+2026-09-19T09:30:00+02:00,The crisis lead approves the statement; the forensic lead is not in the approval chain,Crisis decision log
+2026-09-19T09:45:00+02:00,The holding statement is published on the website and social channels,Website change log
+2026-09-20T11:45:00+02:00,Samples appear on the adversary's leak site; the prepared statement acknowledges employee data and says customer systems were not affected,Website change log
+2026-09-20T15:45:00+02:00,Regional press covers empty shelves in the north; spokesperson interviews,Media monitoring
+2026-09-21T01:45:00+02:00,"Review of the list of stolen files finds an export of about 18,000 loyalty customers' names and email addresses on a file server",Forensic interim note
+2026-09-21T02:30:00+02:00,The forensic lead tells the incident commander and the communications lead; fact sheet version 6 records the export,Fact sheet
+2026-09-21T06:00:00+02:00,The crisis team decides to correct the statement before the notification to the supervisory authority,Crisis decision log
+2026-09-21T09:30:00+02:00,"The correction is published, approved by the forensic lead for accuracy",Website change log
+2026-09-21T11:45:00+02:00,"The supervisory authority is notified, with an explanation of the hour-10 statement",Notification register
+2026-09-23T10:00:00+02:00,"About 18,000 loyalty customers are notified; customer service has scripts and a volume forecast",Notification register
+2026-10-02T14:00:00+02:00,"Facilitated review of the statement with communications, legal, forensics and the crisis lead",Review record
