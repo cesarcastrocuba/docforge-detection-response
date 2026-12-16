@@ -1,0 +1,34 @@
+# Figures the handbook does not give. Each one is illustrative and needs the
+# author's approval before a document uses it (status: proposed -> approved).
+case: hybrid-soc
+assumptions:
+  - id: client-profile
+    value: "Quillmere Retail Group as the reference retailer, with 180 stores before the acquisition of the 40-store chain, as in the enterprise and security architecture cases"
+    used_in: [case, exercise-plan]
+    why: "The detection cases reuse the architecture trilogy's enterprise; the handbook leaves the retailer unnamed."
+    status: proposed
+  - id: calendar
+    value: "baseline January and February 2024; operating model approved on 26 April 2024; tender in May and June; MDR service from 1 July 2024 with eight weeks of parallel running to 25 August, during which the provider escalates but does not contain; old contract ends on 30 September 2024; playbook PB-04 1.0.0 on 28 June and 1.1.0 on 16 August 2024; the gateway escalation on 8 August 2024; incident response plan published on 23 August 2024; exercise plan on 30 August for the tabletop on 19 September 2024; review presentation on 27 November 2026"
+    used_in: [operating-model, ir-playbook, exercise-plan, deck]
+    why: "The handbook gives durations and order (five months to renewal, a nine-month transition in three phases, the second month, three months to exercise), not dates. Section 23.6 places the catalogue and the team in the first three months and the parallel run in months four to six; the case keeps its order and shifts the months to fit the five-month horizon of Section 2.6."
+    status: proposed
+  - id: transition-figures
+    value: "the operating model uses Section 2.6's estimate for the in-house option (about 11 more analysts, about 0.9 million euros a year); Section 23.6 gives about ten analysts and 1.1 million euros for the same option seen later; the case's operating model also states the seven analysts after two transfers to detection engineering, which follows from nine analysts, four engineers of whom two are transfers, three platform staff and a function of 14"
+    used_in: [operating-model, deck]
+    why: "The two worked examples estimate the in-house option differently; the decision document uses the estimate made at decision time."
+    status: proposed
+  - id: playbook
+    value: "playbook PB-04 for supplier gateway sessions, its 17 steps, owners, decision criteria and target times; the six-hour target for recording the notification decision, set to leave time for a 24-hour NIS2 early warning; the outage exception to suspension; the confirmation of engineer, time and device; the 30-day activity review as a restoration condition; the scoping beyond the reached hosts; the monthly test page on the first Tuesday; the decision to put the incident response policy's delegation in the operating model before the policy was written"
+    used_in: [ir-playbook, operating-model]
+    why: "The handbook describes the escalation failure, its fix and supplier access containment in general; it does not give this playbook."
+    status: proposed
+  - id: exercise
+    value: "the tabletop of 19 September 2024 from 09:30 to 12:30: the scenario details (the night handled under PB-04 at level 3, reused supplier password, 55 minutes before suspension, the attackers' copy of the supplier's remote support tool, local account changes on store servers not yet collected, six more store servers and eight stores, encryption from 09:55, orders 40 percent above a normal Saturday, card data encrypted at the terminal and tokenized), objectives O-1 to O-7 and their criteria, injects I-01 to I-10 and their times, participants, the external facilitator, the ratings and the ten-day report"
+    used_in: [case, exercise-plan]
+    why: "The handbook gives the scenario's outline, its length and its results, not the exercise plan."
+    status: proposed
+  - id: targets
+    value: "the case's targets that significant incidents be mostly found internally and that level 1 be declared within 30 minutes in a tabletop"
+    used_in: [case, exercise-plan]
+    why: "The handbook reports the results (9 of 11 found internally; 95 then 20 minutes to declare) but not the targets set beforehand."
+    status: proposed

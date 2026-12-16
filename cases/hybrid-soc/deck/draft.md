@@ -1,0 +1,236 @@
+---
+title: "Security operations: the hybrid model after its second full year"
+subtitle: "Night containment in about 40 minutes, most incidents found by us, and one lesson about whose logs they are"
+author: "Chief information security officer"
+doc_type: "presentation"
+language: "en"
+template: "modern"
+date: "2026-11-27"
+topic: "Reviewing a hybrid security operations model with an MDR provider"
+variants: [full, condensed]
+---
+
+<!-- layout: title -->
+Kicker: Executive committee review
+# Security operations: the hybrid model after its second full year
+Night containment in about 40 minutes, most incidents found by us, and one lesson about whose logs they are
+
+Note:
+In April 2024 this committee approved a hybrid model: our own team by day, an MDR provider at night with authority set by asset class. The provider's contract comes up for renewal, and the committee asked for a review before it does [@soc-handbook, Section 23.6].
+
+---
+
+<!-- layout: section -->
+# Where we started
+Covered at night on paper only
+
+---
+
+<!-- layout: cards -->
+Kicker: Early 2024
+# Our nights were covered by a mailbox that nobody read until morning
+
+## The notices
+- 312 a year, 41 high
+- About 9 hours to action
+
+## The reach
+- Endpoint only
+- No identity, no cloud
+
+## The result
+- 2 of 8 significant incidents
+- Found by us
+
+Source: [@soc-handbook, Section 23.6]
+
+Note:
+The old provider met its service levels every month, because its contract measured notification, not containment. Six of the eight significant incidents of the year before were reported to us by someone else.
+
+---
+
+<!-- layout: comparison -->
+<!-- condensed: keep -->
+Kicker: April 2024
+# We chose the model that kept business context and the authority to act inside
+
+| Option | Approach | Main drawback |
+| :--- | :--- | :--- |
+| In-house around the clock | About 11 more analysts | 0.9 M euros a year more; a year to hire |
+| Fully managed | MDR does everything | Loses business context |
+| Hybrid with MDR {.highlight} | Our days, engineering and command; MDR nights | Seams to design and exercise |
+
+Source: [@soc-handbook, Section 2.6]
+
+Note:
+The in-house option would have left the nights uncovered through a year of hiring. The fully managed option would have given away the judgment about whether an alert on a warehouse system matters on a Saturday in November.
+
+---
+
+<!-- layout: cards -->
+Kicker: The design
+# The provider acts alone at night only where a wrong action is cheap
+
+## Acts at once
+- Employee laptops and accounts
+- Email and web blocks
+
+## Calls us first
+- Supplier gateway, store servers
+- Warehouses, service accounts
+
+## Never acts
+- Payment systems
+- Payment provider's procedure
+
+Source: [@soc-handbook, Section 2.6]
+
+Note:
+Isolating a laptop by mistake costs one employee an hour. Isolating a store server stops a store's receipts. Those decisions go to our on-call incident commander, who knows the business and can be woken up.
+
+---
+
+<!-- layout: content -->
+<!-- condensed: keep -->
+Kicker: Coverage
+# Every hour has someone who can act, and the riskiest calls stay ours
+
+```diagram
+type: coverage-matrix
+id: fig-deck-hours
+title: "Who can act, by time of day"
+legend: none
+alt: "Coverage matrix with three columns. During internal day shifts on weekdays and at weekends, triage, pre-authorized containment, store and warehouse decisions and detection tuning are fully covered. At night, triage and pre-authorized containment are fully covered by the MDR provider, store and warehouse decisions are partly covered because they need a call to the internal on-call, and detection tuning is not done."
+columns:
+  - {id: weekday, label: "Weekday shifts", items: [{label: Triage, coverage: full}, {label: Laptop and account containment, coverage: full}, {label: Store and warehouse decisions, coverage: full}, {label: Detection tuning, coverage: full}]}
+  - {id: weekend, label: "Weekend shifts", items: [{label: Triage, coverage: full}, {label: Laptop and account containment, coverage: full}, {label: Store and warehouse decisions, coverage: full}, {label: Detection tuning, coverage: full}]}
+  - {id: night, label: "Nights, MDR", items: [{label: Triage, coverage: full}, {label: Laptop and account containment, coverage: full}, {label: Store and warehouse decisions, coverage: partial}, {label: Detection tuning, coverage: none}]}
+```
+
+Source: [@soc-handbook, Section 2.4]
+
+Note:
+Internal shifts run from 7 a.m. to 9 p.m. on weekdays and 9 a.m. to 5 p.m. at weekends. At night, store and warehouse decisions need a call to the on-call incident commander, which is why they show as partial. Detection tuning is a day job by design.
+
+---
+
+<!-- layout: content -->
+Kicker: August 2024
+# In August an alert waited five hours in a mailbox nobody watched
+
+- 2 a.m.: anomalous sign-ins at the supplier gateway
+- The runbook still pointed to the old shared mailbox
+- The on-call was paged at 7 a.m., five hours later
+- Now: paged call, second escalation, monthly test page
+
+Source: [@soc-handbook, Section 2.6]
+
+Note:
+The session was a supplier engineer on a new device, but the gap was real. We also added a joint night exercise with the provider every quarter. The playbook for supplier gateway sessions was rewritten within eight days.
+
+---
+
+<!-- layout: section -->
+# Two years on
+What the model delivered
+
+---
+
+<!-- layout: cards -->
+Kicker: Response
+# At night we now contain in about 40 minutes instead of nine hours
+
+## Night containment
+- About 9 hours before
+- About 40 minutes now
+
+## Escalations
+- 78% justified
+- Target at least 70%
+
+## The team
+- Attrition 3 of 9 before
+- 1 of 14 now
+
+Source: [@soc-handbook, Section 23.6]
+
+Note:
+Night containment here means the provider's pre-authorized action on overnight high-severity alerts. For significant incidents the scorecard counts an incident as contained only when every known access path is removed, which takes longer. The justified-escalation measure keeps the provider from meeting its time targets by escalating everything.
+
+---
+
+<!-- layout: cards -->
+Kicker: Detection
+# We now find most of our significant incidents ourselves
+
+## Found by us
+- 2 of 8 at the baseline
+- 9 of 11 by end of year two
+
+## Validated alerting
+- 9 of 30 techniques emulated
+- 38 of 42 profiled now
+
+## What moved it
+- Detections as our own code
+- Hunting and intelligence inside
+
+Source: [@soc-handbook, Section 23.6]
+
+Note:
+The coverage figures are not the same denominator: the baseline emulated 30 priority techniques, and the threat profile now lists 42. The direction is clear either way. None of this content belongs to a provider; it lives in our own repository.
+
+---
+
+<!-- layout: content -->
+Kicker: Cost
+# Night cover costs 0.25 million euros a year more; the other 0.6 million built our own engineering
+
+- MDR service: 0.4 M a year, against 0.15 M before
+- Five more staff: about 0.6 M a year
+- In-house shifts would have cost more: see the options
+- Transition: about 60 person-days
+
+Source: [@soc-handbook, Section 23.6]
+
+Note:
+The like-for-like comparison is night cover with night cover: 0.25 million a year more for the MDR provider, against the 0.9 million a year more that in-house shifts were estimated at in April 2024. The five staff are the detection engineering and telemetry platform teams, an investment any model would have needed; together the two increases come to about 0.85 million a year.
+
+---
+
+<!-- layout: content -->
+<!-- condensed: keep -->
+Kicker: The lesson
+# We lost 13 months of logs because nobody asked for them back
+
+- The old provider held our firewall and proxy logs
+- Its contract let it delete them 30 days after exit
+- A later investigation needed them; they were gone
+- One question about a web shell has no answer
+
+Source: [@soc-handbook, Section 23.6]
+
+Note:
+When the hunts in the acquired estate found the web shell on the old webshop server, with a dwell time of about seven months, the investigation needed proxy logs from that period to see what the adversary downloaded and from where. Nobody had asked the old provider for an export before it deleted them.
+
+---
+
+<!-- layout: content -->
+Kicker: The proposal
+# Renew the MDR service with its terms tied to the scorecard and our data in our hands
+
+- Service terms tied to the board scorecard measures
+- Our data and detection content, exported before deletion
+- Telemetry lands in our own lake first
+- An export from every provider tested once a year
+
+Source: [@soc-handbook, Section 23.6]
+
+Note:
+Collecting telemetry into our own data lake first means providers receive copies and never hold the only one. The yearly export test proves that an exit would not cost us our history again.
+
+---
+
+<!-- layout: closing -->
+# Keep the hybrid model, and keep our data
+Decision asked: renew the MDR service on scorecard terms

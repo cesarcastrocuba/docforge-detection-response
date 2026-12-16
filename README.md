@@ -2,7 +2,7 @@
 
 Worked detection and incident response cases from the *Detection and Incident Response Handbook*, each with the documents a security team writes
 for it, built with [DocForge](https://github.com/cesarcastrocuba/docforge) and its
-Architecture package.
+architecture and security packs.
 
 Every case happens in the handbook's reference retailer, Quillmere Retail Group, the same
 fictitious company as the
@@ -17,3 +17,4 @@ The cases are being written; this table lists each one as it is merged.
 
 | Case | The question | Documents |
 | --- | --- | --- |
+| [A hybrid security operations model](cases/hybrid-soc/case.md) | How can the retailer contain intrusions at any hour without a year of hiring, and prove its incident response plan before peak trading? | Operating model, incident response playbook, exercise plan, presentation |

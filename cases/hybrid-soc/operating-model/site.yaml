@@ -1,0 +1,5 @@
+summary: "The 24-hour operating model chosen after the baseline: internal day shifts, detection engineering and incident command, and an MDR provider at night with authority set by asset class."
+section: "2.6, 23.6"
+shows:
+  - "An Operating Model Canvas with current and target elements from a YAML file"
+  - "A swimlane of who acts on an overnight alert, by asset class"
