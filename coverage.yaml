@@ -5,5 +5,5 @@
 # Each entry leaves this list when a case here uses it.
 pending:
   document_types: [control-matrix, security-requirements, threat-model, disclosure-policy]
-  diagram_types: [attack-tree, dataflow]
+  diagram_types: []
   styles: [outline]

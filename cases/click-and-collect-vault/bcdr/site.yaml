@@ -1,0 +1,5 @@
+summary: "The recovery plan for click and collect from the vault's clean room, rewritten from the times one real Sunday measured and the queue that replayed 4,000 messages."
+section: "15.4, 15.6"
+shows:
+  - "Recovery objectives and the last test generated from a CSV file, with measured and target times"
+  - "A data flow of the service running in the clean room and a swimlane of the checks before any integration"

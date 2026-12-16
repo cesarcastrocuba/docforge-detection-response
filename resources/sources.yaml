@@ -204,3 +204,138 @@ sources:
     publisher: "DocForge detection and incident response examples"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/docforge-detection-response/blob/main/cases/distribution-centre-theft/assumptions.yaml"
+  - id: cnc-handbook
+    title: "Detection and Incident Response Handbook, release v1.0.0"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/releases/tag/v1.0.0"
+  - id: cnc-handbook-2-6
+    title: "Detection and Incident Response Handbook, Section 2.6: Worked Example — Choosing a Hybrid SOC"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch02-security-operations-operating-model.qmd"
+  - id: cnc-handbook-4-3
+    title: "Detection and Incident Response Handbook, Section 4.3: Severity and Classification"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch04-incident-response-readiness.qmd"
+  - id: cnc-handbook-7-2
+    title: "Detection and Incident Response Handbook, Section 7.2: Behavioural Detections"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch07-endpoint-workload-detection.qmd"
+  - id: cnc-handbook-8-3
+    title: "Detection and Incident Response Handbook, Section 8.3: Session and Token Abuse"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch08-identity-threat-detection.qmd"
+  - id: cnc-handbook-9-2
+    title: "Detection and Incident Response Handbook, Section 9.2: Detecting Cloud Attack Paths"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch09-cloud-saas-detection.qmd"
+  - id: cnc-handbook-9-5
+    title: "Detection and Incident Response Handbook, Section 9.5: Response Permissions Across Clouds"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch09-cloud-saas-detection.qmd"
+  - id: cnc-handbook-13-3
+    title: "Detection and Incident Response Handbook, Section 13.3: Human-in-the-Loop and Safety"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch13-automation-orchestration.qmd"
+  - id: cnc-handbook-14-3
+    title: "Detection and Incident Response Handbook, Section 14.3: Endpoint, Memory and Cloud Forensics"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch14-digital-forensics.qmd"
+  - id: cnc-handbook-15-1
+    title: "Detection and Incident Response Handbook, Section 15.1: Containment Strategies"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch15-containment-eradication-recovery.qmd"
+  - id: cnc-handbook-15-4
+    title: "Detection and Incident Response Handbook, Section 15.4: Restoring Services Safely"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch15-containment-eradication-recovery.qmd"
+  - id: cnc-handbook-15-5
+    title: "Detection and Incident Response Handbook, Section 15.5: Verifying Recovery"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch15-containment-eradication-recovery.qmd"
+  - id: cnc-handbook-15-6
+    title: "Detection and Incident Response Handbook, Section 15.6: Worked Example — Restoring Click and Collect from the Recovery Vault"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch15-containment-eradication-recovery.qmd"
+  - id: cnc-handbook-17-1
+    title: "Detection and Incident Response Handbook, Section 17.1: Crisis Structures"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch17-crisis-management-communication.qmd"
+  - id: cnc-handbook-17-2
+    title: "Detection and Incident Response Handbook, Section 17.2: Executive Decisions Under Pressure"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch17-crisis-management-communication.qmd"
+  - id: cnc-handbook-18-2
+    title: "Detection and Incident Response Handbook, Section 18.2: Assessing Significance and Materiality"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch18-regulatory-notification.qmd"
+  - id: cnc-handbook-19-1
+    title: "Detection and Incident Response Handbook, Section 19.1: Blameless Reviews for Security Incidents"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch19-post-incident-learning.qmd"
+  - id: cnc-handbook-19-2
+    title: "Detection and Incident Response Handbook, Section 19.2: Causes and Contributing Factors"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch19-post-incident-learning.qmd"
+  - id: cnc-handbook-19-3
+    title: "Detection and Incident Response Handbook, Section 19.3: Tracking Improvements"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch19-post-incident-learning.qmd"
+  - id: cnc-handbook-8-4
+    title: "Detection and Incident Response Handbook, Section 8.4: Automated Identity Response"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch08-identity-threat-detection.qmd"
+  - id: cnc-handbook-2-5
+    title: "Detection and Incident Response Handbook, Section 2.5: Governance and Service Levels"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch02-security-operations-operating-model.qmd"
+  - id: cnc-gdpr
+    title: "Regulation (EU) 2016/679 (General Data Protection Regulation), Articles 4(12) and 33"
+    publisher: "European Parliament and Council of the European Union"
+    date: "2016-04-27"
+    url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+  - id: cnc-sec-21-6
+    title: "Security Architecture Handbook, Section 21.6: Worked Example — A Cyber Recovery Vault for Important Business Services"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-security-architecture/blob/v1.0.0/manuscript/chapters/ch21-cyber-resilience-architecture.qmd"
+  - id: cnc-sp800-184
+    title: "NIST SP 800-184, Guide for Cybersecurity Event Recovery"
+    publisher: "National Institute of Standards and Technology"
+    date: "2016-12-22"
+    url: "https://csrc.nist.gov/pubs/sp/800/184/final"
+  - id: cnc-iso22301
+    title: "ISO 22301:2019, Security and resilience — Business continuity management systems — Requirements"
+    publisher: "International Organization for Standardization"
+    date: "2019-10-31"
+    url: "https://www.iso.org/standard/75106.html"
+  - id: cnc-attack
+    title: "MITRE ATT&CK Enterprise matrix"
+    publisher: "The MITRE Corporation"
+    date: "2026-12-16"
+    url: "https://attack.mitre.org/"
+  - id: cnc-assumptions
+    title: "Click and collect recovery case: assumptions"
+    publisher: "DocForge detection and incident response examples"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/docforge-detection-response/blob/main/cases/click-and-collect-vault/assumptions.yaml"

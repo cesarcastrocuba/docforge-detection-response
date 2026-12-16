@@ -1,0 +1,36 @@
+time,event,source
+2026-10-03T19:30:00+02:00,Information-stealing malware is installed on a platform engineer's managed laptop with a trojanised command-line utility; EDR records the read of the browser's cookie store as a low-severity event that no rule raises to an alert,Retainer's forensic report
+2026-10-04T04:58:00+02:00,The adversary uses the engineer's stolen cloud console session from a hosting provider's address; the session carries a standing elevated role in the order domain accounts that includes the right to assign roles,Cloud audit log
+2026-10-04T05:06:00+02:00,The adversary creates a user with an access key in another order domain account; a medium-severity rule queues an alert for morning triage,Cloud audit log; alert queue
+2026-10-04T05:14:00+02:00,The adversary creates a second user with an access key in a further order domain account; a second medium-severity alert is queued,Cloud audit log; alert queue
+2026-10-04T05:21:00+02:00,An attempt to delete recovery points in the central backups is denied by an organization policy,Cloud audit log
+2026-10-04T05:27:00+02:00,An attempt to shorten the central backups' retention waits for a second administrator and is never approved,Backup service log
+2026-10-04T05:40:00+02:00,"The database clusters, replicas and in-account snapshots of click and collect are deleted in its three production accounts",Cloud audit log
+2026-10-04T05:52:00+02:00,The mass deletion detection alerts,Alert
+2026-10-04T06:00:00+02:00,"The MDR analyst confirms the alert and pages the on-call incident commander, who acknowledges at 06:04",Paging platform
+2026-10-04T06:10:00+02:00,The MDR analyst disables the engineer's identity provider account and isolates the laptop through EDR under its pre-authorized actions,MDR action log
+2026-10-04T06:20:00+02:00,The console session is revoked and a deny policy is attached to the role; the incident is declared at level 1,Case INC-2026-044
+2026-10-04T06:30:00+02:00,Click and collect is suspended on the storefront; home delivery continues on its own service,Storefront change log
+2026-10-04T06:50:00+02:00,The crisis team convenes under the chief operating officer,Crisis decision log
+2026-10-04T07:10:00+02:00,The forensic lead captures the laptop's memory through EDR and starts the export of the organization's audit logs to the forensic account,Evidence register
+2026-10-04T07:30:00+02:00,"The crisis team compares a restore in the primary cloud, a restore in the vault's clean room and manual operation in stores, and chooses the clean room",Crisis decision log
+2026-10-04T07:50:00+02:00,Two of the four vault custodians approve access; the clean room build starts; stores serve the day's existing collections by looking orders up in the order service,Vault approval record
+2026-10-04T08:40:00+02:00,Scoping from the start of the session finds the two users the adversary created; their keys had not been used; responders disable the keys and attach deny policies,Case INC-2026-044
+2026-10-04T09:55:00+02:00,The clean room is built,Vault deployment log
+2026-10-04T11:40:00+02:00,"The notification decision is recorded: a significant incident under the retailer's NIS2 interpretation because online orders stopped for more than two hours; no GDPR notification, with the assumption and its revision trigger",Notification register
+2026-10-04T12:35:00+02:00,The database is restored from the 02:00 copy after a malware scan and a record-count check against the previous days,Recovery runbook record
+2026-10-04T13:30:00+02:00,The service is deployed in the clean room from vault images and infrastructure code,Vault deployment log
+2026-10-04T15:00:00+02:00,The NIS2 early warning is sent to the national CSIRT,Notification register
+2026-10-04T16:20:00+02:00,"About 1,100 orders placed between 02:00 and the deletion are reconstructed from the storefront's order event stream and checked against payment provider records",Reconciliation report
+2026-10-04T17:00:00+02:00,Internal users test the service in the clean room,Test record
+2026-10-04T17:10:00+02:00,The store picking feed is enabled,Recovery runbook record
+2026-10-04T17:20:00+02:00,"The notification integration is enabled; the restored service sends ""your order is ready"" text messages for about 4,000 orders already collected",Messaging provider log
+2026-10-04T17:45:00+02:00,The notification integration is disabled; the outbox is drained by hand and checked against order status,Recovery runbook record
+2026-10-04T18:15:00+02:00,Payment capture is enabled; notifications are re-enabled from the drained outbox,Recovery runbook record
+2026-10-04T18:30:00+02:00,Click and collect opens in one store region; an apology message goes to the customers who received the wrong text,Storefront change log
+2026-10-04T19:30:00+02:00,Click and collect reopens nationally from the clean room,Storefront change log
+2026-10-11T10:00:00+02:00,The one-week hunt across the order domain and the organization finds no further adversary activity,Hunt report
+2026-10-12T18:00:00+02:00,The retainer's compromise assessment of the organization finds no further persistence,Retainer's report
+2026-10-13T23:00:00+02:00,Click and collect moves back to the primary cloud in a low-traffic window,Change record
+2026-11-04T10:00:00+01:00,The one-month hunt finds no adversary activity,Hunt report
+2026-11-05T16:00:00+01:00,"The incident commander closes the incident: 30 days of heightened monitoring since 5 October, covering the clean room and, from 13 October, the primary accounts, with no adversary activity; business sign-off",Case INC-2026-044

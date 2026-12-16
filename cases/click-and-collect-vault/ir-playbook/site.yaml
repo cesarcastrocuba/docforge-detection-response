@@ -1,0 +1,5 @@
+summary: "The playbook for bulk deletions and backup tampering in cloud accounts, rewritten so that containment is one approval away after a stolen session deleted click and collect's data."
+section: "9.2, 15.6"
+shows:
+  - "Eighteen steps by phase and by owner, generated from a CSV file"
+  - "A sequence from the mass deletion alert to the suspended identity"
