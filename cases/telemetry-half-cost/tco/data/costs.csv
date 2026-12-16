@@ -1,0 +1,32 @@
+scenario,category,item,year,amount,kind
+Renew and add sources,Licence,SIEM licence at about 652 GB a day (renewal price),1,1173600.00,opex
+Renew and add sources,Licence,SIEM licence at about 652 GB a day (renewal price),2,1173600.00,opex
+Renew and add sources,Licence,SIEM licence at about 652 GB a day (renewal price),3,1173600.00,opex
+Renew and add sources,Collection,Observability team's separate collection,1,80000.00,opex
+Renew and add sources,Collection,Observability team's separate collection,2,80000.00,opex
+Renew and add sources,Collection,Observability team's separate collection,3,80000.00,opex
+Renew and add sources,Onboarding,Onboarding the 23 missing source types (30 person-days),1,19500.00,capex
+Change SIEM vendor,Licence,Current SIEM renewed for the migration year,1,1173600.00,opex
+Change SIEM vendor,Licence,New platform licence (assets and compute),1,650000.00,opex
+Change SIEM vendor,Licence,New platform licence (assets and compute),2,650000.00,opex
+Change SIEM vendor,Licence,New platform licence (assets and compute),3,650000.00,opex
+Change SIEM vendor,Migration,Migration of rules and integrations (260 person-days),1,169000.00,capex
+Change SIEM vendor,Migration,Retraining of analysts and engineers,1,40000.00,opex
+Change SIEM vendor,Collection,Observability team's separate collection,1,80000.00,opex
+Change SIEM vendor,Collection,Observability team's separate collection,2,80000.00,opex
+Change SIEM vendor,Collection,Observability team's separate collection,3,80000.00,opex
+Change SIEM vendor,Onboarding,Onboarding the 23 missing source types (30 person-days),1,19500.00,capex
+Pipeline and tiering,Licence,SIEM licence at the 300 GB tier,1,500000.00,opex
+Pipeline and tiering,Licence,SIEM licence at the 300 GB tier,2,500000.00,opex
+Pipeline and tiering,Licence,SIEM licence at the 300 GB tier,3,500000.00,opex
+Pipeline and tiering,Lake,Security data lake storage and queries,1,100000.00,opex
+Pipeline and tiering,Lake,Security data lake storage and queries,2,100000.00,opex
+Pipeline and tiering,Lake,Security data lake storage and queries,3,100000.00,opex
+Pipeline and tiering,Build,Pipeline build and routing (70 person-days),1,45500.00,capex
+Pipeline and tiering,Pipeline,Pipeline infrastructure,1,36000.00,opex
+Pipeline and tiering,Pipeline,Pipeline infrastructure,2,36000.00,opex
+Pipeline and tiering,Pipeline,Pipeline infrastructure,3,36000.00,opex
+Pipeline and tiering,Pipeline,Pipeline operation (0.3 of an engineer),1,27000.00,opex
+Pipeline and tiering,Pipeline,Pipeline operation (0.3 of an engineer),2,27000.00,opex
+Pipeline and tiering,Pipeline,Pipeline operation (0.3 of an engineer),3,27000.00,opex
+Pipeline and tiering,Onboarding,Onboarding the 23 missing source types (30 person-days),1,19500.00,capex

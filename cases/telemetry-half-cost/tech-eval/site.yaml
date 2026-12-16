@@ -1,0 +1,5 @@
+summary: "Why the retailer routed telemetry by value through a pipeline into a SIEM and a data lake rather than dropping sources or changing vendor."
+section: "5.3, 5.6"
+shows:
+  - "A weighted scoring matrix generated from a CSV file"
+  - "Ingest by source class before and after routing, with the treatment of each"

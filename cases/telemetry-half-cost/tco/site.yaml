@@ -1,0 +1,5 @@
+summary: "The three-year cost of renewing as is, changing SIEM vendor, or routing telemetry by value into a SIEM and a data lake."
+section: "5.3, 5.6"
+shows:
+  - "Yearly cost per scenario generated from a CSV file of line items"
+  - "A sensitivity table led by the one price the retailer does not control"

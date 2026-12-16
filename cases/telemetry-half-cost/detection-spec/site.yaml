@@ -1,0 +1,5 @@
+summary: "The beaconing detection that went silent when DNS logs moved to the data lake, rebuilt as a lake query with its data sources declared and checked by the pipeline."
+section: "5.6, 10.2"
+shows:
+  - "A scheduled lake query with declared data sources and ATT&CK tags"
+  - "Validation cases including the routing change that broke the first version"
