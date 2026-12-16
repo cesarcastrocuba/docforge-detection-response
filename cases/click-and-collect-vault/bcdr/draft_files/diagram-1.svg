@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 908.0 425.0" width="908.0pt" height="425.0pt" role="img">
+<title>Diagram</title>
+<desc>Data flow. Customers place orders through the storefront edge. The edge is re-pointed to the click and collect service in the vault's clean room, which writes orders to the restored order database. A restore and reconciliation process loads the database from the vault's copies: the 02:00 database copy and the order events the vault pulls hourly from the storefront. It rebuilds the orders placed after the copy and checks them against the payment provider's records. The service writes outbound messages to the outbound queues; the dispatcher sends them only after the queues are drained and checked against order status.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="232.0" y="20.0" width="656.0" height="286.0" fill="none" stroke="#C0392B" stroke-width="1" stroke-dasharray="5 3"/>
+<line x1="100.0" y1="371.0" x2="100.0" y2="288.0" stroke="#707070" stroke-width="1"/>
+<polygon points="100.0,288.0 104.0,296.0 96.0,296.0" fill="#707070"/>
+<line x1="160.0" y1="238.0" x2="270.0" y2="238.0" stroke="#707070" stroke-width="1"/>
+<polygon points="270.0,238.0 262.0,242.0 262.0,234.0" fill="#707070"/>
+<line x1="390.0" y1="238.0" x2="480.0" y2="238.0" stroke="#707070" stroke-width="1"/>
+<polygon points="480.0,238.0 472.0,242.0 472.0,234.0" fill="#707070"/>
+<line x1="790.0" y1="105.0" x2="790.0" y2="188.0" stroke="#707070" stroke-width="1"/>
+<polygon points="790.0,188.0 786.0,180.0 794.0,180.0" fill="#707070"/>
+<line x1="790.0" y1="371.0" x2="790.0" y2="288.0" stroke="#707070" stroke-width="1"/>
+<polygon points="790.0,288.0 794.0,296.0 786.0,296.0" fill="#707070"/>
+<line x1="730.0" y1="238.0" x2="640.0" y2="238.0" stroke="#707070" stroke-width="1"/>
+<polygon points="640.0,238.0 648.0,234.0 648.0,242.0" fill="#707070"/>
+<line x1="377.3" y1="207.2" x2="533.9" y2="105.0" stroke="#707070" stroke-width="1"/>
+<polygon points="533.9,105.0 529.4,112.7 525.0,106.0" fill="#707070"/>
+<line x1="480.0" y1="88.0" x2="390.0" y2="88.0" stroke="#707070" stroke-width="1"/>
+<polygon points="390.0,88.0 398.0,84.0 398.0,92.0" fill="#707070"/>
+<line x1="270.0" y1="88.0" x2="180.0" y2="88.0" stroke="#707070" stroke-width="1"/>
+<polygon points="180.0,88.0 188.0,84.0 188.0,92.0" fill="#707070"/>
+<rect x="20.0" y="71.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="100.0" y="92.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Messaging provider</text>
+<ellipse cx="330.0" cy="88.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="330.0" y="85.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">3. Outbound</text>
+<text x="330.0" y="99.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">dispatcher</text>
+<path d="M 640.0,71.0 L 480.0,71.0 L 480.0,105.0 L 640.0,105.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="560.0" y="92.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">D2 Outbound queues</text>
+<path d="M 870.0,71.0 L 710.0,71.0 L 710.0,105.0 L 870.0,105.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="790.0" y="92.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">D3 Vault copies</text>
+<ellipse cx="100.0" cy="238.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="100.0" y="235.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">1. Storefront</text>
+<text x="100.0" y="249.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">edge</text>
+<ellipse cx="330.0" cy="238.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="330.0" y="235.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">2. Click and</text>
+<text x="330.0" y="249.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">collect</text>
+<path d="M 640.0,221.0 L 480.0,221.0 L 480.0,255.0 L 640.0,255.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="560.0" y="242.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">D1 Order database</text>
+<ellipse cx="790.0" cy="238.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="790.0" y="235.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">4. Restore</text>
+<text x="790.0" y="249.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">and reconcile</text>
+<rect x="20.0" y="371.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="100.0" y="392.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Customer</text>
+<rect x="710.0" y="371.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="790.0" y="392.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Payment provider</text>
+<rect x="84.8" y="323.5" width="30.4" height="12.0" fill="#FFFFFF"/>
+<text x="100.0" y="332.5" font-size="8.0" text-anchor="middle" fill="#444444">orders</text>
+<rect x="180.8" y="232.0" width="30.4" height="12.0" fill="#FFFFFF"/>
+<text x="196.0" y="241.0" font-size="8.0" text-anchor="middle" fill="#444444">orders</text>
+<rect x="419.8" y="232.0" width="30.4" height="12.0" fill="#FFFFFF"/>
+<text x="435.0" y="241.0" font-size="8.0" text-anchor="middle" fill="#444444">orders</text>
+<rect x="735.2" y="140.5" width="109.6" height="12.0" fill="#FFFFFF"/>
+<text x="790.0" y="149.5" font-size="8.0" text-anchor="middle" fill="#444444">02:00 copy, order events</text>
+<rect x="755.0" y="332.5" width="70.0" height="12.0" fill="#FFFFFF"/>
+<text x="790.0" y="341.5" font-size="8.0" text-anchor="middle" fill="#444444">payment records</text>
+<rect x="656.6" y="222.0" width="56.8" height="32.0" fill="#FFFFFF"/>
+<text x="685.0" y="231.0" font-size="8.0" text-anchor="middle" fill="#444444">restored and</text>
+<text x="685.0" y="241.0" font-size="8.0" text-anchor="middle" fill="#444444">rebuilt</text>
+<text x="685.0" y="251.0" font-size="8.0" text-anchor="middle" fill="#444444">orders</text>
+<rect x="436.0" y="145.1" width="39.2" height="22.0" fill="#FFFFFF"/>
+<text x="455.6" y="154.1" font-size="8.0" text-anchor="middle" fill="#444444">outbound</text>
+<text x="455.6" y="164.1" font-size="8.0" text-anchor="middle" fill="#444444">messages</text>
+<rect x="415.4" y="77.0" width="39.2" height="22.0" fill="#FFFFFF"/>
+<text x="435.0" y="86.0" font-size="8.0" text-anchor="middle" fill="#444444">checked</text>
+<text x="435.0" y="96.0" font-size="8.0" text-anchor="middle" fill="#444444">messages</text>
+<rect x="193.0" y="82.0" width="26.0" height="12.0" fill="#FFFFFF"/>
+<text x="206.0" y="91.0" font-size="8.0" text-anchor="middle" fill="#444444">texts</text>
+<rect x="236.0" y="287.8" width="83.2" height="13.2" fill="#FFFFFF"/>
+<text x="238.0" y="300.0" font-size="9.0" text-anchor="start" fill="#C0392B">Vault clean room</text>
+</g>
+</svg>
