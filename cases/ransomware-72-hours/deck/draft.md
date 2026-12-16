@@ -1,5 +1,5 @@
 ---
-title: "We kept the north supplied and did not pay; our first statement was wrong"
+title: "We kept the north going and did not pay; our first statement was wrong"
 subtitle: "The ransomware crisis of September and what the board is asked to keep funding"
 author: "Chief information security officer"
 doc_type: "presentation"
@@ -12,7 +12,7 @@ variants: [full, condensed]
 
 <!-- layout: title -->
 Kicker: Board
-# We kept the north supplied and did not pay; our first statement was wrong
+# We kept the north going and did not pay; our first statement was wrong
 The ransomware crisis of September and what the board is asked to keep funding
 
 Note:
@@ -103,16 +103,16 @@ Kicker: Entry
 - Jump servers excepted from automatic isolation
 - A customer export left on a file server
 
-Source: [@rw-assumptions]
+Source: [@rw-handbook, Section 17.6]
 
 Note:
-The first two conditions are in the forensic report; the exception list and the export's location complete the root cause in the incident report. With automatic isolation, the jump server would have been cut off at 22:50, forty minutes before encryption.
+The service, the path and the export come from the forensic findings; the exception list is the case's own finding in the incident report. With automatic isolation, the jump server would have been cut off at 22:50, forty minutes before encryption.
 
 ---
 
 <!-- layout: content -->
 Kicker: Hour 10
-# "No customer data has been affected" was added late at night and proved false at hour 50
+# "No customer data has been affected" was added in a night-time review and proved false at hour 50
 
 - The approved template does not say it
 - Added in legal review; nobody checked the facts
@@ -161,7 +161,7 @@ Kicker: Playbook
 # The ransomware playbook will start earlier and say less
 
 - Precursors on hypervisors start it at once
-- Recovery protected before anything else
+- Jump servers isolated like any other server
 - Stolen files checked for personal data from day one
 - Shift plan within six hours
 
@@ -173,15 +173,31 @@ The revised playbook goes to the chief operating officer and the general counsel
 ---
 
 <!-- layout: content -->
+Kicker: Still open
+# Two actions are open and the authority may still ask questions
+
+- File servers searched for customer exports by December
+- Remaining remote access paths reviewed in November
+- The authority has not closed its file
+- The insurance claim is still being assessed
+
+Source: [@rw-assumptions]
+
+Note:
+Neither open action leaves a known path for the same adversary: the legacy service is gone and the jump server path removed. The authority's questions, if any, will focus on the hour-10 statement, which the notification explained.
+
+---
+
+<!-- layout: content -->
 Kicker: What we ask
 # Keep the vault's rehearsal programme funded at its current pace
 
 - The vault is why we did not have to pay
 - Our objective failed on a restore nobody had rehearsed
-- Every upgrade of a core system now needs a restore test
-- That needs the rehearsal budget we have today
+- Warehouse restores now re-run after every upgrade
+- Decision asked: no cut to the rehearsal budget in 2027
 
-Source: [@rw-handbook, Section 16.1]
+Source: [@rw-handbook, Section 17.6]
 
 Note:
 The objective was missed on its first real test for a reason a rehearsal would have found. The board is asked to keep the vault's rehearsal programme at its current pace rather than trim it now that the vault has proved itself.

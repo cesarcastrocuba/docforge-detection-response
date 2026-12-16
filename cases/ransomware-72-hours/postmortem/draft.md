@@ -38,7 +38,7 @@ document_control:
 
 # Summary {#sec-summary}
 
-At hour 10 of the ransomware crisis, the retailer's public holding statement said that no customer data had been affected. At hour 50 forensic review of the stolen files found an export of about 18,000 loyalty customers' names and email addresses on one of the encrypted file servers. The retailer corrected its statement, notified the supervisory authority with an explanation and notified the customers; the correction drew more press coverage than the original incident [@rw-handbook-17-6]. This review covers the statement, not the intrusion, which the incident report of INC-2026-039 will cover. Dates and times the handbook does not give are illustrative [@rw-assumptions].
+At hour 10 of the ransomware crisis, the retailer's public holding statement said that no customer data had been affected. At hour 50 forensic review of the stolen files found an export of about 18,000 loyalty customers' names and email addresses on one of the encrypted file servers. The retailer corrected its statement, notified the supervisory authority with an explanation and notified the customers; the correction drew more press coverage than the original incident [@rw-handbook-17-6]. This review covers the statement, not the intrusion, which the incident report of INC-2026-039 will cover. Dates and times the handbook does not give are illustrative, and the template's SEV-2 is level 2 on the retailer's single scale [@rw-assumptions].
 
 <!-- postmortem-metrics -->
 
@@ -68,17 +68,18 @@ The phrase was added during legal review late at night and departed from the app
 
 | Category | Contributing factor | Evidence |
 | :--- | :--- | :--- |
-| Process | The approval chain for external statements was communications, legal and the crisis lead. Nobody in it held the forensic facts, and nobody was asked whether each claim was supported [@rw-handbook-17-6] | Statement drafts and approval at 09:30 |
+| Process | The approval chain for external statements was communications, legal and the crisis lead. Nobody in it held the forensic facts, and nobody was asked whether each claim was supported [@rw-assumptions] | Statement drafts and approval at 09:30 |
 | Process | The rule that every notification cites the fact sheet version it was drafted from covered notifications, not public statements; fact sheet version 2 said the data taken was unknown [@rw-handbook-18-3] [@rw-assumptions] | Fact sheet version 2 at 03:45 |
-| Technology | The template did not separate customer systems from customer data. The reasoning behind the phrase, that customer systems run in the cloud and were not reached, was true; the conclusion drawn from it was not [@rw-assumptions] | Legal review comments at 08:40 |
+| Process | The template did not separate customer systems from customer data. The reasoning behind the phrase, that customer systems run in the cloud and were not reached, was true; the conclusion drawn from it was not [@rw-assumptions] | Legal review comments at 03:10 |
 | Organization | Exports of customer data on operations file servers were invisible to the data inventory, so "customer data" seemed to mean "customer systems" [@rw-handbook-17-6] [@rw-assumptions] | Loyalty export found at 01:45 Monday |
-| People | The statement was reviewed at hour 9 by people who had been working since Friday evening, with no shift plan yet [@rw-handbook-17-2] [@rw-assumptions] | Crisis decision log |
+| People | The statement was reviewed at 03:10, hour 3, by people who had been working since Friday evening, with no shift plan yet [@rw-handbook-17-2] [@rw-assumptions] | Crisis decision log |
+| Process | The prepared statement for a leak site posting, issued at hour 36, repeated that customer systems were not affected and left the hour-10 claim standing; it went through the same chain, and nobody compared either statement with the fact sheet [@rw-assumptions] | Statement drafts at hour 36 |
 
 : Contributing factors {#tbl-factors}
 
 The categories follow the review template; each factor cites the evidence in the case [@rw-handbook-19-2].
 
-The holding statement was also slow. A holding statement that says the organization is aware, is investigating, has engaged experts and will provide updates can go out within an hour of a declaration [@rw-handbook-17-3]. This one took ten hours, which is what gave the late-night review time to add to it.
+The holding statement was also slow. A holding statement that says the organization is aware, is investigating, has engaged experts and will provide updates can go out within an hour of a declaration [@rw-handbook-17-3]. This one was drafted from the template at 01:30, gained the phrase in legal review at 03:10 and then waited for the crisis lead's approval at the morning meeting; it took ten hours, and a draft held overnight invites additions [@rw-assumptions].
 
 # Trigger {#sec-trigger}
 
@@ -112,17 +113,17 @@ flows:
 
 # Resolution {#sec-resolution}
 
-The forensic lead told the incident commander and the communications lead within 45 minutes of the finding. At 06:00 the crisis team decided to correct the statement before the notification to the supervisory authority, rather than let the authority read the contradiction first [@rw-assumptions]. The correction at 09:30 said what was taken, whose data it was, what the retailer was doing and when customers would hear from it; the forensic lead approved it for accuracy, the first statement to follow the new rule. The notification at hour 60 explained the earlier statement; the customers were notified on Wednesday with plain-language notices and customer service scripts [@rw-handbook-18-5] [@rw-handbook-17-6].
+The forensic lead told the incident commander and the communications lead within 45 minutes of the finding. At 06:00 the crisis team decided to correct the statement before the notification to the supervisory authority, rather than let the authority read the contradiction first [@rw-assumptions]. The correction at 09:30 said what was taken, whose data it was, what the retailer was doing and when customers would hear from it; the forensic lead approved it for accuracy, anticipating the rule adopted on 9 October. The notification at hour 60 explained the earlier statement; the customers were notified on Wednesday with plain-language notices and customer service scripts [@rw-handbook-18-5] [@rw-handbook-17-6].
 
 # Detection {#sec-detection}
 
-The wrong claim was found by the process that should have been asked before it was made: the review of the stolen file list for personal data [@rw-handbook-16-1]. Nobody looked for statements that the forensic findings contradicted; the forensic lead recognised the conflict because the communications lead had circulated the statement in the crisis channel. Detection was a matter of luck as much as process, which is why CO-08 adds the scenario to the next executive exercise.
+The wrong claim was found by the process that should have been asked before it was made: the review of the stolen file list for personal data [@rw-handbook-16-1]. Nobody looked for statements that the forensic findings contradicted. The prepared statement at hour 36 was a missed chance: it was drafted and approved without checking whether the hour-10 claim still held. The forensic lead recognised the conflict because the communications lead had circulated the statement in the crisis channel [@rw-assumptions]. Detection was a matter of luck as much as process, which is why CO-08 adds the scenario to the next executive exercise.
 
 # Action Items {#sec-action_items}
 
 <!-- postmortem-actions -->
 
-CO-01, CO-02 and CO-04 are also on the incident's corrective action list in the case as CA-04 and CA-09, CO-06 as CA-10 and CO-07 as CA-06 [@rw-assumptions]. Actions from level 1 incidents overdue by more than a month go to the executive committee [@rw-handbook-19-3].
+CO-01, CO-02 and CO-04 are also on the corrective action list kept in the INC-2026-039 case, as it stood on 9 October, as CA-04 and CA-09, CO-06 as CA-10 and CO-07 as CA-06 [@rw-assumptions]. Actions from level 1 incidents overdue by more than a month go to the executive committee [@rw-handbook-19-3].
 
 # Lessons Learned {#sec-lessons_learned}
 
@@ -130,19 +131,19 @@ CO-01, CO-02 and CO-04 are also on the incident's corrective action list in the 
 
 - The forensic review of the stolen file list was thorough enough to find one export among many files, within 50 hours.
 - The crisis team corrected the statement itself, before a regulator or a journalist did.
-- The notification to the supervisory authority explained the contradiction openly and met its deadline [@rw-handbook-18-2].
-- Store managers and staff heard nothing that had to be retracted: their scripts came from templates and said only what was known [@rw-handbook-17-3].
+- The notification to the supervisory authority explained the contradiction openly and met its deadline [@rw-gdpr].
+- Store managers and staff heard nothing that had to be retracted: their scripts came from templates and said only what was known [@rw-handbook-17-6] [@rw-assumptions].
 
 ## What went wrong {#sec-went_wrong}
 
-- A phrase the retailer had deliberately removed from its template came back through review at 08:40.
+- A phrase the retailer had deliberately removed from its template came back through review at 03:10.
 - The approval chain checked tone and legal exposure, not facts.
 - The holding statement took ten hours instead of one.
-- The fact sheet existed and said the right thing; the statement was not drafted from it.
+- The fact sheet existed and said the right thing; neither statement was checked against it.
 
 ## Where we got lucky {#sec-got_lucky}
 
-- The leak site samples at hour 36 were employee documents, not the loyalty export; had the adversary published the export first, the retailer would have learned of its error from the press.
+- The leak site samples at hour 36 were employee documents, not the loyalty export; had the adversary published the export first, the retailer would have learned of its error from the press [@rw-assumptions].
 - The forensic lead happened to read the statement in the crisis channel.
 
 # Timeline {#sec-timeline}
