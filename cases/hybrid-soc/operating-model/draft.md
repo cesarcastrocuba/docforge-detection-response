@@ -76,12 +76,13 @@ The in-house option fails on time as much as on cost: a year of hiring leaves th
 | :--- | :--- |
 | Employee laptops and employee accounts | May isolate the laptop or disable the account at any hour |
 | Email and web gateways | May block indicators |
+| Supplier remote access gateway | Must call the internal on-call before acting |
 | Store servers, warehouse systems, service accounts | Must call the internal on-call before acting |
 | Payment systems | Never acts; the payment provider's procedures apply |
 
 : Pre-authorized actions by asset class {#tbl-authority}
 
-The line follows the cost of a wrong action. Isolating a laptop by mistake costs one employee an hour; isolating a store server stops a store's receipts and loyalty, and disabling a service account can stop a warehouse. Those decisions need someone who knows the business and can be woken up. The executive committee's incident response policy delegates the same authority by asset class to the internal incident commanders [@soc-handbook-4-6].
+The line follows the cost of a wrong action. Isolating a laptop by mistake costs one employee an hour; isolating a store server stops a store's receipts and loyalty, disabling a service account can stop a warehouse, and suspending a supplier at the gateway can stop the support a store or warehouse is waiting for. Those decisions need someone who knows the business and can be woken up. The incident response policy, to be written next and approved by the executive committee, will delegate the same authority by asset class to the internal incident commanders [@soc-assumptions].
 
 @fig-night-path shows the path of an overnight high-severity alert. Only the provider's own lane runs without a call.
 
@@ -90,7 +91,7 @@ type: swimlane
 orientation: landscape
 id: fig-night-path
 title: "An overnight high-severity alert"
-alt: "Swimlane with three lanes. The MDR provider triages the alert in the retailer's case system and decides by asset class. For employee laptops, employee accounts and gateway blocks it contains at once. For store servers, warehouse systems and service accounts it phones the internal on-call incident commander, who decides. For payment systems the payment provider's procedure applies. Both the provider's containment and the on-call's decision go to the morning hand-over."
+alt: "Swimlane with three lanes. The MDR provider triages the alert in the retailer's case system and decides by asset class. For employee laptops, employee accounts and email or web gateway blocks it contains at once. For the supplier gateway, store servers, warehouse systems and service accounts it phones the internal on-call incident commander, who decides. For payment systems the payment provider's procedure applies. Both the provider's containment and the on-call's decision go to the morning hand-over."
 lanes:
   - {id: oncall, label: Internal on-call}
   - {id: mdr, label: MDR provider}
@@ -98,14 +99,14 @@ lanes:
 steps:
   - {id: triage, lane: mdr, kind: task, label: "Triage in the case system", at: 0}
   - {id: asset, lane: mdr, kind: decision, label: "Asset class?", at: 1}
-  - {id: contain, lane: mdr, kind: task, label: "Contain: laptop, account, gateway", at: 2}
+  - {id: contain, lane: mdr, kind: task, label: "Contain: laptop, account, mail or web block", at: 2}
   - {id: call, lane: oncall, kind: task, label: "Phone call; commander decides", at: 1}
   - {id: pay, lane: payment, kind: task, label: "Payment provider's procedure", at: 1}
   - {id: handover, lane: oncall, kind: task, label: "Morning hand-over", at: 3}
 flows:
   - {from: triage, to: asset}
   - {from: asset, to: contain, label: "allowed"}
-  - {from: asset, to: call, label: "store, warehouse, service account"}
+  - {from: asset, to: call, label: "supplier, store, warehouse, service"}
   - {from: asset, to: pay, label: "payment"}
   - {from: contain, to: handover}
   - {from: call, to: handover}

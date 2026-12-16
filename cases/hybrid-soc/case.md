@@ -45,7 +45,7 @@ without a year of hiring, and prove before peak trading that its incident respon
 | --- | --- | --- |
 | Act at night | Median time from detection to containment, overnight high-severity alerts | From about nine hours to under one *(handbook 2.5)* |
 | Escalate what matters | Escalations confirmed as justified | At least 70 percent *(handbook 2.5)* |
-| Find our own incidents | Significant incidents detected internally | Most of them *(handbook 1.6)* |
+| Find our own incidents | Significant incidents detected internally | Most of them *(assumed)* |
 | A plan that works | Time to declare level 1 in a tabletop | Within 30 minutes *(assumed)* |
 | Keep the people | Analyst attrition | Below the one third of the past year *(handbook 2.4)* |
 

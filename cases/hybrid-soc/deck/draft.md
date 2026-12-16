@@ -73,11 +73,11 @@ Kicker: The design
 
 ## Acts at once
 - Employee laptops and accounts
-- Gateway blocks
+- Email and web blocks
 
 ## Calls us first
-- Store servers, warehouses
-- Service accounts
+- Supplier gateway, store servers
+- Warehouses, service accounts
 
 ## Never acts
 - Payment systems
@@ -86,7 +86,7 @@ Kicker: The design
 Source: [@soc-handbook, Section 2.6]
 
 Note:
-Isolating a laptop by mistake costs one employee an hour. Isolating a store server stops a store's receipts. Those decisions go to one of our six on-call incident commanders, who can be woken up.
+Isolating a laptop by mistake costs one employee an hour. Isolating a store server stops a store's receipts. Those decisions go to our on-call incident commander, who knows the business and can be woken up.
 
 ---
 
@@ -116,7 +116,7 @@ Internal shifts run from 7 a.m. to 9 p.m. on weekdays and 9 a.m. to 5 p.m. at we
 
 <!-- layout: content -->
 Kicker: August 2024
-# Our worst night was a mailbox, not an attacker
+# In August an alert waited five hours in a mailbox nobody watched
 
 - 2 a.m.: anomalous sign-ins at the supplier gateway
 - The runbook still pointed to the old shared mailbox
@@ -126,7 +126,7 @@ Kicker: August 2024
 Source: [@soc-handbook, Section 2.6]
 
 Note:
-The session was a supplier engineer on a new device, but the gap was real. We also added a joint night exercise with the provider every quarter. The playbook for supplier gateway sessions was rewritten the same week.
+The session was a supplier engineer on a new device, but the gap was real. We also added a joint night exercise with the provider every quarter. The playbook for supplier gateway sessions was rewritten within eight days.
 
 ---
 
@@ -155,7 +155,7 @@ Kicker: Response
 Source: [@soc-handbook, Section 23.6]
 
 Note:
-The justified-escalation measure keeps the provider from meeting its time targets by escalating everything. We sample ten escalations and ten closed alerts with them every month.
+Night containment here means the provider's pre-authorized action on overnight high-severity alerts. For significant incidents the scorecard counts an incident as contained only when every known access path is removed, which takes longer. The justified-escalation measure keeps the provider from meeting its time targets by escalating everything.
 
 ---
 
@@ -165,7 +165,7 @@ Kicker: Detection
 
 ## Found by us
 - 2 of 8 at the baseline
-- 9 of 11 in year two
+- 9 of 11 by end of year two
 
 ## Validated alerting
 - 9 of 30 techniques emulated
@@ -184,17 +184,17 @@ The coverage figures are not the same denominator: the baseline emulated 30 prio
 
 <!-- layout: content -->
 Kicker: Cost
-# The model costs about 0.85 million euros a year more than the one it replaced
+# Night cover costs 0.25 million euros a year more; the other 0.6 million built our own engineering
 
 - MDR service: 0.4 M a year, against 0.15 M before
 - Five more staff: about 0.6 M a year
-- Transition: about 60 person-days over nine months
-- In-house nights would have cost more and taken a year
+- In-house shifts would have cost more: see the options
+- Transition: about 60 person-days
 
 Source: [@soc-handbook, Section 23.6]
 
 Note:
-The 0.85 million is the sum of the two increases: 0.25 million for the provider and 0.6 million for staff. It is the price of the results on the previous two slides.
+The like-for-like comparison is night cover with night cover: 0.25 million a year more for the MDR provider, against the 0.9 million a year more that in-house shifts were estimated at in April 2024. The five staff are the detection engineering and telemetry platform teams, an investment any model would have needed; together the two increases come to about 0.85 million a year.
 
 ---
 

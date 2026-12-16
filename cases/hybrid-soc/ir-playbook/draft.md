@@ -36,7 +36,7 @@ document_control:
 
 # Scope and Trigger {#sec-scope_and_trigger}
 
-Suppliers reach the retailer's store servers, warehouse systems and a few central applications through one supplier remote access gateway. A session through it is a trusted path into systems that keep stores and warehouses running, so an adversary who takes over a supplier's account or device gets the same path [@soc-handbook-16-5]. Supplier compromise is one of the six threat classes in the retailer's threat profile, and the playbook is one of the six written for the priority scenarios of the incident response plan [@soc-handbook-4-6].
+Suppliers reach the retailer's store servers, warehouse systems and a few central applications through one supplier remote access gateway. A session through it is a trusted path into systems that keep stores and warehouses running, so an adversary who takes over a supplier's account or device gets the same path [@soc-handbook-16-5]. Supplier compromise is one of the six threat classes in the retailer's threat profile [@soc-handbook-16-5], and this playbook is one of the six written for the priority scenarios of the incident response plan [@soc-handbook-4-6].
 
 The playbook starts when any of these arrives, at any hour:
 
@@ -46,7 +46,7 @@ The playbook starts when any of these arrives, at any hour:
 
 <!-- standards -->
 
-It does not cover supplier software updates or open source dependencies, which follow the software supply chain playbook, nor breaches at providers that hold the retailer's data without access to its systems, which follow the service provider playbook [@soc-handbook-16-5]. When the evidence shows encryption precursors, such as backup deletion or mass account changes, the ransomware playbook takes over at step S-11.
+The supplier incident playbook has a first page for each of the three kinds of supplier incident: compromised access, compromised software and updates, and breaches at providers that hold the retailer's data [@soc-handbook-16-5]. This document is the first of them, for access through the gateway; the other two start from an advisory or a provider's notice rather than from a session. When the evidence shows encryption precursors, such as backup deletion or mass account changes, the ransomware playbook takes over at step S-12.
 
 **Why this playbook changed.** On 8 August 2024 at about 2 a.m., in the second month of the MDR service, the provider detected anomalous sign-ins to the gateway. Version 1.0.0 classed the gateway as an asset the provider must not act on without calling the on-call, which was right; but the escalation runbook the provider had been given still pointed to the shared mailbox of the old contract. The on-call incident commander was not paged until an analyst read the mailbox at 7 a.m., five hours later. The session turned out to be a supplier engineer using a new device, but the gap was real [@soc-handbook-2-6]. Version 1.1.0 closes it: escalation is a phone call through the paging platform, with a second escalation if nobody answers.
 
@@ -56,9 +56,9 @@ Severity uses the retailer's single four-level scale, shared with site reliabili
 
 | Level | In this playbook | Escalation |
 | :--- | :--- | :--- |
-| 1 | The session led to impact on an important business service beyond its tolerance, or to large-scale personal data exposure | CISO and executive crisis team at once; retainer engaged |
-| 2 | Adversary activity confirmed on a crown jewel reached through the gateway, such as a store server or a warehouse system | CISO within one hour; retainer engaged through counsel |
-| 3 | A suspicious session contained at the gateway, with no evidence of activity on a reached system | Security operations manager in the morning |
+| 1 | The session threatens an important business service beyond its impact tolerance, or large-scale personal data exposure | CISO and executive crisis team at once; retainer engaged |
+| 2 | The session reached a store server, a warehouse system or another crown jewel, and something on it is not explained by the supplier's work; or adversary activity is confirmed there | CISO within one hour; retainer engaged through counsel |
+| 3 | A suspicious session contained at the gateway, with nothing unexplained on any reached system so far | Security operations manager in the morning |
 | 4 | A session explained after review, such as an undeclared new device | Service review |
 
 : Severity in this playbook {#tbl-severity}
@@ -70,7 +70,8 @@ The escalation to a person is the part that failed in August, so it has its own 
 | Role | Who | How to reach |
 | :--- | :--- | :--- |
 | MDR analyst | The provider's analyst on shift | Retailer's case system; provider's phone line |
-| On-call incident commander | One of the six commanders on the rota, one week in six, with a secondary | Paging platform |
+| On-call incident commander | One of the six commanders on the rota, one week in six | Paging platform |
+| Secondary on-call | From the same pool; keeps the decision log and takes over if the primary is busy | Paging platform |
 | Security operations manager | Second escalation; owns supplier access restoration | Paging platform |
 | Business owner of the supplier | Named per critical supplier in the contract register | Phone, from the register |
 | Supplier security contact | Named in the contract | Phone, from the register |
@@ -87,7 +88,7 @@ The rota of incident commanders draws on security operations, site reliability e
 
 <!-- playbook-owners -->
 
-@fig-night-call shows the night path of steps S-01 to S-08, the part that has to work when nobody from the retailer is awake. The second escalation to the security operations manager and the message to the business owner (S-10) are left out of the figure.
+@fig-night-call shows the night path of steps S-01 to S-08, the part that has to work when nobody from the retailer is awake. The second escalation to the security operations manager, the snapshots of reached hosts (S-06) and the message to the business owner (S-11) are left out of the figure.
 
 ```diagram
 type: sequence
@@ -110,29 +111,29 @@ messages:
 
 # Decision Points {#sec-decision_points}
 
-**Suspend or watch (S-05).** The default is to suspend all of the supplier's gateway accounts in one action. Revocation that requires finding accounts across many systems is too slow, which is why supplier access is concentrated in the gateway [@soc-handbook-16-5]. The one exception is a live outage that the supplier is fixing under a ticket and that the business owner confirms by phone: stopping the fix may cost more than the risk, so the session continues under watch and is suspended at its first action outside the ticket. The commander records the call either way.
+**Suspend or watch (S-05).** The default is to suspend all of the supplier's gateway accounts in one action and reset their credentials, with any credential the supplier shares with the retailer [@soc-handbook-16-5]. Revocation that requires finding accounts across many systems is too slow, which is why supplier access is concentrated in the gateway [@soc-handbook-16-5]. The one exception is a live outage that the supplier is fixing under a ticket and that the business owner confirms by phone: stopping the fix may cost more than the risk, so the session continues under watch and is suspended at its first action outside the ticket. The commander records the call either way.
 
-**Isolate a reached host (S-06).** Store servers and warehouse systems are must-call assets because isolating them stops trading or picking [@soc-handbook-2-6]. The commander isolates one only on evidence of tools, new accounts or persistence on it. Payment systems are never touched by the retailer's responders; the payment provider's procedures apply.
+**Isolate a reached host (S-06).** Store servers and warehouse systems are must-call assets for the provider [@soc-handbook-2-6], because isolating one stops a store's receipts or a warehouse's picking. The commander isolates one only on evidence of tools, new accounts or persistence that the supplier's work does not explain. Payment systems are never touched by the retailer's responders; the payment provider's procedures apply.
 
-**Believe the supplier (S-08).** The answer counts only from the security contact in the contract register, reached on a number from the register. A phone number or address given in the session, in an email or by the person at the keyboard is not used, because an adversary holding the supplier's account may also hold its mailbox [@soc-handbook-16-5].
+**Believe the supplier (S-08).** The answer counts only from the security contact in the contract register, reached on a number from the register, and only when it names the engineer, the time and the device. A phone number or address given in the session, in an email or by the person at the keyboard is not used, because an adversary holding the supplier's account may also hold its mailbox [@soc-handbook-16-5]. Even a confirmed engineer on a new device does not end the playbook: a password reused from a breach elsewhere looks exactly like that, so the 30-day review (S-09) and the scoping beyond the reached hosts (S-10) still run, and the engineer re-enrols the second factor before access returns.
 
-**Hand over (S-11).** The playbook is written for containment at the gateway. Once the adversary is shown to be active on a crown jewel, or encryption precursors appear, the incident is larger than the supplier path: the retainer is engaged through counsel and the ransomware playbook takes over [@soc-handbook-4-4].
+**Hand over (S-12).** The playbook is written for containment at the gateway. Once the adversary is shown to be active on a crown jewel, or encryption precursors appear, the incident is larger than the supplier path: the retainer is engaged through counsel and the ransomware playbook takes over [@soc-handbook-4-4].
 
 # Communication {#sec-communication}
 
 Inside the retailer, the business owner of the supplier hears before operations start what is suspended and what it affects; a warehouse that cannot reach its automation vendor at 6 a.m. should learn it from the incident commander, not from a failed support call. The CISO hears within an hour at level 2 and at once at level 1. Staff outside the response are told only what they need to work around the suspension.
 
-Outside, the supplier is called through the register and asked to confirm or investigate. For levels 1 and 2 the incident commander records the notification decision with the data protection officer and legal within six hours of declaration, whatever the decision: a personal data breach under GDPR, a significant incident under NIS2 with its early warning within 24 hours, and the notices the supplier's contract requires [@soc-handbook-4-3] [@soc-assumptions]. Insurers are told as the policy requires, before the retainer starts work [@soc-handbook-4-4].
+Outside, the supplier is called through the register and asked to confirm or investigate. For levels 1 and 2 the incident commander records the notification decision with the data protection officer and legal within six hours of declaration, whatever the decision: a personal data breach under GDPR within 72 hours, a significant incident under NIS2 with its early warning within 24 hours, the acquirer's notice if card data may be involved, and the notices the supplier's contract requires [@soc-handbook-4-2] [@soc-assumptions]. Six hours leaves time to prepare a 24-hour early warning on the facts known by then. Insurers are told as the policy requires, before the retainer starts work [@soc-handbook-4-4].
 
 # Evidence Handling {#sec-evidence_handling}
 
-Containment changes evidence: suspending an account ends its sessions, and isolating a host stops its processes. Step S-07 therefore exports the gateway's session logs and recordings, the EDR telemetry of every reached host and the authentication logs of every system the supplier's accounts can reach, with hashes, into the case before anything else changes. The chain of custody starts with the MDR analyst and passes to the day shift at hand-over. The thirty-day review in S-09 runs on the retailer's own copies of the gateway logs, not on the supplier's.
+Containment changes evidence: suspending an account ends its sessions, and isolating a host stops its processes. The volatile part is therefore captured first: the live session record in S-02, before suspension, and an EDR snapshot of each reached host in S-06, before any isolation. Once containment holds, S-07 exports the gateway's logs and recordings, the EDR telemetry of every reached host and the authentication logs of every system the supplier's accounts can reach, with hashes, into the case. The chain of custody starts with the MDR analyst and passes to the day shift at hand-over. The thirty-day review in S-09 runs on the retailer's own copies of the gateway logs, not on the supplier's.
 
 # Recovery and Closure {#sec-recovery_and_closure}
 
-Access is restored only by the security operations manager, with three conditions: the supplier's written confirmation that its side is contained, a summary of its investigation for suppliers rated high-risk, and the review of thirty days of the accounts' activity [@soc-handbook-16-5]. The new device is registered at the gateway and the restored access is time-limited until the next supplier access review. Until then the business owner is told the workaround, such as on-site support or a supervised session.
+Access is restored only by the security operations manager. The supplier confirms in writing that its side is contained and, for suppliers rated high-risk, sends a summary of its investigation [@soc-handbook-16-5]; the retailer adds its own condition, the review of thirty days of the accounts' activity [@soc-assumptions]. The new device is registered at the gateway and the restored access is time-limited until the next supplier access review. Until then the business owner is told the workaround, such as on-site support or a supervised session.
 
-The incident commander closes the incident when the access decision is made, eradication is recorded and the notification decision is filed. A level 3 case closed as a supplier engineer on a new device still goes to the monthly service review, where it counts in the share of justified escalations [@soc-handbook-2-5].
+The incident commander closes the incident when the access decision is made, eradication is recorded, the decision log is complete and the notification decision is filed. A level 3 case closed as a supplier engineer on a new device still goes to the monthly service review, where it counts in the share of justified escalations [@soc-handbook-2-5].
 
 # Post-Incident Review {#sec-post_incident_review}
 

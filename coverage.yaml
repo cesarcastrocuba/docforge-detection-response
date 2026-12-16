@@ -6,4 +6,4 @@
 pending:
   document_types: [control-matrix, security-requirements, threat-model, detection-spec, incident-report, disclosure-policy]
   diagram_types: [attack-tree, dataflow, incident-timeline]
-  styles: [classic, outline]
+  styles: [outline]
