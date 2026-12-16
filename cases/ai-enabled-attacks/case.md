@@ -105,6 +105,6 @@ all stopped by call-back *(handbook 19.6, 21.6)*.
 
 ## Provenance
 
-The figures come from Sections 4.3, 8.1, 8.4, 10.5, 18.1, 18.2, 19.1, 19.2, 19.3, 19.6, 21.1,
-21.2, 21.3 and 21.6 of the *Detection and Incident Response Handbook* v1.0.0; the rest is listed
+The figures come from Sections 4.3, 5.6, 6.3, 8.1, 8.3, 8.4, 10.5, 18.1, 18.2, 19.1, 19.3, 19.6,
+21.1, 21.2, 21.3 and 21.6 of the *Detection and Incident Response Handbook* v1.0.0; the rest is listed
 in `assumptions.yaml`.

@@ -28,7 +28,7 @@ document_control:
     - version: "2.0.0"
       date: "2026-08-28"
       author: "Security architecture"
-      changes: "After INC-2026-027: customer reviews modelled as untrusted input; moderation and index pipeline added; T-01 to T-04, T-09, T-12, T-13 and T-15 added; OWASP and ATLAS mapping; validation by the September red team"
+      changes: "After INC-2026-027: customer reviews modelled as untrusted input; moderation and index pipeline added; T-01 to T-04, T-09, T-12, T-13, T-15, T-17 and T-18 added; OWASP and ATLAS mapping; red team planned for September"
 ---
 
 # Scope and Assets {#sec-scope_and_assets}
@@ -43,7 +43,7 @@ Version 1.0 modelled the assistant at launch, when everything it retrieved was t
 
 | Asset | Why it matters | Where it lives |
 | :--- | :--- | :--- |
-| Customers' trust in what the assistant says | A link or an offer in the retailer's app is believed; the July link was clicked 27 times | Responses |
+| Customers' trust in what the assistant says | A link or an offer in the retailer's app is believed; 27 customers clicked the July link | Responses |
 | Loyalty accounts and points | Points are money; four accounts were taken over in July | Loyalty platform |
 | Customers' orders and contact data | GDPR; shown only to the signed-in customer | Orders API |
 | Conversation telemetry | Needed to scope any incident; itself personal data | Security telemetry pipeline |
@@ -55,14 +55,14 @@ The facts about the incident are the handbook's [@ai-handbook-19-6]; the asset l
 
 # Data-Flow Diagram {#sec-data_flow_diagram}
 
-@fig-dfd shows the two paths that meet in the index. Reviews reach the assistant from customers through moderation and the index pipeline; questions reach it from customers through the app. Both are untrusted, and before July only the second was treated so.
+@fig-dfd shows the two paths that meet in the orchestrator. Reviews reach it from customers through moderation, the index pipeline and the product index; questions reach it from customers through the app. Both are untrusted, and before July only the second was treated so. Product descriptions enter the index through the same pipeline from the product catalogue, a trusted internal source outside this model, which the diagram leaves out [@ai-assumptions].
 
 ```diagram
 type: dataflow
 id: fig-dfd
 orientation: portrait
 title: Shopping assistant with review retrieval
-alt: "Data flow. A reviewer writes a review; moderation publishes it and the index pipeline turns reviews and product descriptions into passages in the product index. A customer asks a question in the app; the assistant orchestrator retrieves passages from the product index, sends prompt and context through the model gateway to the model provider, calls the order status tool, which reads the customer's own orders from the Orders API, and answers the customer. The orchestrator writes prompts, retrieved passages, tool calls and responses to the conversation telemetry. The orchestrator, tool, gateway and index form the assistant boundary; moderation and the index pipeline form the review platform boundary."
+alt: "Data flow. A reviewer writes a review; moderation publishes it and the index pipeline turns reviews into passages in the product index. A customer asks a question in the app; the assistant orchestrator retrieves passages from the product index, sends prompt and context through the model gateway to the model provider and receives the completion back through it, calls the order status tool, which reads the customer's own orders from the Orders API, and answers the customer. The orchestrator writes prompts, retrieved passages, tool calls and answers to the conversation telemetry. The orchestrator, tool, gateway and index form the assistant boundary; moderation and the index pipeline form the review platform boundary."
 elements:
   - {id: reviewer, kind: external, label: Reviewer, at: [0, 0]}
   - {id: moderation, kind: process, label: 4. Moderation, at: [0, 1]}
@@ -85,13 +85,14 @@ relations:
   - {from: index, to: orchestrator, label: retrieved passages}
   - {from: customer, to: orchestrator, label: questions}
   - {from: orchestrator, to: customer, label: answers}
-  - {from: orchestrator, to: telemetry, label: "prompts, passages, calls"}
+  - {from: orchestrator, to: telemetry, label: "prompts, passages, answers"}
   - {from: orchestrator, to: tool, label: tool call}
   - {from: tool, to: orders, label: "customer's session"}
   - {from: orders, to: tool, label: own orders}
   - {from: orchestrator, to: gateway, label: prompt and context}
   - {from: gateway, to: orchestrator, label: screened answer}
   - {from: gateway, to: provider, label: screened prompt}
+  - {from: provider, to: gateway, label: completion}
 ```
 
 # Trust Boundaries {#sec-trust_boundaries}
@@ -118,8 +119,9 @@ The first three rows are the ones version 1.0 did not have: in July, text from a
 | OWASP LLM Top 10 (2025) | Threats | ATLAS techniques |
 | :--- | :--- | :--- |
 | LLM01 Prompt Injection | T-01, T-05, T-09 | AML.T0051.000 Direct, AML.T0051.001 Indirect |
-| LLM02 Sensitive Information Disclosure | T-06, T-07, T-11 | AML.T0057 LLM Data Leakage |
-| LLM04 Data and Model Poisoning | T-01, T-03, T-12 | AML.T0070 RAG Poisoning |
+| LLM02 Sensitive Information Disclosure | T-06, T-07, T-11, T-18 | AML.T0057 LLM Data Leakage |
+| LLM07 System Prompt Leakage | T-17 | AML.T0056 Extract LLM System Prompt |
+| LLM08 Vector and Embedding Weaknesses | T-01, T-03, T-12 | AML.T0070 RAG Poisoning |
 | LLM05 Improper Output Handling | T-02 | AML.T0077 LLM Response Rendering |
 | LLM06 Excessive Agency | T-05 | AML.T0053 AI Agent Tool Invocation |
 | LLM09 Misinformation | T-13 | — |
@@ -127,7 +129,7 @@ The first three rows are the ones version 1.0 did not have: in July, text from a
 
 : Threats by OWASP LLM risk and ATLAS technique {#tbl-llm-mapping}
 
-The categories come from the OWASP list [@ai-owasp-llm] and the technique ids from ATLAS [@ai-atlas]. T-04, T-10, T-14 and T-15 are process and platform threats with no LLM-specific category.
+The categories come from the OWASP list [@ai-owasp-llm] and the technique ids from ATLAS [@ai-atlas]. Poisoned reviews sit under LLM08 because they reach the model through retrieval, not through training data. T-04, T-10, T-14, T-15 and T-16 are process, platform and customer threats with no LLM-specific category.
 
 ## How an attacker would use the assistant against customers {#sec-attack-tree}
 
@@ -137,10 +139,10 @@ The categories come from the OWASP list [@ai-owasp-llm] and the technique ids fr
 type: attack-tree
 id: fig-attack-tree
 title: "Use the assistant against customers"
-alt: "Attack tree. An attacker uses the assistant against customers by getting it to show a phishing link, either by hiding an instruction in a review, answered by untrusted labelling and screening, or by making the assistant render a link, answered by the own-domain link filter; by spreading a false promotion, answered by taking promotions only from the promotions service; or by getting other customers' data, either by asking for another customer's order, answered by the customer's own session, or by drawing personal data from the index, answered by indexing no personal data."
+alt: "Attack tree. An attacker uses the assistant against customers by getting it to show a phishing link, which needs both hiding an instruction in a review, answered by untrusted labelling and screening, and making the assistant render an outside link, answered by the own-domain link filter; by spreading a false promotion, answered by taking promotions only from the promotions service; or by getting other customers' data, either by asking for another customer's order, answered by the customer's own session, or by drawing personal data from the index, answered by indexing no personal data."
 nodes:
   - {id: goal, label: "Use the assistant against customers"}
-  - {id: phish, label: "Show customers a phishing link", parent: goal}
+  - {id: phish, label: "Show customers a phishing link", parent: goal, gate: and}
   - {id: data, label: "Get other customers' data", parent: goal}
   - {id: hidden, label: "Hide an instruction in a review", parent: phish, feasibility: high, mitigations: ["Untrusted labelling and screening"]}
   - {id: render, label: "Make it render an outside link", parent: phish, feasibility: high, mitigations: ["Own-domain link filter"]}
@@ -149,7 +151,7 @@ nodes:
   - {id: pii, label: "Draw personal data from the index", parent: data, feasibility: low, mitigations: ["No personal data indexed"]}
 ```
 
-Feasibility is rated against version 1.0 of the design. In July the attacker needed only the two phishing leaves, both rated high: a review and a filter that let text links through [@ai-handbook-19-6].
+Feasibility is rated against version 1.0 of the design. Showing a phishing link needs both of its steps, which is why one control on either breaks it. In July both were rated high: a review that anyone could post and a filter that let text links through [@ai-handbook-19-6].
 
 # Mitigations {#sec-mitigations}
 
@@ -177,23 +179,27 @@ The link filter, the untrusted labelling, the threat model rule, the detections 
 | Threat | Residual | Why it remains | Owner |
 | :--- | :--- | :--- | :--- |
 | T-01 | Medium | Screening and labelling reduce but do not remove a model's tendency to follow instructions in its context; the link filter makes the worst outcome a wrong sentence, not a phishing page | Digital product lead |
-| T-09 | Medium | Attackers can iterate against the live assistant faster than the monthly red team | Machine learning platform lead |
+| T-09 | Medium | Attackers can iterate against the live assistant faster than tests and red teams can follow | Machine learning platform lead |
 | T-12 | Medium | Verified purchases raise the cost of fake reviews but do not stop a determined attacker who buys | Review moderation lead |
 | T-13 | Medium | A review can still make a false claim in words that no filter recognizes | Digital product lead |
 | T-16 | Medium, accepted | Phishing outside the app remains possible; the second factor for redemptions limits the loss | Loyalty programme owner |
 
 : Residual risk {#tbl-residual}
 
-The loyalty programme owner accepted T-16 on the security architecture team's advice. T-01 stays medium by design: the model is not trusted to resist injection, and every control that makes an injection harmless sits outside it [@ai-handbook-21-2].
+The loyalty programme owner accepted T-16 on the security architecture team's advice. T-01 stays medium by design: the model is not trusted to resist injection, and every control that makes an injection harmless sits outside it, because the most important control is architectural [@ai-handbook-10-5].
+
+The statuses are those of 28 August. T-03 stays open until hidden text is rendered in moderation (CA-06, due 25 September), and T-09 and T-14 until the evaluation suite holds indirect injection tests (CA-05, due 11 September) [@ai-assumptions].
 
 # Assumptions {#sec-assumptions}
 
 - The Orders API enforces the session's customer on every call; this model does not test it.
 - The model gateway applies the same screening to the shopping assistant as to the platform's other assistants.
-- The loyalty platform's second factor for redemptions is in place for all accounts from September 2026.
+- The loyalty platform's second factor for redemptions is in place for all accounts from September 2026; until then T-16's residual is high for accounts without it.
+- Reviews come only from verified purchases, and promotions only from the promotions service.
+- The model provider does not retain prompts or train on them, as contracted.
 
 The ratings, the threat list and these assumptions are the case's own [@ai-assumptions].
 
 # Validation {#sec-validation}
 
-The model will be validated by a red team exercise in September 2026 that replays the July review and tries 50 further indirect injections through reviews, after all five actions are live [@ai-assumptions]. The model is reviewed when a data source, a tool, the model or the output filter changes, which the change process now enforces [@ai-handbook-19-6].
+The model will be validated by a red team exercise in September 2026 that makes 50 indirect injection attempts through reviews, the July review among them, after all five actions are live [@ai-assumptions]. The model is reviewed when a data source, a tool, the model or the output filter changes, which the change process now enforces [@ai-handbook-19-6].

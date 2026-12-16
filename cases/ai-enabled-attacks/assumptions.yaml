@@ -8,19 +8,29 @@ assumptions:
     why: "The handbook describes the shopping assistant and the finance team without dates or its relation to the other cases' assistant."
     status: proposed
   - id: calendar
-    value: "review retrieval live on Tuesday 16 June 2026; the malicious review published on Monday 6 July 2026 at 22:14; the link shown from Tuesday 7 July 07:05 to Thursday 9 July 09:40 (local times CEST, UTC+2); the customer service report at 08:10 on Thursday, escalated at 08:30, level 2 at 08:55, review retrieval disabled at 09:40; the review on Thursday 23 July; the incident report on 31 July; threat model 1.0.0 on 30 May 2025 and 2.0.0 on 28 August 2026; the deepfake call on Thursday 16 April 2026 at 15:10, the call-back at 15:55 and the report to security at 16:20; the service desk reset on Thursday 30 April 2026 at 10:20, the alert at 10:34 and containment at 10:47; detection DET-0085 1.0.0 on 6 December 2024 and 2.0.0 on 15 May 2026; the presentation to the risk forum on 11 December 2026"
+    value: "review retrieval live on Tuesday 16 June 2026; the malicious review published on Monday 6 July 2026 at 22:14; the link shown from Tuesday 7 July 07:05 to Thursday 9 July 09:05 (local times CEST, UTC+2); the customer service report at 08:10 on Thursday, escalated at 08:30, level 2 at 08:55, review retrieval disabled at 09:05, 55 minutes after the report; the review on Thursday 23 July; the incident report on 31 July; threat model 1.0.0 on 30 May 2025 and 2.0.0 on 28 August 2026; the deepfake call on Thursday 16 April 2026 at 15:10, the call-back at 15:55 and the report to security at 16:20; the service desk reset on Thursday 30 April 2026 at 10:20, the alert at 10:34 and containment at 10:47; detection DET-0085 1.0.0 on 6 December 2024 and 2.0.0 on 15 May 2026; the presentation to the risk forum on 11 December 2026"
     used_in: [case, incident-report, threat-model, detection-spec, deck]
     why: "The handbook gives the durations and the order of events, not dates and times."
     status: proposed
   - id: incident-details
-    value: "the incident number INC-2026-027; the phishing domain registered on 3 July and taken down on 9 July at 14:30 by the registrar after the retailer's report; the four account takeovers between Tuesday 11:20 and Wednesday 21:05, with points redeemed on two of them; the authority notified on Saturday 11 July; the 27 customers who clicked asked to change their password; the timeline rows and notification times; the contact volumes; the corrective actions' owners, tickets and dates"
+    value: "the incident number INC-2026-027; the phishing domain registered on 3 July and taken down on 9 July at 14:30 by the registrar after the retailer's report; the four account takeovers between Tuesday 11:20 and Wednesday 21:05, with points redeemed on two of them; the authority notified on Saturday 11 July; the 27 customers who clicked asked to change their password; the timeline rows and notification times; the contact volumes; the corrective actions' owners, tickets and dates; what the taken-over accounts exposed (name, address, order history, points balance); the assistant's single read-only tool and no tool able to change an account or send a message; the handover to product security for the Cyber Resilience Act"
     used_in: [incident-report, deck]
     why: "The handbook gives the counts, the containment within an hour and the five actions, not the times or the notifications."
     status: proposed
   - id: threat-model
-    value: "the threat list T-01 to T-16 with ratings, the elements and boundaries of the data-flow diagram, the residual ratings and their owners, the red team of September 2026 as the validation of 2.0.0"
+    value: "the threat list T-01 to T-18 with ratings and statuses, the elements and boundaries of the data-flow diagram, the residual ratings and their owners, the red team of September 2026 as the validation of 2.0.0"
     used_in: [threat-model, deck]
     why: "The handbook gives the five contributing factors and actions, not the model."
+  - id: threat-model-controls
+    value: "a second factor for loyalty redemptions for all accounts from September 2026; reviews only from verified purchases; promotions answered only from the promotions service; product descriptions indexed from the product catalogue through the same pipeline; the model provider contracted not to retain or train on prompts; a red team after each new data source or model change"
+    used_in: [threat-model, deck]
+    why: "The handbook names the five actions of the review, not the surrounding controls of the loyalty and review platforms."
+    status: proposed
+  - id: deck-asks
+    value: "the register of AI features kept by security architecture, each feature owned by its product lead, reported to the risk forum in March 2027"
+    used_in: [deck]
+    why: "The handbook's checklist asks for kill switches, logging and AI Act classification, not who keeps the register or when it is reported."
+    status: proposed
     status: proposed
   - id: detection-details
     value: "detection number DET-0085, its versions, the Sigma rules, the 24-hour window, the event names, the validation cases C-01 to C-10 and their results, the monitoring-mode volumes; the in-person check at a store or office and the line manager's approval through the service desk portal"

@@ -1,5 +1,5 @@
 ---
-title: "Three attacks used AI against us this year; our own procedures stopped two"
+title: "AI-enabled attacks reached us three times this year; layered controls stopped two"
 subtitle: "A synthesized CFO, a cloned voice at the service desk and a poisoned review in the shopping assistant: what held, what failed and what we changed"
 author: "Chief information security officer"
 doc_type: "presentation"
@@ -12,7 +12,7 @@ variants: [full, condensed]
 
 <!-- layout: title -->
 Kicker: Risk forum
-# Three attacks used AI against us this year; our own procedures stopped two
+# AI-enabled attacks reached us three times this year; layered controls stopped two
 A synthesized CFO, a cloned voice at the service desk and a poisoned review in the shopping assistant
 
 Note:
@@ -22,7 +22,7 @@ This is the year-end report on the three AI-enabled incidents of this year. The 
 
 <!-- layout: content -->
 Kicker: April to July
-# Two impersonations in April and one injection in July: our procedures held twice, our assistant failed once
+# Two impersonations in April and one injection in July: layered controls held twice, our assistant failed once
 
 ```diagram
 type: incident-timeline
@@ -30,13 +30,13 @@ id: fig-deck-year
 title: "April to July 2026"
 alt: "Timeline. 16 April: a video call with a synthesized chief financial officer asks treasury for 1.4 million euros; the second approval stops it. 30 April: a cloned voice and face swap pass the service desk video check and get an authenticator reset. 30 April: conditional access blocks the attacker's sign-in and the account is contained. 15 May: the reset detection is raised to high severity. 16 June: customer reviews added to the shopping assistant. 7 July: the assistant starts showing a phishing link. 9 July: review retrieval disabled within an hour of the report."
 phases: [{id: imp, label: Impersonation}, {id: inj, label: Injection}]
-events: [{id: cfo, time: "16 Apr", label: Fake CFO call stopped, kind: milestone, phase: imp}, {id: reset, time: "30 Apr", label: Reset given to a clone, phase: imp}, {id: block, time: "30 Apr", label: Sign-in blocked, kind: action, phase: imp}, {id: det, time: "15 May", label: Detection raised, kind: action, phase: imp}, {id: live, time: "16 Jun", label: Reviews added to assistant, phase: inj}, {id: link, time: "7 Jul", label: Phishing link shown, phase: inj}, {id: disabled, time: "9 Jul", label: Retrieval disabled, kind: action, phase: inj}]
+events: [{id: cfo, time: "16 Apr", label: Fake CFO call stopped, kind: milestone, phase: imp}, {id: reset, time: "30 Apr", label: Impostor gets a reset, phase: imp}, {id: block, time: "30 Apr", label: Sign-in blocked, kind: action, phase: imp}, {id: det, time: "15 May", label: Detection raised, kind: action, phase: imp}, {id: live, time: "16 Jun", label: Reviews added to assistant, phase: inj}, {id: link, time: "7 Jul", label: Phishing link shown, phase: inj}, {id: disabled, time: "9 Jul", label: Retrieval disabled, kind: action, phase: inj}]
 ```
 
 Source: [@ai-assumptions]
 
 Note:
-The dates are ours. The second approval stopped the first attack, conditional access and an analyst the second, and a customer service report ended the third after two days.
+The dates are ours. The second approval stopped the first attack. In the second the service desk's video check failed, and conditional access and an analyst stopped it. A customer service report ended the third after two days.
 
 ---
 
@@ -122,7 +122,7 @@ Kicker: 7 to 9 July
 Source: [@ai-handbook, Section 19.6]
 
 Note:
-The review was published three weeks after customer reviews became retrieved content. The data protection officer notified the four customers and the authority. The assistant is not a high-risk AI system, so AI Act incident reporting did not apply.
+The review was published three weeks after customer reviews became retrieved content. The data protection officer notified the four customers; the incident report in the papers covers the other notifications. The assistant is not a high-risk AI system, so AI Act incident reporting did not apply.
 
 ---
 
@@ -168,17 +168,17 @@ The revised threat model in the papers sets the residual risk of an injection at
 
 <!-- layout: content -->
 Kicker: Open risks
-# Two risks stay open on purpose and one depends on people following a rule under pressure
+# Injection stays a medium risk by design, and verification depends on people following a rule under pressure
 
 - Injection stays medium: the model is not trusted
 - Loyalty phishing outside the app: accepted
 - Call-back works only if staff use it
-- Four further calls since April, all stopped by call-back
+- Four further calls or messages since April, all caught
 
 Source: [@ai-handbook, Section 21.6]
 
 Note:
-The loyalty programme owner accepted the phishing risk outside the app; the second factor for redemptions limits the loss. In the six months after the first call, staff reported four further calls or messages invoking executives, all verified as fraudulent through call-back and none successful.
+The revised threat model in the papers keeps five threats at a medium residual risk, injection among them, and the loyalty programme owner accepted the phishing risk outside the app; the second factor for redemptions limits the loss. In the six months after the first call, staff reported four further calls or messages invoking executives, all verified as fraudulent through call-back and none successful.
 
 ---
 
@@ -188,13 +188,13 @@ Kicker: What we ask
 
 - A kill switch the incident commander may use
 - Prompts, retrieved content and outputs logged
-- Every new data source threat-modelled first
+- Detections for injection in retrieved content
 - AI Act classification recorded per feature
 
 Source: [@ai-handbook, Section 21.6]
 
 Note:
-The forum is asked to make these four conditions for any AI feature going live or changing its data, owned by each feature's product lead, with security architecture keeping the register.
+The forum is asked to make these four conditions for any AI feature going live or changing its data, together with the rule from the assistant's review that a new data source needs a threat model update first. Each feature's product lead would own them, and security architecture would keep the register of AI features.
 
 ---
 

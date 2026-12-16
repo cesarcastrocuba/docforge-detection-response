@@ -37,9 +37,9 @@ document_control:
 
 # Summary {#sec-summary}
 
-On Tuesday 16 June 2026 the digital product team extended the loyalty app's shopping assistant to answer product questions from product descriptions and customer reviews. Three weeks later a review of a coffee machine contained hidden text instructing the assistant to tell users that a loyalty bonus was available on a linked page. From Tuesday 7 July to Thursday 9 July the assistant showed the link in 312 conversations about the product. The page imitated the loyalty sign-in; 27 customers clicked it and four loyalty accounts were taken over with the credentials entered there [@ai-handbook-19-6].
+On Tuesday 16 June 2026 the digital product team extended the loyalty app's shopping assistant to use customer reviews, alongside the product descriptions it already used, as retrieved content for product questions. Three weeks later a review of a coffee machine contained hidden text instructing the assistant to tell users that a loyalty bonus was available on a linked page. From Tuesday 7 July to Thursday 9 July the assistant showed the link in 312 conversations about the product. The page imitated the loyalty sign-in; 27 customers clicked it and four loyalty accounts were taken over with the credentials entered there [@ai-handbook-19-6].
 
-Customer service reported the link on Thursday morning and escalated it within 20 minutes; the incident was declared at level 2 and the product team disabled review retrieval within the hour, without a release [@ai-handbook-19-6]. The four customers' points were restored and their accounts secured, the data protection officer notified them and the supervisory authority, and the phishing site was taken down the same day [@ai-handbook-19-6] [@ai-assumptions]. The incident is closed.
+Customer service reported the link on Thursday morning and escalated it within 20 minutes; the incident was declared at level 2 and the product team disabled review retrieval within an hour of the report, without a release [@ai-handbook-19-6]. The four customers' points were restored and their accounts secured, the data protection officer notified them and, as the case assumes, the supervisory authority, and the phishing site was taken down the same day [@ai-handbook-19-6] [@ai-assumptions]. The incident is closed.
 
 All times in the text are local (CEST, UTC+2); the generated timeline and notification tables show UTC. Dates and the incident number are illustrative [@ai-assumptions].
 
@@ -52,24 +52,24 @@ All times in the text are local (CEST, UTC+2); the generated timeline and notifi
 | Conversations | 312 conversations about the coffee machine showed the phishing link over two days |
 | Customers | 27 opened the link; four loyalty accounts taken over, points redeemed on two of them and restored on all four |
 | Personal data | The four accounts' names, addresses, order history and points balance were visible to the attacker |
-| Service | Review answers unavailable from Thursday 09:40 until the fixes were live; order status and product descriptions unaffected |
+| Service | Review answers unavailable from Thursday 09:05 and still off on 31 July; order status and product descriptions unaffected |
 | Systems | No retailer system was compromised; the assistant had no tool that could change an account or send a message |
 
 : Impact {#tbl-impact}
 
-The counts are the handbook's [@ai-handbook-19-6]; what the accounts exposed and the redemptions are the case's [@ai-assumptions]. The assistant itself never saw a customer's password: the credentials were typed into the attacker's page, outside the app.
+The counts are the handbook's [@ai-handbook-19-6]; what the accounts exposed, the redemptions and the assistant's tools are the case's [@ai-assumptions]. The assistant itself never saw a customer's password: the credentials were typed into the attacker's page, outside the app.
 
 # Timeline {#sec-timeline}
 
 <!-- incident-timeline -->
 
-The phishing domain had been registered on Friday 3 July, three days before the review was posted, and the review passed moderation on Monday evening because the instruction was in text styled to be invisible [@ai-assumptions] [@ai-handbook-19-6]. The first account was taken over at 11:20 on Tuesday, about six hours after the assistant first showed the link; the last at 21:05 on Wednesday [@ai-assumptions].
+The phishing domain had been registered on Friday 3 July, three days before the review was posted, and the review passed moderation on Monday evening because the instruction was in text styled to be invisible [@ai-assumptions] [@ai-handbook-19-6]. The first account was taken over at 11:20 on Tuesday, about four hours after the assistant first showed the link; the last at 21:05 on Wednesday. On Thursday the report reached customer service at 08:10 and security at 08:30, and the four accounts were secured the same day [@ai-assumptions].
 
 # Detection and Response {#sec-detection_and_response}
 
 **Detection.** The assistant's telemetry recorded every prompt, retrieved passage and response, and detections covered injection attempts in users' prompts, responses containing another customer's personal data, order lookups for orders the customer did not own and token anomalies [@ai-handbook-10-5]. None looked at instructions inside retrieved content or at links in responses, so for two days nothing alerted [@ai-handbook-19-6]. A customer who suspected the bonus called customer service, whose team lead escalated to security within 20 minutes [@ai-handbook-19-6].
 
-**Containment.** The incident commander declared level 2: customers' accounts had been taken over through a retailer channel, within the service's tolerance [@ai-handbook-4-3]. The product team used the switch designed into the feature to disable review retrieval at 09:40, within an hour and without a release [@ai-handbook-21-3]. The review was removed, the domain was reported to its registrar and hosting provider, and the four accounts' sessions were revoked and their passwords reset; customer service called each customer before the email went out [@ai-assumptions].
+**Containment.** The incident commander declared level 2: customers' accounts had been taken over through a retailer channel, within the service's tolerance [@ai-handbook-4-3]. The product team used the switch designed into the feature to disable review retrieval at 09:05, 55 minutes after the report and ten minutes after level 2, without a release [@ai-handbook-21-3]. The review was removed, the domain was reported to its registrar and hosting provider, and the four accounts' sessions were revoked and their passwords reset; customer service called each customer before the email went out [@ai-assumptions].
 
 **Scope.** Because the telemetry kept the retrieved passages, the analysts searched for the injected text and for the domain in responses and found exactly 312 conversations, with the customers behind them [@ai-handbook-21-3]. Reproduction in a test environment was only partial, as it often is with a probabilistic model; the scope rests on the logs, not on reproduction [@ai-handbook-21-3]. The loyalty platform's sign-in logs showed four sign-ins from addresses never seen for those customers within two days of their clicks, and no other account used those addresses [@ai-assumptions].
 
@@ -89,7 +89,7 @@ Output monitoring is often more reliable than input detection: whatever the inje
 
 # Notifications {#sec-notifications}
 
-The notification map was applied when the takeovers were confirmed at 12:30 on Thursday, the moment of awareness for the GDPR [@ai-handbook-18-1] [@ai-assumptions]. The incident did not stop online orders or replenishment and touched four customers, so under the retailer's interpretation it was not significant for NIS2 [@ai-handbook-18-2]. The shopping assistant is not a high-risk AI system, so AI Act incident reporting did not apply; its classification is recorded [@ai-handbook-19-6] [@ai-handbook-21-3].
+The notification map was applied when the takeovers were confirmed at 12:30 on Thursday, the moment of awareness for the GDPR [@ai-handbook-18-1] [@ai-assumptions]. The incident did not stop online orders or replenishment and touched four customers, so under the retailer's interpretation it was not significant for NIS2 [@ai-handbook-18-2]. The shopping assistant is not a high-risk AI system, so AI Act incident reporting did not apply; its classification is recorded [@ai-handbook-19-6] [@ai-handbook-21-3]. Security operations handed the incident to the product security team, which owns Cyber Resilience Act reporting for the loyalty app [@ai-handbook-18-2]; the Act's reporting obligations apply only from September 2026, so none applied in July [@ai-handbook-18-1].
 
 <!-- notification-deadlines -->
 
@@ -112,8 +112,8 @@ CA-01 to CA-05 are the five actions the review agreed [@ai-handbook-19-6]; CA-06
 
 # Lessons Learned {#sec-lessons_learned}
 
-**What went well.** Customer service escalated within 20 minutes. The switch to disable a retrieval source without a release contained the incident within the hour, and complete telemetry of retrieved content made the scope exact rather than estimated [@ai-handbook-19-6] [@ai-handbook-21-3].
+**What went well.** Customer service escalated within 20 minutes. The switch to disable a retrieval source without a release contained the incident within an hour of the report, and complete telemetry of retrieved content made the scope exact rather than estimated [@ai-handbook-19-6] [@ai-handbook-21-3].
 
 **What went wrong.** A feature change added untrusted content to an assistant that had been reviewed for trusted content only, and every control from moderation to detection was looking at the wrong text. Two days passed before a customer, not a detection, raised the alarm.
 
-**What the review asks.** The review was blameless and named roles, not people [@ai-handbook-19-1]. Its first draft did not: it named the moderator who approved the review and recommended training for moderation staff, and the moderation team stopped contributing to the actions until the facilitator rewrote it in terms of conditions; every summary is now checked by a second facilitator before it circulates [@ai-handbook-19-6].
+**What the review asks.** A blameless review names roles and conditions, not people [@ai-handbook-19-1]. The first draft of this one's summary did not: it named the moderator who approved the review and recommended training for moderation staff, and the moderation team stopped contributing to the actions. The facilitator withdrew it, rewrote it in terms of conditions, since the moderation tooling did not show hidden text, and met the moderation team; the retailer agreed that a second trained facilitator will check every review summary before it circulates [@ai-handbook-19-6].
