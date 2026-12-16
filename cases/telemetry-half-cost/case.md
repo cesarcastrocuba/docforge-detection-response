@@ -1,12 +1,12 @@
 ---
-title: Halving telemetry cost without losing coverage
+title: Halving SIEM ingest without losing coverage
 summary: Facing a SIEM renewal 20 percent dearer and 23 required log sources still missing, the retailer routes telemetry by value through a shared pipeline into the SIEM and a security data lake, halves ingest, raises crown jewel coverage from 54 to 96 percent, and rebuilds the one detection that went silent on the way.
 source:
   title: Detection and Incident Response Handbook (release v1.0.0)
   url: https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch05-security-telemetry-architecture.qmd
   section: "5.6"
 ---
-# Halving telemetry cost without losing coverage
+# Halving SIEM ingest without losing coverage
 
 This is the brief the CISO gives the telemetry platform team and the detection engineering lead.
 Facts marked *(handbook 5.6)* or similar come from the section of the *Detection and Incident
@@ -32,7 +32,7 @@ detections and investigations need, and without silently breaking a detection on
 | Objective | Measure | Target |
 | --- | --- | --- |
 | Stay inside the budget | Yearly SIEM licence | At or below today's 0.9 million euros *(handbook 5.6)* |
-| Collect what is required | Crown jewel sources parsed, searchable and validated | Above 90 percent *(handbook 5.1; assumed)* |
+| Collect what is required | Crown jewel sources parsed, searchable and validated | Above 90 percent *(assumed)* |
 | Keep the history | Investigation history | 13 months *(handbook 5.5)* |
 | Break nothing | Detections that lose their data in a routing change | None *(handbook 5.3)* |
 
@@ -84,6 +84,5 @@ a purple team exercise found a DNS beaconing detection silent *(handbook 5.6)*.
 
 ## Provenance
 
-The figures come from Sections 1.6, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6
-and 10.2 of the *Detection and Incident Response Handbook* v1.0.0; the rest is listed in
+The figures come from Sections 1.6, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 6.2, 6.3, 6.6 and 10.2 of the *Detection and Incident Response Handbook* v1.0.0; the rest is listed in
 `assumptions.yaml`.

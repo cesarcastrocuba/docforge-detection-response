@@ -1,6 +1,6 @@
 id,description,expected,result,date
 C-01,Replay of the purple team's DNS beacon: a corporate laptop queries a test domain every 60 seconds with 5 percent jitter,alert,pass,2025-02-26
-C-02,DNS beacon every 300 seconds from a store back-office server through the store gateway,alert,pass,2025-02-26
+C-02,"DNS beacon every 300 seconds from a store back-office server, logged at the store gateway with the server's own address",alert,pass,2025-02-26
 C-03,HTTP beacon through the proxy every 120 seconds to a newly registered test domain,alert,pass,2025-02-26
 C-04,DNS beacon every 60 seconds with 30 percent jitter,no-alert,pass,2025-02-27
 C-05,A software update agent on every laptop polling its vendor's domain every 15 minutes,no-alert,pass,2025-02-27
@@ -9,3 +9,5 @@ C-07,DNS tunnelling: long random subdomains of one test domain at irregular inte
 C-08,DNS beacon from a cloud workload through the cloud provider's resolver,alert,pass,2025-02-28
 C-09,Routing change in the lab that filters DNS queries out of the lake: the pipeline check fails the change and the forced change trips the source silence alert,alert,pass,2025-03-03
 C-10,A beacon that starts two hours before the end of a 24-hour window and continues into the next run,alert,pass,2025-03-03
+C-11,DNS beacon every 120 seconds with A and AAAA queries for each contact and one retry in ten,alert,pass,2025-03-04
+C-12,DNS beacon every 60 seconds from a laptop that sleeps for eight hours in the window,alert,pass,2025-03-04

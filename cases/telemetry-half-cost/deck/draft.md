@@ -56,7 +56,7 @@ Kicker: The choice
 Source: [@tel-handbook, Section 5.6]
 
 Note:
-Firewall traffic was about a third of our volume and supported three detections; identity and cloud audit logs were a thirtieth of it and supported over a third. That imbalance is what made routing worth more than cutting.
+The cost per source showed why routing was worth more than cutting: one bulky source type supported very few detections, while two small ones supported a large share. The technology evaluation in the papers gives the breakdown.
 
 ---
 
@@ -86,7 +86,7 @@ Kicker: Measures
 Source: [@tel-handbook, Section 5.6]
 
 Note:
-Coverage counts a source only when it is parsed, searchable and validated by a daily test event. The work took about 70 person-days of the telemetry platform team over four months, and the observability team retired its own collection.
+Coverage counts a source only when it is parsed, searchable and validated by a daily test event. The work took about 70 person-days of the telemetry platform team over four months, and the observability team retired its own collection. Net of the lake, the pipeline and the retired collection, we spend about 0.3 million euros a year less than before, and about 0.6 million less than the renewal quote with the new sources would have cost.
 
 ---
 
@@ -100,14 +100,14 @@ type: coverage-matrix
 id: fig-deck-coverage
 title: "What we collect, before and after"
 legend: none
-alt: "Coverage matrix with two columns. Before: identity and cloud audit logs partially collected, application events not collected, firewall history kept for 30 days only, and DNS beaconing detected. After: identity and cloud audit logs and application events fully collected, firewall history kept in full for 13 months in the lake, and DNS beaconing detection rebuilt and validated."
-columns: [{id: before, label: "Before, September 2024", items: [{label: Identity and cloud, coverage: partial}, {label: Application events, coverage: none}, {label: Firewall history, coverage: partial}, {label: DNS beaconing, coverage: full}]}, {id: after, label: "After, March 2025", items: [{label: Identity and cloud, coverage: full}, {label: Application events, coverage: full}, {label: Firewall history, coverage: full}, {label: DNS beaconing, coverage: full}]}]
+alt: "Coverage matrix with two columns. Before: identity and cloud audit logs partially collected, application events not collected, firewall history kept for 30 days only, DNS history kept for 30 days only. After: identity and cloud audit logs fully collected, application events mostly collected, firewall and DNS history kept in full for 13 months in the lake."
+columns: [{id: before, label: "Before, September 2024", items: [{label: Identity and cloud, coverage: partial}, {label: Application events, coverage: none}, {label: Firewall history, coverage: partial}, {label: DNS history, coverage: partial}]}, {id: after, label: "After, March 2025", items: [{label: Identity and cloud, coverage: full}, {label: Application events, coverage: partial}, {label: Firewall history, coverage: full}, {label: DNS history, coverage: full}]}]
 ```
 
 Source: [@tel-assumptions]
 
 Note:
-The DNS beaconing row looks the same before and after. It was not: for three weeks in January it was silent, which the next slide explains.
+Application events are mostly in: the checkout service's events arrive, and a few smaller applications follow this quarter. Crown jewel sources stand at 96 percent, not 100.
 
 ---
 
@@ -121,15 +121,15 @@ One detection lost its data on the way
 Kicker: January
 # A beaconing detection went silent for three weeks and a purple team found it, not us
 
-- DNS logs moved to the lake on 6 January
-- The detection had gained DNS as a second source
+- DNS logs moved to the lake three weeks earlier
+- A later revision had added DNS as a second source
 - Our map still listed only the proxy
-- The SIEM kept only rare and known-bad domains
+- The SIEM kept only known-bad and new domains
 
 Source: [@tel-handbook, Section 5.6]
 
 Note:
-The map of detections to data was built from each detection's description. This one's description had not been updated when DNS was added, so the review that was meant to prevent exactly this passed it.
+The map of detections to data was built in September; the detection gained DNS in November and nobody updated the map. From the day after the exercise until the rebuilt rule went live in March, an engineer ran the search by hand twice a day.
 
 ---
 
@@ -138,8 +138,8 @@ Kicker: Fixed
 # Detections now declare their data, and the pipeline refuses changes that would starve them
 
 ## The detection
-- Rewritten as an hourly lake query
-- Ten validation cases passed
+- Rewritten as a lake query
+- Validated before it went live
 
 ## The control
 - Sources declared in each detection
@@ -152,7 +152,7 @@ Kicker: Fixed
 Source: [@tel-handbook, Section 5.6]
 
 Note:
-The rebuilt detection alerts up to about an hour later than the old SIEM rule could, because it runs on a schedule. We accepted that delay to keep every DNS query out of the expensive tier.
+The rebuilt detection runs every hour and alerts up to about 75 minutes later than the old SIEM rule could; it passed twelve validation cases in the lab. Daily test events and silence alerts come from the telemetry requirements work. We accepted that delay to keep every DNS query out of the expensive tier.
 
 ---
 
@@ -160,7 +160,7 @@ The rebuilt detection alerts up to about an hour later than the old SIEM rule co
 Kicker: What we ask
 # Keep the saving in security: fund the detection backlog's lab and emulation from it
 
-- The saving is about 0.4 million euros a year
+- Net saving about 0.3 million euros a year
 - Coverage is only claimed after emulation
 - The lab caught what our review missed
 - Next routing change: proxy summaries, in June
@@ -173,5 +173,5 @@ The purple team found the broken detection because it tested end to end. The det
 ---
 
 <!-- layout: closing -->
-# Half the cost, more of what matters, and every detection tied to its data
+# Half the ingest, more of what matters, and every detection tied to its data
 Next: the proxy routing change in June, checked by the pipeline before it goes live

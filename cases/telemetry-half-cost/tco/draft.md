@@ -40,13 +40,12 @@ The result depends above all on one number the retailer does not control: the pr
 
 # Scope and Assumptions {#sec-scope_and_assumptions}
 
-The comparison covers the security telemetry platforms and their collection: the SIEM licence, the data lake, the pipeline, the migration or build work, and the observability team's separate collection, which only the pipeline lets the retailer retire [@tel-handbook-5-3]. Three years matches the renewal term the vendor offers [@tel-assumptions]; the handbook asks for costs over several years when an architecture is chosen [@tel-handbook-5-4].
+The comparison covers the security telemetry platforms and their collection: the SIEM licence, the data lake, the pipeline, the migration or build work, and the observability team's separate collection, which only the pipeline lets the retailer retire [@tel-handbook-5-3]. Three years matches the renewal term the vendor offers, and the year runs from February to January [@tel-assumptions]; the handbook asks for costs over several years when an architecture is chosen [@tel-handbook-5-4].
 
 - Today the SIEM takes about 600 GB a day for about 0.9 million euros a year, about 1,500 euros per GB of daily ingest; the renewal quote is 20 percent higher, about 1,800 euros per GB [@tel-handbook-5-6] [@tel-assumptions].
-- The 23 missing source types add about 52 GB a day; the routing in the technology evaluation brings the total to about 290 GB [@tel-assumptions].
-- The vendor has quoted about 0.5 million euros a year for a tier of up to 300 GB a day [@tel-assumptions].
-- The lake's storage and query costs are about 0.1 million euros a year at 13 months of retention [@tel-handbook-5-6].
-- The build takes about 70 person-days of the telemetry platform team over four months [@tel-handbook-5-6]; an internal day is valued at 650 euros [@tel-assumptions].
+- The 23 missing source types add about 52 GB a day, and onboarding them takes about 30 person-days in every scenario; the routing in the technology evaluation targets about 290 GB [@tel-assumptions].
+- The vendor has quoted about 0.5 million euros a year for a tier of up to 300 GB a day, measured as the 30-day average, with 90 days of hot retention; ingest above the tier is charged at the renewal price of about 1,800 euros per GB a year [@tel-assumptions].
+- The lake's storage and query costs are estimated at about 0.1 million euros a year at 13 months of retention, and the build at about 70 person-days of the telemetry platform team over four months; an internal day is valued at 650 euros [@tel-assumptions]. These are the team's estimates; the handbook reports the same figures as outcomes [@tel-handbook-5-6].
 - A vendor change takes about a year, during which the current SIEM must be renewed for one year [@tel-handbook-5-6] [@tel-assumptions].
 - Prices are held flat and undiscounted. Volume growth is tested in the sensitivity.
 
@@ -59,7 +58,7 @@ Costs are in euros. One-off engineering work is capital expenditure; licences, i
 | Category | Renew and add sources | Change SIEM vendor | Pipeline and tiering |
 | :--- | :--- | :--- | :--- |
 | SIEM licence | About 652 GB a day at the renewal price | Current SIEM for the migration year, then the new platform | The 300 GB tier |
-| Data lake | None; 30 days in the SIEM | Depends on the new product; not priced | Storage and queries, 13 months |
+| Data lake | None; 30 days in the SIEM | Depends on the new product; retention beyond its standard not priced | Storage and queries, 13 months; 90 days hot in the SIEM tier |
 | Pipeline | None | None | Infrastructure and 0.3 of an engineer |
 | Build or migration | None | 260 person-days and retraining | 70 person-days |
 | Onboarding the missing sources | 30 person-days | 30 person-days | 30 person-days |
@@ -74,7 +73,7 @@ Costs are in euros. One-off engineering work is capital expenditure; licences, i
 
 | Year | Renew and add sources | Change SIEM vendor | Pipeline and tiering |
 | :--- | ---: | ---: | ---: |
-| 1 (Feb 2025 to Jan 2026) | 1,273,100 | 2,132,100 | 728,000 |
+| 1, February 2025 to January 2026 | 1,273,100 | 2,132,100 | 728,000 |
 | 2 | 1,253,600 | 730,000 | 663,000 |
 | 3 | 1,253,600 | 730,000 | 663,000 |
 | Total | 3,780,300 | 3,592,100 | 2,054,000 |
@@ -102,12 +101,12 @@ The benefits that matter most to security are not priced. Investigation history 
 | The 300 GB tier priced at 0.65 million euros | 2,504,000 | 1,276,300 | Pipeline cheapest |
 | Lake storage and query costs double | 2,354,000 | 1,426,300 | Pipeline cheapest |
 | Build effort doubles to 140 person-days | 2,099,500 | 1,680,800 | Pipeline cheapest |
-| SIEM volume grows 10 percent a year from year 2 | 2,209,000 | 1,935,116 | Pipeline cheapest; the gap widens |
+| SIEM and lake volume grow 10 percent a year from year 2 | 2,211,000 | 1,933,116 | Pipeline cheapest; the tier is exceeded from year 2 |
 
 : Sensitivity of the pipeline's cost {#tbl-sensitivity}
 
-- **The tier price.** The vendor's quote is informal until the renewal is signed. Each 50,000 euros a year on the tier adds 150,000 euros over three years; the pipeline remains cheapest unless the tier costs more than about 1.07 million euros a year, more than today's full licence.
-- **Volume growth.** Under a volume licence, every new source raises the renewal scenario's cost at the full rate, about 364,000 euros over three years at 10 percent growth; in the pipeline only detection-relevant data reaches the SIEM, so growth costs about 155,000 [@tel-handbook-5-3].
+- **The tier price.** The vendor's quote is informal until the renewal is signed. Each 50,000 euros a year on the tier adds 150,000 euros over three years; the pipeline remains cheapest unless the tier costs more than about 1.01 million euros a year, above which the vendor change becomes cheaper; that is more than today's full licence.
+- **Volume growth and headroom.** At about 290 GB the pipeline uses 97 percent of the 300 GB tier from the start. At 10 percent growth a year (an assumption for the test [@tel-assumptions]), SIEM ingest reaches about 319 GB in year 2 and 351 GB in year 3, charged above the tier at the renewal price: about 126,000 euros over three years, plus about 31,000 for the lake. The renewal scenario pays about 364,000 for the same growth. Because new sources are routed by value before they reach the SIEM, growth in the SIEM should be slower than in total volume [@tel-handbook-5-3]; the next routing change, proxy summaries, is the main lever if the average nears the tier.
 - **Lake costs.** Query costs depend on how investigators use the lake. Costs are reported per team and reviewed quarterly.
 - **Broken detections.** The largest risk is not priced: a detection that silently loses its data. The detection-to-data map and the reviews in the technology evaluation are the mitigation; a purple team exercise after the move checks them.
 

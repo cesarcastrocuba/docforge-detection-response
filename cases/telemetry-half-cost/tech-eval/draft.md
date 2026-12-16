@@ -37,7 +37,7 @@ document_control:
 
 # Context and Question {#sec-context_and_question}
 
-The retailer's SIEM is licensed by daily ingest. It takes about 600 GB a day from 31 source types, keeps 30 days and costs about 0.9 million euros a year; the renewal quote is 20 percent higher [@tel-handbook-5-6] [@tel-handbook-5-4]. At the same time the telemetry requirements exercise, which started from the 42 priority techniques and the 19 crown jewels, found 54 required source types: 23 are not collected at all, including the customer platform's identity provider sign-ins, the order database's cloud data access logs and the checkout service's application events, and 9 of the 31 collected are not parsed correctly [@tel-handbook-5-1]. The 12-month plan has no budget for a larger licence [@tel-handbook-5-6].
+The retailer's SIEM is licensed by daily ingest. It takes about 600 GB a day from 31 source types, keeps 30 days and costs about 0.9 million euros a year; the renewal quote is 20 percent higher [@tel-handbook-5-1] [@tel-handbook-5-4] [@tel-handbook-5-6]. At the same time the telemetry requirements exercise, which started from the 42 priority techniques and the 19 crown jewels, found 54 required source types: 23 are not collected at all, including the customer platform's identity provider sign-ins, the order database's cloud data access logs and the checkout service's application events, and 9 of the 31 collected are not parsed correctly [@tel-handbook-5-1]. The 12-month plan has no budget for a larger licence [@tel-handbook-5-6].
 
 The question is how to cut what the retailer pays for its SIEM while adding sources, before the renewal on 1 February 2025 [@tel-assumptions]. The evaluation is written for the CISO, who decides, and for the telemetry platform team, who will build and run the result. It compares approaches, not products.
 
@@ -45,7 +45,7 @@ The question is how to cut what the retailer pays for its SIEM while adding sour
 
 # Evaluated Options {#sec-options}
 
-- **Drop sources.** Stop collecting firewall traffic and proxy logs, the largest volumes. The saving is immediate; the evidence for exfiltration and command-and-control is lost [@tel-handbook-5-6].
+- **Drop sources.** Stop collecting firewall traffic, the largest volume, and proxy logs. The saving is immediate; the evidence for exfiltration and command-and-control is lost [@tel-handbook-5-6].
 - **Change SIEM vendor.** Move to a product licensed by assets or compute rather than volume. The saving is possible, after about a year of migration and retraining [@tel-handbook-5-6]; volume growth then stops driving the price [@tel-handbook-5-3].
 - **Pipeline and tiering.** A shared telemetry pipeline routes each data type by value: data used by real-time detections to the SIEM, investigation data to a security data lake with search, compliance data to archive storage; reduction removes what has no security value [@tel-handbook-5-3]. Detections must be mapped to the data they use first [@tel-handbook-5-6].
 
@@ -69,7 +69,7 @@ The weights reflect the plan's two targets on the board scorecard, parsed teleme
 | Criterion | Drop sources | Change SIEM vendor | Pipeline and tiering |
 | :--- | :--- | :--- | :--- |
 | Coverage of required sources | 2: frees volume for the 23 missing types but removes two the exfiltration and command-and-control scenarios need | 3: the missing types can be added once the new platform runs, a year from now | 5: the missing types are mostly low-volume identity, cloud and application events and fit the SIEM once volume is routed away |
-| Investigation evidence and history | 1: firewall and proxy history is gone for good; retention stays at 30 days | 3: depends on the new product's retention price | 5: full records go to the lake with 13 months of retention |
+| Investigation evidence and history | 1: firewall and proxy history is gone for good; retention stays at 30 days | 3: depends on the new product's retention price | 5: full records of every source go to the lake with 13 months of retention |
 | Cost within the current budget | 4: under budget, at the cost of evidence | 3: under budget from year 2; year 1 pays both platforms | 4: licence and lake together under today's licence, if the vendor prices the lower tier as quoted |
 | Delivery before the February renewal | 5: a configuration change | 1: a year of migration and retraining | 4: four months of work, tight but feasible |
 | Risk to existing detections | 2: three firewall detections and the proxy detections stop | 2: every detection is rewritten for the new query language | 3: some detections must move to the lake; the mapping makes them visible |
@@ -83,10 +83,10 @@ The weights reflect the plan's two targets on the board scorecard, parsed teleme
 | :--- | ---: | ---: | :--- |
 | Firewall allowed connections | 210 | 12 | Hourly summaries to the SIEM; full records to the lake |
 | Endpoint telemetry | 150 | 95 | Event types used by detections; full telemetry 30 days on the endpoint platform |
-| DNS queries | 80 | 6 | Threat intelligence matches and rare domains to the SIEM; all queries to the lake |
-| Proxy | 60 | 60 | Unchanged |
+| DNS queries | 80 | 6 | Threat intelligence matches and the first query of each day to a domain new to the organization to the SIEM; all queries to the lake |
+| Proxy | 60 | 60 | Unchanged in the SIEM; full records also to the lake |
 | Debug and health checks | 35 | 0 | Dropped |
-| Identity provider and cloud audit | 18 | 18 | Unchanged |
+| Identity provider and cloud audit | 18 | 18 | Unchanged in the SIEM; full records also to the lake |
 | Other servers, applications and email | 47 | 47 | Unchanged |
 | The 23 missing source types | 0 | 52 | Added to the SIEM |
 | Total | 600 | 290 | |
@@ -109,12 +109,12 @@ The pipeline leads because it is the only option that raises coverage and histor
 | Equal weights | 3.17 | 2.33 | 4.00 |
 | Both cost criteria doubled | 3.33 | 2.41 | 4.19 |
 | History given no weight | 3.44 | 2.38 | 4.06 |
-| Effort raised to 40% | 3.42 | 2.38 | 3.96 |
-| Delivery tripled to 45% | 3.42 | 2.15 | 4.19 |
+| Effort weight 10 to 40, others unchanged | 3.42 | 2.38 | 3.96 |
+| Delivery weight 15 to 45, others unchanged | 3.42 | 2.15 | 4.19 |
 
 : Scores under other weightings {#tbl-sensitivity}
 
-Dropping sources would win only if coverage and history counted for nothing and effort for half the weight, which would mean choosing a cheaper SIEM over the investigations it exists for. Changing vendor never leads within three years, because year 1 pays for two platforms and a migration; it stays the fallback if volume growth outruns the pipeline's savings, as the handbook's licensing trade-off suggests [@tel-handbook-5-3].
+Dropping sources would win only if coverage and history counted for nothing, which would mean choosing a cheaper SIEM over the investigations it exists for. Changing vendor never leads under any tested weighting, because it is slowest to deliver and riskiest for existing detections; it stays the fallback if volume growth outruns the pipeline's savings, as the handbook's licensing trade-off suggests [@tel-handbook-5-3].
 
 # Recommendation {#sec-recommendation}
 
@@ -166,11 +166,12 @@ Three conditions come with the recommendation:
 | :--- | :--- |
 | A detection loses its data without anyone noticing | Detection-to-data map before each routing change; end-to-end validation of priority detections [@tel-handbook-6-3] |
 | A detection's documented sources are out of date | Sources taken from the queries, not from the descriptions; purple team exercise after the move |
-| Summaries lose evidence an investigation needs | Full records in the lake for 13 months; summaries keep source, destination, port and bytes per hour |
+| Summaries lose evidence an investigation needs | Full records in the lake for 13 months; summaries per source and destination each hour [@tel-handbook-5-3] |
 | Parsers drift after vendor updates | Parsers in version control with sample events and tests in the pipeline's build [@tel-handbook-5-2] |
 | Lake costs grow with queries | Query cost reported per team; retention and partitioning reviewed quarterly |
 | The pipeline drops data during sales peaks | Persistent queues, load tests at several times normal volume, silence alerts [@tel-handbook-5-3] |
-| Employee monitoring data kept longer | Data protection impact assessment agreed with the data protection officer before 13-month retention [@tel-handbook-5-5] |
+| Employee monitoring data kept longer | Data protection impact assessment agreed with the data protection officer and discussed with employee representatives before 13-month retention; access to the lake logged and limited by role [@tel-handbook-5-5] [@tel-handbook-5-4] |
+| The SIEM tier is nearly full from the start | The tier is measured on the 30-day average, so sales peaks are absorbed; new sources are routed by value before they are added; growth is tested in the TCO [@tel-assumptions] |
 
 # Decision and Next Steps {#sec-decision}
 
