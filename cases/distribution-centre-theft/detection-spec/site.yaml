@@ -1,0 +1,5 @@
+summary: "The detection that turns the incident's estate-wide hunt into a daily rule: a service account creating a Windows service on a host outside its baseline, at any site."
+section: "12.6, 8.5"
+shows:
+  - "A Sigma rule with ATT&CK tags and a baseline learned from the data lake"
+  - "Validation cases that replay the incident's steps, including the one the first scoping missed"
