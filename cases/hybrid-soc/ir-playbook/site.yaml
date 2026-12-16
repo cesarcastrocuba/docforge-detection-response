@@ -1,0 +1,5 @@
+summary: "The playbook for a suspicious supplier session through the remote access gateway, rewritten after an alert at 2 a.m. waited five hours in the old provider's mailbox."
+section: "2.6, 16.5"
+shows:
+  - "Sixteen steps by phase and by owner, generated from a CSV file"
+  - "A sequence of the night path from the gateway alert to the supplier's business owner"
