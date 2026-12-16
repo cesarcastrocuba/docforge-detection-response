@@ -1,0 +1,11 @@
+id,description,expected,result,date
+C-01,Replay of 30 April: the service desk resets a regional director's authenticator; a sign-in from an unmanaged laptop follows within minutes and conditional access blocks it,alert,pass,2026-05-11
+C-02,The service desk resets an authenticator; the user signs in from their managed laptop and registers a passkey,no-alert,pass,2026-05-11
+C-03,An authenticator reset with no matching service desk ticket,alert,pass,2026-05-11
+C-04,A user replaces their own authenticator by self-service from a managed device,no-alert,pass,2026-05-11
+C-05,After a service desk reset a new method is registered from an unmanaged browser in another country,alert,pass,2026-05-12
+C-06,A store employee's reset is followed by a sign-in from an enrolled shared store device,no-alert,pass,2026-05-12
+C-07,A reset followed by an unmanaged-device sign-in 30 hours later,no-alert,pass,2026-05-12
+C-08,Reset of an executive's authenticator followed within 24 hours by a sign-in from an unmanaged device; alert at critical severity,alert,pass,2026-05-12
+C-09,Identity provider audit events stop arriving for two hours in working hours,alert,pass,2026-05-13
+C-10,"A reset approved by the line manager through the portal, then a sign-in from an unmanaged device",alert,pass,2026-05-13

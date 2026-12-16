@@ -1,0 +1,5 @@
+summary: "The report of two days in which a hidden instruction in a customer review made the shopping assistant show a phishing link: scope from telemetry, containment by switch, notifications and five actions."
+section: "19.6, 21.3"
+shows:
+  - "A timeline and the notification deadlines generated from two CSV files"
+  - "Five contributing factors stated as conditions, not people"
