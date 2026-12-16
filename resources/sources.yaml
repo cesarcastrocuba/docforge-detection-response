@@ -564,3 +564,123 @@ sources:
     publisher: "DocForge detection and incident response examples"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/docforge-detection-response/blob/main/cases/telemetry-half-cost/assumptions.yaml"
+  - id: ai-handbook
+    title: "Detection and Incident Response Handbook, release v1.0.0"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/releases/tag/v1.0.0"
+  - id: ai-handbook-4-3
+    title: "Detection and Incident Response Handbook, Section 4.3: Severity and Classification"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch04-incident-response-readiness.qmd"
+  - id: ai-handbook-5-6
+    title: "Detection and Incident Response Handbook, Section 5.6: Worked Example — Halving Ingest Cost Without Losing Coverage"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch05-security-telemetry-architecture.qmd"
+  - id: ai-handbook-6-3
+    title: "Detection and Incident Response Handbook, Section 6.3: Testing and Validating Detections"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch06-detection-engineering.qmd"
+  - id: ai-handbook-8-1
+    title: "Detection and Incident Response Handbook, Section 8.1: Identity Attack Techniques"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch08-identity-threat-detection.qmd"
+  - id: ai-handbook-8-3
+    title: "Detection and Incident Response Handbook, Section 8.3: Session and Token Abuse"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch08-identity-threat-detection.qmd"
+  - id: ai-handbook-8-4
+    title: "Detection and Incident Response Handbook, Section 8.4: Automated Identity Response"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch08-identity-threat-detection.qmd"
+  - id: ai-handbook-10-5
+    title: "Detection and Incident Response Handbook, Section 10.5: Abuse of AI Applications"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch10-network-email-application-detection.qmd"
+  - id: ai-handbook-18-1
+    title: "Detection and Incident Response Handbook, Section 18.1: The Notification Map"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch18-regulatory-notification.qmd"
+  - id: ai-handbook-18-2
+    title: "Detection and Incident Response Handbook, Section 18.2: Assessing Significance and Materiality"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch18-regulatory-notification.qmd"
+  - id: ai-handbook-19-1
+    title: "Detection and Incident Response Handbook, Section 19.1: Blameless Reviews for Security Incidents"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch19-post-incident-learning.qmd"
+  - id: ai-handbook-19-2
+    title: "Detection and Incident Response Handbook, Section 19.2: Causes and Contributing Factors"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch19-post-incident-learning.qmd"
+  - id: ai-handbook-19-3
+    title: "Detection and Incident Response Handbook, Section 19.3: Tracking Improvements"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch19-post-incident-learning.qmd"
+  - id: ai-handbook-19-6
+    title: "Detection and Incident Response Handbook, Section 19.6: Worked Example — The Review of the Assistant Prompt-Injection Incident"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch19-post-incident-learning.qmd"
+  - id: ai-handbook-21-1
+    title: "Detection and Incident Response Handbook, Section 21.1: Attacks Using AI"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch21-detection-response-ai.qmd"
+  - id: ai-handbook-21-2
+    title: "Detection and Incident Response Handbook, Section 21.2: Monitoring AI Applications and Agents"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch21-detection-response-ai.qmd"
+  - id: ai-handbook-21-3
+    title: "Detection and Incident Response Handbook, Section 21.3: Incidents Involving AI Systems"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch21-detection-response-ai.qmd"
+  - id: ai-handbook-21-6
+    title: "Detection and Incident Response Handbook, Section 21.6: Worked Example — A Deepfake Call to the Finance Team"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch21-detection-response-ai.qmd"
+  - id: ai-attack
+    title: "MITRE ATT&CK Enterprise matrix"
+    publisher: "The MITRE Corporation"
+    date: "2026-12-16"
+    url: "https://attack.mitre.org/"
+  - id: ai-sigma
+    title: "Sigma detection format, including correlation rules"
+    publisher: "SigmaHQ"
+    date: "2026-12-16"
+    url: "https://sigmahq.io/docs/"
+  - id: ai-owasp-llm
+    title: "OWASP Top 10 for LLM Applications 2025"
+    publisher: "OWASP Foundation"
+    date: "2026-12-16"
+    url: "https://genai.owasp.org/llm-top-10/"
+  - id: ai-atlas
+    title: "MITRE ATLAS"
+    publisher: "The MITRE Corporation"
+    date: "2026-12-16"
+    url: "https://atlas.mitre.org/"
+  - id: ai-gdpr
+    title: "Regulation (EU) 2016/679 (GDPR), Articles 33 and 34"
+    publisher: "European Union"
+    date: "2026-12-16"
+    url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+  - id: ai-assumptions
+    title: "When AI is the attack case: assumptions"
+    publisher: "DocForge detection and incident response examples"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/docforge-detection-response/blob/main/cases/ai-enabled-attacks/assumptions.yaml"

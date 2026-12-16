@@ -1,0 +1,5 @@
+summary: "The detection the service desk's face-swapped video check called for: an authenticator reset followed by any use from an unmanaged device, or a reset without a ticket."
+section: "21.6, 8.1"
+shows:
+  - "Sigma rules with a temporal correlation and ATT&CK tags"
+  - "Validation cases that replay the April reset and the legitimate work around it"

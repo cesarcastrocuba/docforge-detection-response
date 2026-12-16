@@ -1,0 +1,5 @@
+summary: "The shopping assistant's threat model rewritten after a customer review instructed it: reviews as untrusted input, the moderation and index path, and the controls outside the model."
+section: "19.6, 21.2"
+shows:
+  - "A data-flow diagram with the review path and the question path meeting in the index"
+  - "An attack tree of the July attack and the OWASP LLM and ATLAS mapping"

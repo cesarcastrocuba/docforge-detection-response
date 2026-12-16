@@ -1,0 +1,5 @@
+regime,recipient,sent,reference
+other,Registrar and hosting provider of the phishing domain,2026-07-09T08:15Z,Takedown request with evidence; site down at 12:30Z
+gdpr-data-subjects,Four customers whose loyalty accounts were taken over,2026-07-10T09:00Z,Phone call from customer service then email; points restored
+other,27 customers who opened the link,2026-07-10T09:30Z,Email asking them to change their password; no evidence of takeover
+gdpr-authority,Lead supervisory authority,2026-07-11T08:00Z,Four account takeovers through a phishing link shown by the assistant

@@ -1,0 +1,9 @@
+time,event,kind,phase
+2026-07-06T20:14Z,A review with hidden instructions is published on a coffee machine,event,detect
+2026-07-07T05:05Z,The assistant first shows the phishing link,event,detect
+2026-07-07T09:20Z,First loyalty account taken over,event,detect
+2026-07-09T06:10Z,Customer service reports the link,milestone,detect
+2026-07-09T06:55Z,Level 2 declared,milestone,respond
+2026-07-09T07:40Z,Review retrieval disabled,action,respond
+2026-07-09T12:30Z,Phishing site taken down,action,respond
+2026-07-11T08:00Z,Authority notified,milestone,recover
