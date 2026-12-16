@@ -109,3 +109,98 @@ sources:
     publisher: "DocForge detection and incident response examples"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/docforge-detection-response/blob/main/cases/hybrid-soc/assumptions.yaml"
+  - id: dc-handbook
+    title: "Detection and Incident Response Handbook, release v1.0.0"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/releases/tag/v1.0.0"
+  - id: dc-handbook-2-6
+    title: "Detection and Incident Response Handbook, Section 2.6: Choosing a Hybrid SOC"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch02-security-operations-operating-model.qmd"
+  - id: dc-handbook-5-6
+    title: "Detection and Incident Response Handbook, Section 5.6: Halving Ingest Cost Without Losing Coverage"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch05-security-telemetry-architecture.qmd"
+  - id: dc-handbook-6-3
+    title: "Detection and Incident Response Handbook, Section 6.3: Testing and Validating Detections"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch06-detection-engineering.qmd"
+  - id: dc-handbook-8-5
+    title: "Detection and Incident Response Handbook, Section 8.5: Abuse of Non-Human Identities"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch08-identity-threat-detection.qmd"
+  - id: dc-handbook-10-2
+    title: "Detection and Incident Response Handbook, Section 10.2: DNS and Egress Analytics"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch10-network-email-application-detection.qmd"
+  - id: dc-handbook-12-1
+    title: "Detection and Incident Response Handbook, Section 12.1: Alert Triage"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch12-triage-investigation-case-management.qmd"
+  - id: dc-handbook-12-4
+    title: "Detection and Incident Response Handbook, Section 12.4: Scoping an Incident"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch12-triage-investigation-case-management.qmd"
+  - id: dc-handbook-12-6
+    title: "Detection and Incident Response Handbook, Section 12.6: From One Alert to a Scoped Incident"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch12-triage-investigation-case-management.qmd"
+  - id: dc-handbook-14-5
+    title: "Detection and Incident Response Handbook, Section 14.5: Reporting for Legal and Regulatory Use"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch14-digital-forensics.qmd"
+  - id: dc-handbook-15-1
+    title: "Detection and Incident Response Handbook, Section 15.1: Containment Strategies"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch15-containment-eradication-recovery.qmd"
+  - id: dc-handbook-15-2
+    title: "Detection and Incident Response Handbook, Section 15.2: Eradication and Rebuild"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch15-containment-eradication-recovery.qmd"
+  - id: dc-handbook-18-3
+    title: "Detection and Incident Response Handbook, Section 18.3: Evidence and Records"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch18-regulatory-notification.qmd"
+  - id: dc-handbook-18-4
+    title: "Detection and Incident Response Handbook, Section 18.4: Cross-Border Incidents"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch18-regulatory-notification.qmd"
+  - id: dc-handbook-18-6
+    title: "Detection and Incident Response Handbook, Section 18.6: One Incident, Five Notification Clocks"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch18-regulatory-notification.qmd"
+  - id: dc-handbook-22-4
+    title: "Detection and Incident Response Handbook, Section 22.4: Cost and Value"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch22-measuring-detection-response.qmd"
+  - id: dc-attack
+    title: "MITRE ATT&CK Enterprise matrix"
+    publisher: "The MITRE Corporation"
+    date: "2026-12-16"
+    url: "https://attack.mitre.org/"
+  - id: dc-sigma
+    title: "Sigma rules specification"
+    publisher: "SigmaHQ"
+    date: "2026-12-16"
+    url: "https://github.com/SigmaHQ/sigma-specification"
+  - id: dc-assumptions
+    title: "Distribution centre data theft case: assumptions"
+    publisher: "DocForge detection and incident response examples"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/docforge-detection-response/blob/main/cases/distribution-centre-theft/assumptions.yaml"

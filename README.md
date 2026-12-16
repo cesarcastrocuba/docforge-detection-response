@@ -17,4 +17,5 @@ The cases are being written; this table lists each one as it is merged.
 
 | Case | The question | Documents |
 | --- | --- | --- |
+| [Data theft at a distribution centre](cases/distribution-centre-theft/case.md) | How does the retailer account for a data theft to regulators and executives, see the same path next time, and hand the business the risks it now owns? | Incident report, detection specification, risk register, presentation |
 | [A hybrid security operations model](cases/hybrid-soc/case.md) | How can the retailer contain intrusions at any hour without a year of hiring, and prove its incident response plan before peak trading? | Operating model, incident response playbook, exercise plan, presentation |
