@@ -1,0 +1,29 @@
+# Figures the handbook does not give. Each one is illustrative and needs the
+# author's approval before a document uses it (status: proposed -> approved).
+case: ransomware-72-hours
+assumptions:
+  - id: client-profile
+    value: "Quillmere Retail Group as the reference retailer; the remaining on-premises data centre of the enterprise architecture cases' data centre exit; the cyber recovery vault of the security architecture cases, in service since July 2026, whose first full exercise in August did not prove the 24-hour objective for the minimum viable company; the northern distribution centre as one of the two largest; the warehouse management system upgraded to a new version in early September 2026, after the vault's first exercise"
+    used_in: [case, incident-report, postmortem, ir-playbook, deck]
+    why: "The detection cases reuse the architecture trilogy's enterprise and the security cases' vault; the handbook gives no dates and does not name the distribution centre's rank."
+    status: proposed
+  - id: calendar
+    value: "the incident from Friday 18 September 2026 (local times CEST, UTC+2; hours counted from the declaration at 23:45); the contractor sign-in at 22:05; the correction published on Monday 21 September at 09:30; the NIS2 notification on Monday at 18:00; customers notified on Wednesday 23 September; the NIS2 final report on 16 October; the incident closed on 22 October; the review of the statement on 2 October and its postmortem on 9 October; the incident report on 23 October; the board deck on 30 October; playbook PB-01 1.0.0 on 23 August 2024 with the incident response plan, 1.1.0 on 14 March 2025 after the executive exercise and 2.0.0 on 6 November 2026"
+    used_in: [case, incident-report, postmortem, ir-playbook, deck]
+    why: "The handbook gives a Friday, clock times on the night and hours from the start, not dates."
+    status: proposed
+  - id: incident-details
+    value: "the incident number INC-2026-039; the contractor account protected by a password alone on the legacy remote access service; the jump servers on the automatic isolation exception list with the backup servers; about 41 GB actually transferred against the 300 GB claimed; the time and scope of the correction; the root cause conditions beyond those the handbook names; the contractor's password reused from an unrelated breach of a personal account, and no earlier adversary sign-in in the 90 days of remote access logs; the MDR call at 23:05 and the commander's actions before isolation; the backup administration domain and the vault checked within the hour with no access attempts; the contractor account disabled and the remote access service taken offline on the night, decommissioned on 2 October; payments, store systems and the online store unaffected; no payment data taken; the file servers rebuilt after forensic copies; counsel engaged at hour 1 before the retainer; the insurer's 48-hour notice condition; the stolen file list reconstructed by hour 33, employee files confirmed among them at hour 34 and staff told before the leak site statement; the moment of awareness for each regime; the NIS2 final report sent once the incident was handled, with only monitoring outstanding; letters to former staff posted on 22 September; the first warehouse restore test on 21 October and crisis plan 3.2 of 16 October with the shift plan; the retainer's sanctions screening of the group; on 30 October the authority's file still open, the insurance claim under assessment and the board asked not to cut the rehearsal budget in 2027; corrective actions CA-01 to CA-10 with owners and dates; the customer and staff contact volumes"
+    used_in: [incident-report, ir-playbook, deck]
+    why: "The handbook gives the entry, the path, the encryption, the 72-hour timeline, costs and two follow-ups, not the full analysis."
+    status: proposed
+  - id: statement-review
+    value: "the statement review's incident number COM-2026-007; the drafting and approval chain on the night (communications lead drafting from the ransomware template at 01:30, legal review adding the phrase at 03:10, the draft held for the crisis lead's approval at the 09:30 meeting without the forensic lead); fact sheet version 2 at 03:45 saying the contents of the data taken were unknown; the leak site samples being employee documents and the hour-36 statement repeating that customer systems were not affected; the actions CO-01 to CO-08; customer service call volumes"
+    used_in: [incident-report, postmortem, deck]
+    why: "The handbook gives the phrase, its origin in late legal review, the discovery at hour 50 and the new approval rule, not the review."
+    status: proposed
+  - id: playbook
+    value: "playbook number PB-01, its versions and its 20 steps, owners, decisions and target times; the jump server removed from the isolation exception list; the statement gate with an internal senior forensic analyst as forensic lead until the retainer arrives; the escalation of an unacknowledged page to the security operations manager; the notification decision recorded within six hours; the yearly executive exercise and six-monthly review; the breadth table adapted so that encryption confined to one isolated segment stays a segment decision; the shift plan within six hours"
+    used_in: [ir-playbook]
+    why: "The handbook describes the playbook's shape and the changes after the incident, not its steps."
+    status: proposed

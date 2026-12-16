@@ -1,0 +1,9 @@
+id,action,type,priority,owner,due,status,ticket
+CO-01,"Add the forensic lead to the approval of every external statement, for factual accuracy; verified in the next crisis exercise",prevent,p0,Communications lead,2026-10-09,done,CRI-114
+CO-02,Require the communications lead's and the forensic lead's agreement for any departure from an approved template; verified by the exercise's statement log,prevent,p0,Communications lead,2026-10-09,done,CRI-115
+CO-03,"Make every external statement cite the fact sheet version it was drafted from, as notifications already do; verified by an audit of the next three statements",prevent,p1,Communications lead,2026-10-16,done,CRI-116
+CO-04,"Publish the holding statement from the template within an hour of a level 1 declaration, without new assertions; verified in the next crisis exercise",mitigate,p1,Communications lead,2026-10-09,done,CRI-117
+CO-05,"Separate customer systems from customer data in every template, so that a statement about one is never read as the other; verified by the template review",prevent,p1,Communications lead,2026-10-16,done,CRI-118
+CO-06,"Propose a shift plan for the crisis team, legal and communications within six hours of a crisis likely to last over a day; verified in the next exercise",process,p1,Business continuity manager,2026-10-30,open,BCM-81
+CO-07,Find and remove exports of customer data on file servers and block them outside approved systems; verified by a scan with no finding,prevent,p1,Data protection officer,2026-12-18,open,DPO-63
+CO-08,Add an inject to the next executive exercise in which forensics contradicts a published statement; verified by the exercise report,detect,p2,Business continuity manager,2027-03-26,open,BCM-82

@@ -1,0 +1,9 @@
+time,event,kind,phase
+2026-09-18T20:05Z,Contractor account signs in through the legacy remote access service,event,detect
+2026-09-18T20:50Z,Precursor alerts on a jump server,milestone,detect
+2026-09-18T21:30Z,Hypervisor cluster encrypted,event,detect
+2026-09-18T21:45Z,Data centre isolated; level 1,milestone,respond
+2026-09-19T17:45Z,NIS2 early warning; label printing back,action,respond
+2026-09-20T04:45Z,Warehouse system back for the north,milestone,recover
+2026-09-20T23:45Z,Loyalty export found in the stolen files,event,recover
+2026-10-16T08:00Z,NIS2 final report sent,milestone,recover

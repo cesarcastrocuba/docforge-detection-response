@@ -1,0 +1,6 @@
+summary: "The ransomware playbook rewritten after the September crisis: it starts at the first precursor, protects recovery before anything else, and lets no statement out that the forensic lead has not checked."
+section: "16.1, 17.6"
+shows:
+  - "Twenty steps by phase and by owner, generated from a CSV file"
+  - "A sequence from a precursor on a server to a convened crisis team"
+  - "The breadth of containment as a decision table"
