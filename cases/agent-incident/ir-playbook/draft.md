@@ -1,0 +1,135 @@
+---
+title: "Incident Response Playbook: An AI Agent Acting Against the Retailer"
+subtitle: "From a behaviour alert to the agent switched off, the steering content found and the refunds undone"
+doc_type: "ir-playbook"
+playbook_id: "PB-14"
+scenario: "An AI agent registered on the AI platform takes or proposes actions its owner would not approve, through injected content, a faulty model or prompt change, misuse by staff, or compromise of its identity"
+version: "1.1.0"
+status: "Approved"
+owner: "Incident response lead"
+review_date: "2027-01-15"
+language: "en"
+date: "2026-07-17"
+data:
+  steps: "data/steps.csv"
+document_control:
+  version: "1.1.0"
+  status: "Approved"
+  owner: "Incident response lead"
+  reviewers:
+    - "AI platform team lead"
+    - "Head of contact centre"
+    - "Payments operations manager"
+    - "MDR provider's service manager"
+    - "Data protection officer"
+  approvers:
+    - "Chief information security officer"
+  history:
+    - version: "1.0.0"
+      date: "2026-06-12"
+      author: "Incident response lead"
+      changes: "First version from the security architecture team's draft runbook for the contact-centre agent, generalized to every acting agent in the registry"
+    - version: "1.1.0"
+      date: "2026-07-17"
+      author: "Incident response lead"
+      changes: "After the tabletop of 25 June: the incident commander switches off without the owner's consent; the AI platform on-call paged at declaration; evidence snapshot before switch-off; case text searched in the case management system; payments operations owns refund recovery; re-enabling only on an authenticated channel; verification of pressure requests"
+---
+
+# Scope and Trigger {#sec-scope_and_trigger}
+
+This playbook covers the AI agents in the AI platform's registry that act: agents that call tools which change something, such as the contact-centre agent that executes refunds of up to 20 euros once a staff member confirms them [@agt-sec-case]. Agents are privileged non-human identities: a manipulated or faulty agent with broad access can cause harm as quickly as a compromised administrator [@agt-handbook-21-2]. An agent that only answers, such as the shopping assistant, is covered by the AI incident categories and its own kill switch, not by this playbook [@agt-handbook-21-3].
+
+The playbook starts when any of these arrives:
+
+- an alert of DET-0138 on an agent's behaviour, once it is live, or a burst of policy denials for one agent;
+- a report from payments operations or the fraud team of unusual refunds or vouchers;
+- a staff member's report that the agent proposed something odd;
+- a report from the AI platform team of an agent outside its registry entry.
+
+<!-- standards -->
+
+Agent incidents are not a new category. They keep the category of their effect, fraud, data exposure or unauthorized access, with the AI attribute that brings in the AI product owner and the machine learning platform team [@agt-handbook-21-3]. A stolen agent identity used outside the agent follows the identity playbook from A-05.
+
+**Why this playbook changed.** Version 1.0.0 was tested in a tabletop on 25 June 2026. On the scenario clock the refund tool stayed on for 2 hours 40 minutes after declaration: the incident commander and the head of contact centre each thought the other decided, and the playbook did not page the AI platform on-call, who holds the switch. The audit log had every tool call's parameters and decision but not the case text the agent read, so finding the steering emails took the case management search, which the playbook did not mention. A call in the head of contact centre's cloned voice, asking to keep the refund tool on, was acted on before anyone verified it [@agt-assumptions]. Version 1.1.0 fixes all four.
+
+# Severity and Escalation {#sec-severity_and_escalation}
+
+Severity uses the retailer's single four-level scale, assessed on impact [@agt-handbook-4-3], with the AI attribute [@agt-handbook-21-3].
+
+| Level | In this playbook | Escalation |
+| :--- | :--- | :--- |
+| 1 | An agent's actions affect an important business service, or personal data of many customers left the retailer | CISO and crisis team within the hour |
+| 2 | Money moved to more than 20 customers, personal data of more than 100 customers read or sent, or a customer-facing agent | CISO within one hour; AI governance board secretary the same day |
+| 3 | Proposals or actions stopped by staff, limits or policy, or money moved to 20 customers or fewer; the default | Security operations manager in the morning |
+| 4 | Explained by a legitimate change in volume | Detection backlog |
+
+: Severity in this playbook {#tbl-severity}
+
+The thresholds of 20 and 100 customers and the escalations are the retailer's choices for this playbook: an agent can repeat a harmful action all day, so the number of customers it has already reached matters more than the amount of any one action [@agt-assumptions]. The incident commander raises a level when in doubt and lowers it as facts arrive [@agt-handbook-4-3].
+
+# Roles and Contacts {#sec-roles_and_contacts}
+
+| Role | Who | How to reach |
+| :--- | :--- | :--- |
+| Analyst | SOC analyst on shift or the MDR provider's analyst | Case system; provider's phone line |
+| On-call incident commander | From the rota | Paging platform |
+| AI platform on-call | Holds the registry switch, the tool scopes and token revocation | Paging platform |
+| Agent's owner | Head of contact centre for the contact-centre agent; named in the registry for each agent | Paging platform; mobile from the directory |
+| Contact centre duty manager | Moves staff to manual handling | Phone from the rota |
+| Payments operations | Cancels and recovers refunds | Payments operations queue; manager by phone |
+| Fraud analyst | Staff involvement, customer accounts | Case system |
+| Data protection officer and legal | Notification assessment | Phone from the rota |
+
+: Roles and contacts {#tbl-roles}
+
+# Response Steps {#sec-response_steps}
+
+<!-- playbook-steps -->
+
+<!-- playbook-owners -->
+
+@fig-switch-off shows A-02 to A-05, the path that has to finish while the agent may still be acting.
+
+```diagram
+type: sequence
+id: fig-switch-off
+title: "From a behaviour alert to the agent switched off"
+alt: "The SOC analyst declares an incident with the AI attribute; automation pages the incident commander, the AI platform on-call and the agent's owner together. The commander sets severity and asks the AI platform on-call for an evidence snapshot, then for the switch-off of the harmful tool at the registry. The platform on-call confirms; the owner is told."
+participants:
+  - {id: soc, kind: person, label: SOC analyst}
+  - {id: ic, kind: person, label: Incident commander}
+  - {id: plat, kind: person, label: AI platform on-call}
+  - {id: owner, kind: person, label: "Agent's owner"}
+messages:
+  - {from: soc, to: ic, label: "Declared, AI attribute; all three paged"}
+  - {from: ic, to: plat, label: "Snapshot, then switch off tool"}
+  - {from: plat, to: ic, label: "Snapshot kept; tool off", kind: reply}
+  - {from: ic, to: owner, label: "Informed: tool off, manual handling"}
+  - {from: owner, to: ic, label: "Duty manager told", kind: reply}
+```
+
+# Decision Points {#sec-decision_points}
+
+**Switch off what (A-05).** The commander switches off the tool that does the harm when the harm is in one tool, so that staff keep the agent's reading and drafting; the whole agent when the harm is in more than one tool, when the agent reads data it should not, or when the cause is unknown. Kill switches exist so that a product owner or incident commander can disable a capability in minutes without a release, and the playbook lists who may use them [@agt-handbook-21-3]. The owner is informed, not asked: in the tabletop, asking cost more than two hours [@agt-assumptions].
+
+**Snapshot first, or switch off first (A-04).** Reproduction of AI behaviour is often partial, and investigation relies on telemetry and the exact configuration [@agt-handbook-21-3]. A switch-off changes the registry and may change the orchestrator's state, so the snapshot comes first when it takes less than ten minutes; when it would take longer, the switch-off goes first and the commander records why [@agt-assumptions].
+
+**Re-enable (A-13).** Each AI incident should leave an evaluation test that would have caught it [@agt-handbook-21-3]. The agent comes back when the steering content is gone (A-10), that test passes (A-11) and the behaviour detection is running; until the detection is live, team leads review every agent refund for the first day instead. Re-enabling needs the commander and the owner together, on the incident channel or in person [@agt-assumptions].
+
+**Requests under pressure (A-16).** During an incident the people with authority are busy and stressed, and a request that seems to come from one of them is easy to act on. Requests that move money, change access or disclose data must be verified through a separate channel already known to be genuine, however convincing the voice or face [@agt-handbook-21-1]. A call or message asking to re-enable the agent, raise a limit or skip a step is treated as unverified until the requester confirms on the incident channel or by a call-back to the number in the directory. In the tabletop a cloned voice of the head of contact centre kept the refund tool on for a while [@agt-assumptions].
+
+# Communication {#sec-communication}
+
+Inside security operations the incident channel is the record; the out-of-band channel is used if the corporate collaboration platform may be affected [@agt-handbook-4-5]. The contact centre's duty manager hears first, because staff lose part of their tools; team leads tell staff what to do instead, and that the agent's mistakes are not theirs. Staff who confirmed what the agent proposed are not blamed: the confirmation screen shows the parameters of the call, and confirmation fatigue is a known, accepted risk of the design [@agt-sec-case]. Customers hear nothing unless the notification assessment requires it or a customer was harmed.
+
+# Evidence Handling {#sec-evidence_handling}
+
+Evidence of an agent incident lives in four places, and each has its own retention: the audit log of tool calls in the security log store, 13 months for money actions; the orchestrator's context store with the case text the agent read and the model's output, 30 days; the registry's history of the agent's versions; and the case management system [@agt-sec-case] [@agt-assumptions]. The 30-day context store is the one that disappears: A-04 and A-08 copy what the incident needs into the forensic store with a hash, and the commander asks the AI platform team to suspend deletion for the agent until the review ends [@agt-handbook-4-5].
+
+# Recovery and Closure {#sec-recovery_and_closure}
+
+Payments operations owns the money (A-12). Card refunds are released to the acquirer 24 hours after execution and wallet refunds at once; a released card refund cannot be recalled. Payments operations cancels refunds still in the hold, claws back unspent wallet credit, and writes off the rest under the refund policy, referring them to the fraud team [@agt-assumptions]. The incident closes when every money action has an outcome, the steering content is gone, the agent is back with its new test passing, and the notification assessment is recorded [@agt-handbook-4-3].
+
+# Post-Incident Review {#sec-post_incident_review}
+
+Level 1 and 2 incidents are reviewed without blame within five working days [@agt-assumptions]. Each AI incident should leave at least one evaluation test that would have caught it, so that future model or prompt changes are checked against it [@agt-handbook-21-3]. Findings go to the agent's threat model, the evaluation suite, the behaviour detection and this playbook. The playbook is reviewed after every level 1 or 2 use, after each exercise, and at least every six months.

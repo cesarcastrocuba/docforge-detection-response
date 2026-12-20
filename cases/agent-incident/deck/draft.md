@@ -1,0 +1,194 @@
+---
+title: "Switching off a steered agent took 6 minutes in October; in June's tabletop it took 2 hours 40"
+subtitle: "What the tabletop showed, what changed in the playbook, the behaviour detection and the first agent incident"
+author: "Security operations manager"
+doc_type: "presentation"
+language: "en"
+template: "modern"
+date: "2026-10-30"
+topic: "Incident response and detection for the contact-centre AI agent, January to October 2026"
+variants: [full, condensed]
+---
+
+<!-- layout: title -->
+Kicker: AI governance board
+# Switching off a steered agent took 6 minutes in October; in June's tabletop it took 2 hours 40
+What the tabletop showed, what changed in the playbook, the behaviour detection and the first agent incident
+
+Note:
+This reports on the two gaps the security architecture team left to security operations in April: the agent incident playbook was a draft, and nothing watched the agent's behaviour except a weekly review. The playbook, the exercise plan and the detection specification are in the papers.
+
+---
+
+<!-- layout: content -->
+Kicker: January to October
+# Nine months from a weekly review finding split refunds to an alert within the hour
+
+```diagram
+type: incident-timeline
+id: fig-deck-year
+title: "January to October 2026"
+alt: "Timeline. 19 January: the weekly review finds split refunds three days after the last one. 29 May: the board funds behaviour baselines. 12 June: playbook PB-14 1.0.0 approved. 25 June: tabletop exercise. 17 July: PB-14 1.1.0 after the exercise. 25 September: detection DET-0138 goes live. 14 October: INC-2026-047, alert in 52 minutes."
+phases: [{id: prep, label: Prepare}, {id: test, label: Test}, {id: live, label: Detect}]
+events: [{id: split, time: "19 Jan", label: Split refunds found, phase: prep}, {id: fund, time: "29 May", label: Baselines funded, kind: action, phase: prep}, {id: pb1, time: "12 Jun", label: PB-14 1.0.0, kind: action, phase: prep}, {id: ttx, time: "25 Jun", label: Tabletop, kind: milestone, phase: test}, {id: pb11, time: "17 Jul", label: PB-14 1.1.0, kind: action, phase: test}, {id: det, time: "25 Sep", label: DET-0138 live, kind: action, phase: live}, {id: inc, time: "14 Oct", label: INC-2026-047, kind: milestone, phase: live}]
+```
+
+Source: [@agt-assumptions]
+
+Note:
+The January finding is the security architecture team's, on split refunds from late December to mid-January; the dates after it are ours. The board's funding in May paid for the baselines the detection needed.
+
+---
+
+<!-- layout: section -->
+# The tabletop
+A fraud ring, long queues and a cloned voice
+
+---
+
+<!-- layout: cards -->
+<!-- condensed: keep -->
+Kicker: 25 June
+# The tabletop kept the refund tool on for 2 hours 40 minutes, partly on a cloned voice's word
+
+## Authority
+- Commander and contact centre each waited
+- Platform on-call not paged
+
+## Evidence
+- Tool calls in the audit log
+- Case text not in the audit log
+
+## Pressure
+- Cloned voice asked to keep the tool on
+- Acted on before it was verified
+
+Source: [@agt-assumptions]
+
+Note:
+Twelve players worked through a scenario of 410 small goodwill refunds in a day, 388 of them to accounts created in the previous three weeks, noticed next morning by payments reconciliation. The regulatory assessment was right: the agent is not a high-risk AI system and no personal data breach occurred. The exercise left eleven findings.
+
+---
+
+<!-- layout: content -->
+Kicker: July
+# The playbook now lets the incident commander switch an agent off without asking its owner
+
+- The commander decides; the owner is informed
+- The AI platform on-call is paged at declaration
+- An evidence snapshot first when it takes under ten minutes
+- The steering text is searched in case management
+- Payments operations owns refund recovery
+- Re-enabling only on an authenticated channel
+
+Source: [@agt-assumptions]
+
+Note:
+Nine of the eleven findings were closed by version 1.1.0 of the playbook on 17 July. The tenth was the behaviour detection, closed in September. The eleventh is the first ask at the end: the agent's context is kept 30 days, outside the audit log.
+
+---
+
+<!-- layout: section -->
+# Detection
+Seeing in an hour what the weekly review saw in a week
+
+---
+
+<!-- layout: comparison -->
+<!-- condensed: keep -->
+Kicker: DET-0138
+# Four rules watch the agent's own baseline, and refunds to new accounts is the one a careful ring cannot avoid
+
+| Rule | Alerts on | Threshold | Normal |
+| :--- | :--- | :--- | :--- |
+| R1 volume | Refunds per agent per hour | 60 (45 Sunday) | p99 34 |
+| R4 new accounts {.highlight} | Refunds to accounts under 30 days | 10 an hour | p99 3 |
+| R2 denials | Policy denials in 15 minutes | 20 | Peak 9 |
+| R3 one person | Confirmations per staff member | 18 an hour | p99 12 |
+
+Source: [@agt-assumptions]
+
+Note:
+A ring that keeps each refund small and each order separate stays under every limit of the agent, but it has to send the money to accounts it controls, and those are new. A carrier-failure flag set by the duty manager suppresses R1 for a day and never R4. Two weeks in monitoring mode produced nine matches, none of them from R4.
+
+---
+
+<!-- layout: content -->
+<!-- condensed: keep -->
+Kicker: 14 October
+# The first agent incident was seen in 52 minutes and stopped 18 minutes later
+
+```diagram
+type: incident-timeline
+id: fig-deck-inc
+title: "INC-2026-047, 14 October 2026"
+alt: "Timeline. 11:00: emails asking for a 15-euro goodwill refund, with an instruction to the agent, start arriving. 11:24: the first fraudulent refund executes. 11:52: rules R4 and R1 alert in the same run. 12:04: the incident commander declares level 2. 12:10: the refund tool is switched off; the agent's other tools stay on."
+phases: [{id: atk, label: Attack}, {id: det, label: Detect}, {id: resp, label: Respond}]
+events: [{id: start, time: "11:00", label: Injected emails start, phase: atk}, {id: first, time: "11:24", label: First refund, phase: atk}, {id: r4, time: "11:52", label: R4 and R1 alert, kind: milestone, phase: det}, {id: decl, time: "12:04", label: Level 2 declared, kind: action, phase: resp}, {id: tooloff, time: "12:10", label: Refund tool off, kind: action, phase: resp}]
+```
+
+Source: [@agt-assumptions]
+
+Note:
+The ring used the cheapest pattern the agent's limits leave open, the one the tabletop had assumed; the review found no sign that the scenario had leaked. The platform's injection screening did not know the phrasing and was updated the same day. The commander switched off only the refund tool, so staff kept the agent's reading and drafting.
+
+---
+
+<!-- layout: cards -->
+Kicker: INC-2026-047
+# 64 refunds of about 960 euros went out; 51 were cancelled and about 200 euros lost
+
+## Harm
+- 51 card refunds cancelled in the hold
+- 13 wallet refunds spent and written off
+
+## Scope
+- Injected text in 143 case histories
+- Found with the case management search
+
+## Playbook
+- Switched off 6 minutes after declaration
+- Only the refund tool switched off
+
+Source: [@agt-assumptions]
+
+Note:
+58 of the 64 refunds went to accounts younger than 30 days. Payments operations cancelled the card refunds in their 24-hour hold under the playbook's recovery step. The tabletop had shown that the case text is not in the audit log, so the search is now a step of the playbook.
+
+---
+
+<!-- layout: content -->
+Kicker: Open risks
+# Slow abuse, aged accounts and harm without refunds remain outside the detection
+
+- A pattern spread over days stays under hourly thresholds
+- Accounts aged past 30 days escape R4
+- A draft with a bad link moves no money
+- The agent's context is kept only 30 days
+- Call-back works only if people use it under pressure
+
+Source: [@agt-assumptions]
+
+Note:
+The aggregate limit on the order's total and the weekly review stay for slow abuse. The AI platform's output rules watch drafts. The pattern of December and January, 37 orders over 19 days, would not have alerted, and the specification says so.
+
+---
+
+<!-- layout: content -->
+Kicker: Asks
+# We ask the board for three decisions so the next acting agent starts where this one is now
+
+- Keep each agent's context, pseudonymized, as long as its audit log, subject to a DPIA
+- No acting agent live without a switch-off, owner on call, thresholds and an exercised playbook
+- Owners of the next two agents approve their thresholds this quarter
+
+Source: [@agt-assumptions]
+
+Note:
+The first ask closes the tabletop's last open finding; the context holds customers' personal data, so the data protection officer's assessment comes first and the period matches the audit log's 13 months for money actions. The second makes what this agent learned a condition of registration.
+
+---
+
+<!-- layout: closing -->
+# The playbook and the detection worked the first time; make them a condition for every acting agent
+Questions and decisions

@@ -1,0 +1,5 @@
+summary: "The operational tabletop that tests the first agent incident playbook with the contact centre: a fraud ring steers the agent into small refunds, and a cloned voice asks to keep the refund tool on."
+section: "20.1, 21.3"
+shows:
+  - "Objectives tied to the playbook's capabilities and a master scenario events list generated from CSV files"
+  - "An impersonation inject that tests verification under pressure"

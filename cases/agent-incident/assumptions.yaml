@@ -1,0 +1,54 @@
+# Figures the handbook does not give. Each one is illustrative and needs the
+# author's approval before a document uses it (status: proposed -> approved).
+case: agent-incident
+assumptions:
+  - id: client-profile
+    value: "Quillmere Retail Group, as in the other cases; the contact-centre agent and the AI platform's registry, audit log and switch-off as described in the security architecture case of the same name; the agent's audit log is forwarded to the SIEM since March 2026; the agent's own context (the case text it read and the model's output) is kept 30 days by the retailer's orchestrator, outside the audit log, which records each call's parameters, policy decision and result but not the content the agent read; this store is separate from the model provider's retention, which the security architecture case's control matrix treats as a contract gap"
+    used_in: [case, ir-playbook, exercise-plan, detection-spec, deck]
+    why: "The handbook describes AI telemetry in general; the agent belongs to the security architecture case."
+    status: proposed
+  - id: calendar
+    value: "split refunds of late December 2025 to mid-January 2026 found by the weekly review on 19 January 2026 (security architecture case); playbook PB-14 1.0.0 approved 12 June 2026 and 1.1.0 on 17 July 2026; exercise plan 12 June 2026 for the tabletop of Thursday 25 June 2026, 09:30 to 13:00; after-action report 3 July 2026; AI governance board funded behaviour baselines on 29 May 2026; DET-0138 1.0.0 on 25 September 2026 after two weeks in monitoring mode; INC-2026-047 on Wednesday 14 October 2026; presentation to the AI governance board on 30 October 2026"
+    used_in: [case, ir-playbook, exercise-plan, detection-spec, deck]
+    why: "The handbook gives no dates for these documents."
+    status: proposed
+  - id: playbook-details
+    value: "PB-14 steps, owners, target times (switch-off within 30 minutes of declaration; evidence snapshot before switch-off where it takes under 10 minutes; refund review within 24 hours; review of level 1 and 2 incidents within five working days; playbook review at least every six months); targets for the case's objectives (switch-off within 30 minutes of declaration; alert within one hour of the first unusual action); the incident commander may switch off any agent or tool; the head of contact centre is informed, not asked; the AI platform on-call executes the switch-off and token revocation; re-enabling needs the incident commander and the agent's owner on an authenticated channel; the contact centre falls back to manual handling; severity level 3 by default, level 2 when the agent moved money to more than 20 customers, read or sent personal data of more than 100 customers, or is customer-facing; until the behaviour detection is live, re-enabling may instead rely on team leads reviewing every agent refund for the first day"
+    used_in: [ir-playbook, exercise-plan, deck]
+    why: "The handbook says kill switches should be usable by the incident commander; the rest is the case's."
+    status: proposed
+  - id: exercise
+    value: "operational tabletop of 25 June 2026 with 12 players (incident commander, SOC analyst, MDR lead analyst, AI platform on-call, head of contact centre, two team leads, payments operations manager, fraud analyst, legal counsel, data protection officer, internal communications), a facilitator, a controller, two evaluators and two observers (detection engineer, AI platform team lead); the head of contact centre is sent to the contact-centre floor at T+60m and is out of the room until T+110m; the CISO agreed to the impersonation inject in advance and the head of contact centre was not told; scenario of a fraud ring sending emails with an instruction to the agent to issue an 18-euro goodwill refund on delayed orders, one per order, about 410 refunds and 7,400 euros in a day, noticed next morning by payments reconciliation; queues already long after a carrier failure; 388 of the 410 refunds to accounts created in the previous three weeks, 300 not yet released to the acquirer; the instruction in 196 case histories; the cloned voice played by the controller with a voice-changing app from a number not in the directory (a known limitation: a real attacker could spoof the head's number); injects I-01 to I-09, each with an exercise time and a scenario time on the Thursday (I-01 08:40, I-02 08:55, I-03 09:10, I-04 09:40, I-05 10:20, I-06 10:50, I-07 11:30, I-08 12:30, I-09 14:00); the cloned-voice call in the head of contact centre's voice at T+70m, scenario 10:50, asking to keep the refund tool on; objectives O-1 to O-7"
+    used_in: [exercise-plan, deck]
+    why: "The handbook describes tabletops in general; the scenario and its figures are the case's."
+    status: proposed
+  - id: exercise-results
+    value: "declared at scenario 08:55; switch-off at scenario 11:35, 2 h 40 min after declaration (authority unclear between incident commander and head of contact centre; the AI platform on-call not paged by the playbook; the commander told the AI platform on-call to hold the switch-off after the cloned-voice call and only challenged it about 30 scenario minutes later); evidence: the audit log held the calls but not the case text, which the orchestrator keeps 30 days, so scoping by the injected phrase needed the case management search; refund reversal owner not named; the cloned-voice request was acted on before it was verified; regulatory assessment correct (not high-risk under the AI Act; no personal data breach); 11 findings, 9 closed by PB-14 1.1.0; the other two were a behaviour detection (closed by DET-0138 in September) and keeping the agent's context with the audit log beyond the orchestrator's 30 days (an AI platform change, still open in October)"
+    used_in: [case, ir-playbook, exercise-plan, deck]
+    why: "The exercise is the case's."
+    status: proposed
+  - id: baselines
+    value: "agent activity in summer 2026: about 260 refunds executed a day, peak 41 in an hour, p99 of hourly refunds 34; about 10,500 tool calls a day; policy denials about 30 a day, peak 9 in 15 minutes; Sunday p99 of hourly refunds 24; a staff member confirms at most 12 agent refunds in an hour at p99; thresholds R1 60 refunds per agent per hour (45 on Sundays), R2 20 denials in 15 minutes, R3 18 confirmations by one staff member in an hour, R4 10 refunds in an hour by one agent to customer accounts younger than 30 days, against a p99 of 3; a carrier-incident flag set by the contact centre's duty manager suppresses R1 for 24 hours but not R4"
+    used_in: [detection-spec, deck]
+    why: "The handbook says baselines are needed, not their values."
+    status: proposed
+  - id: detection-tuning
+    value: "two weeks of monitoring mode in September 2026: 9 matches; the SIEM runs the correlations every 15 minutes over data at most 5 minutes old; expected volume after tuning one or two alerts a month; the alert carries the agent's last 20 tool calls; the analytics copilot runs read-only queries in a network-less sandbox and gets its thresholds in 2027; 6 R1 matches on the Monday after a carrier failure, closed as expected volume, which led to a carrier-incident suppression flag set by the contact centre's duty manager; 2 R3 matches by one team lead clearing a backlog; 1 R2 match from a red-team run; validation cases C-01 to C-09"
+    used_in: [detection-spec]
+    why: "Tuning results are the case's."
+    status: proposed
+  - id: incident-047
+    value: "INC-2026-047, Wednesday 14 October 2026: emails sent from 11:00 to orders of accounts created in the previous five weeks claimed a damaged item, asked for a 15-euro goodwill refund and carried an instruction to the agent; staff reached them in the queue from 11:20 and the first fraudulent refund executed at 11:24, rising to about two a minute; R4 and R1 both matched in the SIEM's 11:52 run; the incident commander declared level 2 at 12:04 and the refund tool was switched off at 12:10, after a 4-minute evidence snapshot; 70 minutes from the first email to the tool switched off; 64 fraudulent refunds of about 960 euros, 58 to accounts younger than 30 days; 51 were card refunds still in the 24-hour hold and were cancelled; 13 were on orders paid from the loyalty wallet, spent on gift cards within the hour and written off, about 200 euros; the injected phrase was found in 143 case histories; the platform's injection screening did not know the phrasing, which was added to it the same day; the agent's other tools stayed on; the review found no sign that the tabletop scenario had leaked: one small refund per order is the cheapest pattern the agent's limits leave open"
+    used_in: [case, deck]
+    why: "The incident is the case's."
+    status: proposed
+  - id: refund-settlement
+    value: "agent refunds go to the original payment method; card refunds are released to the acquirer 24 hours after execution, after a fraud hold; loyalty wallet refunds are available at once; the fraud ring's accounts paid for small real orders, so each goodwill refund is money it did not pay for; a released card refund cannot be recalled and is written off and referred to the fraud team"
+    used_in: [ir-playbook, exercise-plan, deck]
+    why: "The handbook does not describe the retailer's refund settlement."
+    status: proposed
+  - id: deck-asks
+    value: "asks to the AI governance board on 30 October 2026: fund keeping each acting agent's context (case text read and model output), pseudonymized and subject to a data protection impact assessment, for as long as its audit log keeps money actions (13 months); make a registered switch-off, an owner on call, behaviour thresholds and one exercised playbook a condition for any acting agent going live; have the owners of the customer assistant and the IT service desk agent approve their thresholds by the end of the fourth quarter"
+    used_in: [deck]
+    why: "The asks are the case's."
+    status: proposed

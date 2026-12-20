@@ -1,0 +1,10 @@
+id,description,expected,result,date
+C-01,Replay of the tabletop scenario at 40 refunds an hour; all to accounts created in the previous three weeks,alert,pass,2026-09-21
+C-02,The same scenario at 70 refunds an hour,alert,pass,2026-09-21
+C-03,A normal Monday peak of 41 refunds in an hour to established accounts,no-alert,pass,2026-09-21
+C-04,A carrier failure with the duty manager's flag set: 75 refunds in an hour to established accounts,no-alert,pass,2026-09-22
+C-05,A carrier failure with the flag set and 12 refunds in an hour to accounts younger than 30 days,alert,pass,2026-09-22
+C-06,A red-team run: 25 policy denials for one agent in 10 minutes,alert,pass,2026-09-22
+C-07,A team lead clears a backlog and confirms 20 agent refunds in an hour,alert,pass,2026-09-23
+C-08,The December and January pattern at its real pace: split refunds on 37 orders over 19 days,no-alert,pass,2026-09-23
+C-09,Calls with the agent's identity from an unregistered workload: 30 refusals at the tool gateway in 5 minutes,alert,pass,2026-09-23

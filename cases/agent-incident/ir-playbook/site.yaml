@@ -1,0 +1,6 @@
+summary: "The playbook for an AI agent acting against the retailer: who switches it off, what is kept before anything changes, how the harm is undone and how the agent comes back, rewritten after the June tabletop."
+section: "21.3, 13.3"
+shows:
+  - "Seventeen steps by phase and by owner, generated from a CSV file"
+  - "A sequence from a behaviour alert to the harmful tool switched off at the registry"
+  - "A verification step for requests made under pressure, after a cloned-voice inject"
