@@ -1,0 +1,5 @@
+summary: "Twelve slides for the AI governance board: what the tabletop showed, what changed in the playbook, the behaviour detection, the first agent incident and three asks."
+section: "21.3"
+shows:
+  - "An incident timeline from the January split refunds to the October incident"
+  - "An incident timeline of INC-2026-047, from the first injected email to the refund tool switched off"

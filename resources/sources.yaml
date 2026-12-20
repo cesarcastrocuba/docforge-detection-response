@@ -679,3 +679,78 @@ sources:
     publisher: "DocForge detection and incident response examples"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/docforge-detection-response/blob/main/cases/ai-enabled-attacks/assumptions.yaml"
+  - id: agt-handbook
+    title: "Detection and Incident Response Handbook, release v1.1.0"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/releases/tag/v1.1.0"
+  - id: agt-handbook-4-3
+    title: "Detection and Incident Response Handbook, Section 4.3: Severity and Classification"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.1.0/manuscript/chapters/ch04-incident-response-readiness.qmd"
+  - id: agt-handbook-4-5
+    title: "Detection and Incident Response Handbook, Section 4.5: Out-of-Band Communication and Tooling"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.1.0/manuscript/chapters/ch04-incident-response-readiness.qmd"
+  - id: agt-handbook-13-3
+    title: "Detection and Incident Response Handbook, Section 13.3: Human-in-the-Loop and Safety"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.1.0/manuscript/chapters/ch13-automation-orchestration.qmd"
+  - id: agt-handbook-20-1
+    title: "Detection and Incident Response Handbook, Section 20.1: Tabletop Exercises"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.1.0/manuscript/chapters/ch20-exercises-adversary-emulation.qmd"
+  - id: agt-handbook-21-1
+    title: "Detection and Incident Response Handbook, Section 21.1: Attacks Using AI"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.1.0/manuscript/chapters/ch21-detection-response-ai.qmd"
+  - id: agt-handbook-21-2
+    title: "Detection and Incident Response Handbook, Section 21.2: Monitoring AI Applications and Agents"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.1.0/manuscript/chapters/ch21-detection-response-ai.qmd"
+  - id: agt-handbook-21-3
+    title: "Detection and Incident Response Handbook, Section 21.3: Incidents Involving AI Systems"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.1.0/manuscript/chapters/ch21-detection-response-ai.qmd"
+  - id: agt-handbook-21-6
+    title: "Detection and Incident Response Handbook, Section 21.6: A Deepfake Call to the Finance Team"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.1.0/manuscript/chapters/ch21-detection-response-ai.qmd"
+  - id: agt-sec-case
+    title: "Delegated authority for the contact-centre agent (security architecture case)"
+    publisher: "DocForge security architecture examples"
+    date: "2026-12-20"
+    url: "https://github.com/cesarcastrocuba/docforge-security-architecture/blob/main/cases/contact-centre-agent/case.md"
+  - id: agt-attack
+    title: "MITRE ATT&CK Enterprise matrix"
+    publisher: "The MITRE Corporation"
+    date: "2026-12-20"
+    url: "https://attack.mitre.org/"
+  - id: agt-atlas
+    title: "MITRE ATLAS"
+    publisher: "The MITRE Corporation"
+    date: "2026-12-20"
+    url: "https://atlas.mitre.org/"
+  - id: agt-sigma
+    title: "Sigma detection format, including correlation rules"
+    publisher: "SigmaHQ"
+    date: "2026-12-20"
+    url: "https://sigmahq.io/docs/"
+  - id: agt-hseep
+    title: "Homeland Security Exercise and Evaluation Program (HSEEP), 2020 doctrine"
+    publisher: "Federal Emergency Management Agency"
+    date: "2026-12-20"
+    url: "https://www.fema.gov/emergency-managers/national-preparedness/exercises/hseep"
+  - id: agt-assumptions
+    title: "Agent incident case: assumptions"
+    publisher: "DocForge detection and incident response examples"
+    date: "2026-12-20"
+    url: "https://github.com/cesarcastrocuba/docforge-detection-response/blob/main/cases/agent-incident/assumptions.yaml"

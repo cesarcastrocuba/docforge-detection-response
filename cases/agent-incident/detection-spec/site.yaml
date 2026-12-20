@@ -1,0 +1,5 @@
+summary: "The behaviour detection for acting AI agents that the tabletop showed was missing: refund volume, refunds to new accounts, policy denial bursts and confirmations by one staff member, against each agent's own baseline."
+section: "21.2, 13.3"
+shows:
+  - "Sigma event-count correlations on the AI platform's tool gateway audit log, with ATT&CK and ATLAS mapping"
+  - "Validation cases that replay the tabletop and document what the detection cannot see"
