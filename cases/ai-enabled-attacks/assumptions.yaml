@@ -18,19 +18,19 @@ assumptions:
     why: "The handbook gives the counts, the containment within an hour and the five actions, not the times or the notifications."
     status: proposed
   - id: threat-model
-    value: "the threat list T-01 to T-18 with ratings and statuses, the elements and boundaries of the data-flow diagram, the residual ratings and their owners, the red team of September 2026 as the validation of 2.0.0"
+    value: "the threat list T-01 to T-18 with ratings and statuses, the elements and boundaries of the data-flow diagram, the residual ratings and their owners; T-16 rated high until 30 September 2026, with 60 percent of loyalty accounts on the second factor on 28 August, a limit of 20 euros of points a day for the rest and the rejected option of blocking their redemptions; the filter on phone numbers, email and web addresses written as text; the red team of September 2026 as the validation of 2.0.0, with ten attempts without a link besides the handbook's 50, two of which got an address spelled out in words past the filter, fixed in October"
     used_in: [threat-model, deck]
     why: "The handbook gives the five contributing factors and actions, not the model."
+    status: proposed
   - id: threat-model-controls
-    value: "a second factor for loyalty redemptions for all accounts from September 2026; reviews only from verified purchases; promotions answered only from the promotions service; product descriptions indexed from the product catalogue through the same pipeline; the model provider contracted not to retain or train on prompts; a red team after each new data source or model change"
+    value: "a second factor for loyalty redemptions for all accounts by 30 September 2026; reviews only from verified purchases; promotions answered only from the promotions service; product descriptions indexed from the product catalogue through the same pipeline; the model provider contracted not to retain or train on prompts; a red team after each new data source or model change"
     used_in: [threat-model, deck]
     why: "The handbook names the five actions of the review, not the surrounding controls of the loyalty and review platforms."
     status: proposed
   - id: deck-asks
-    value: "the register of AI features kept by security architecture, each feature owned by its product lead, reported to the risk forum in March 2027"
+    value: "the register of AI features kept by security architecture as an extension of the AI platform's agent registry, each feature owned by its product lead, reported to the risk forum in March 2027; the contact centre agent's incident of 14 October 2026 reported to the AI governance board and not to this forum"
     used_in: [deck]
     why: "The handbook's checklist asks for kill switches, logging and AI Act classification, not who keeps the register or when it is reported."
-    status: proposed
     status: proposed
   - id: detection-details
     value: "detection number DET-0085, its versions, the Sigma rules, the 24-hour window, the event names, the validation cases C-01 to C-10 and their results, the monitoring-mode volumes; the in-person check at a store or office and the line manager's approval through the service desk portal"

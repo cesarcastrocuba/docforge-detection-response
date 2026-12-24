@@ -1,5 +1,5 @@
 ---
-title: "AI-enabled attacks reached us three times this year; layered controls stopped two"
+title: "AI-enabled attacks reached us three times between April and July; layered controls stopped two"
 subtitle: "A synthesized CFO, a cloned voice at the service desk and a poisoned review in the shopping assistant: what held, what failed and what we changed"
 author: "Chief information security officer"
 doc_type: "presentation"
@@ -12,11 +12,11 @@ variants: [full, condensed]
 
 <!-- layout: title -->
 Kicker: Risk forum
-# AI-enabled attacks reached us three times this year; layered controls stopped two
+# AI-enabled attacks reached us three times between April and July; layered controls stopped two
 A synthesized CFO, a cloned voice at the service desk and a poisoned review in the shopping assistant
 
 Note:
-This is the year-end report on the three AI-enabled incidents of this year. The incident report on the shopping assistant, its revised threat model and the detection for authenticator resets are in the papers.
+This is the report on the three AI-enabled attacks of April to July. The customer who steered the contact centre's agent into small refunds on 14 October is a separate case: the AI governance board reviewed it on 30 October, and the last slide's request applies to that agent too. The incident report on the shopping assistant, its revised threat model and the detection for authenticator resets are in the papers.
 
 ---
 
@@ -162,7 +162,7 @@ Kicker: Fixed
 Source: [@ai-handbook, Section 19.6]
 
 Note:
-The revised threat model in the papers sets the residual risk of an injection at medium by design: we do not trust the model to resist it, so every control that makes an injection harmless sits outside the model.
+The revised threat model in the papers sets the residual risk of an injection at medium by design: we do not trust the model to resist it, so every control that makes an injection harmless sits outside the model. The red team also made ten attempts without a link. Two got a web address past the filter by spelling it out in words; that pattern was added to the filter and to the evaluation suite in October.
 
 ---
 
@@ -178,7 +178,7 @@ Kicker: Open risks
 Source: [@ai-handbook, Section 21.6]
 
 Note:
-The revised threat model in the papers keeps five threats at a medium residual risk, injection among them, and the loyalty programme owner accepted the phishing risk outside the app; the second factor for redemptions limits the loss. In the six months after the first call, staff reported four further calls or messages invoking executives, all verified as fraudulent through call-back and none successful.
+The revised threat model in the papers keeps five threats at a medium residual risk, injection among them. Phishing outside the app was rated high until the second factor for redemptions covered every account at the end of September; the loyalty programme owner has accepted what remains. In the six months after the first call, staff reported four further calls or messages invoking executives, all verified as fraudulent through call-back and none successful.
 
 ---
 
@@ -194,7 +194,7 @@ Kicker: What we ask
 Source: [@ai-handbook, Section 21.6]
 
 Note:
-The forum is asked to make these four conditions for any AI feature going live or changing its data, together with the rule from the assistant's review that a new data source needs a threat model update first. Each feature's product lead would own them, and security architecture would keep the register of AI features.
+The forum is asked to make these four conditions for any AI feature going live or changing its data, together with the rule from the assistant's review that a new data source needs a threat model update first. Each feature's product lead would own them. Security architecture would extend the agent registry the AI platform already keeps to every AI feature, so that there is one register and not two.
 
 ---
 
