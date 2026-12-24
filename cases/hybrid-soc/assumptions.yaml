@@ -17,6 +17,16 @@ assumptions:
     used_in: [operating-model, deck]
     why: "The two worked examples estimate the in-house option differently; the decision document uses the estimate made at decision time."
     status: proposed
+  - id: log-archive
+    value: "the managed security service contract includes a 13-month archive of the retailer's firewall and proxy logs, which the provider stores but does not watch; the retailer's SIEM holds the same logs for 30 days; the operating model of April 2024 records the archive and leaves a longer history to the telemetry evaluation of September 2024, but its exit plan has no step to export the archive"
+    used_in: [operating-model, deck]
+    why: "The handbook says the old provider deleted 13 months of logs 30 days after exit, not how it came to hold them."
+    status: proposed
+  - id: nis2-early
+    value: "the retailer applies the NIS2 notification times as policy from 2024, before the national law that transposes the directive binds it"
+    used_in: [ir-playbook, exercise-plan]
+    why: "The playbook and the exercise date from August and September 2024; the directive's national measures apply from 18 October 2024."
+    status: proposed
   - id: playbook
     value: "playbook PB-04 for supplier gateway sessions, its 17 steps, owners, decision criteria and target times; the six-hour target for recording the notification decision, set to leave time for a 24-hour NIS2 early warning; the outage exception to suspension; the confirmation of engineer, time and device; the 30-day activity review as a restoration condition; the scoping beyond the reached hosts; the monthly test page on the first Tuesday; the decision to put the incident response policy's delegation in the operating model before the policy was written"
     used_in: [ir-playbook, operating-model]

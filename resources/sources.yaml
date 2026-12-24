@@ -109,6 +109,11 @@ sources:
     publisher: "DocForge detection and incident response examples"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/docforge-detection-response/blob/main/cases/hybrid-soc/assumptions.yaml"
+  - id: soc-nis2
+    title: "Directive (EU) 2022/2555 (NIS2), Articles 23 and 41: Reporting obligations; Transposition"
+    publisher: "European Parliament and Council of the European Union"
+    date: "2022-12-14"
+    url: "https://eur-lex.europa.eu/eli/dir/2022/2555/oj"
   - id: dc-handbook
     title: "Detection and Incident Response Handbook, release v1.0.0"
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"

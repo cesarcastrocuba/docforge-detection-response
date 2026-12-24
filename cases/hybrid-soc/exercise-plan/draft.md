@@ -45,7 +45,7 @@ The scenario joins three things the retailer has just changed. The supplier gate
 
 # Objectives and Capabilities {#sec-objectives_and_capabilities}
 
-Each objective names a capability of the plan and the criteria the evaluators judge it by. The objectives follow the plan's parts in the order a real incident would use them.
+Each objective names a capability of the plan and the criteria the evaluators judge it by. The objectives follow the plan's parts in the order a real incident would use them. O-4 includes the NIS2 early warning although the duty does not bind the retailer yet: member states apply their national measures from 18 October 2024, a month after the exercise, and the plan applies the directive's times early as policy [@soc-nis2] [@soc-assumptions].
 
 <!-- exercise-objectives -->
 

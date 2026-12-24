@@ -252,7 +252,7 @@ Kicker: The lesson
 Source: [@soc-handbook, Section 23.6]
 
 Note:
-When the hunts in the acquired estate found the web shell on the old webshop server, with a dwell time of about seven months, the investigation needed proxy logs from that period to see what the adversary downloaded and from where. Nobody had asked the old provider for an export before it deleted them.
+When the hunts in the acquired estate found the web shell on the old webshop server, with a dwell time of about seven months, the investigation needed proxy logs from that period to see what the adversary downloaded and from where. Nobody had asked the old provider for an export before it deleted them. The operating model of April 2024 noted that the provider archived these logs for 13 months while our own SIEM kept 30 days. Its exit plan covered the detections and the parallel run but not the archive.
 
 ---
 
