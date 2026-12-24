@@ -97,7 +97,7 @@ Five notification deadlines from one moment of awareness
 <!-- layout: cards -->
 <!-- condensed: keep -->
 Kicker: From 03:10 on 12 June
-# Every deadline was met, from one fact sheet
+# Every deadline was met; one notice did not use the fact sheet
 
 ## Day one
 - Insurer at 04:30
@@ -175,7 +175,7 @@ Kicker: Root cause
 Source: [@dc-assumptions]
 
 Note:
-The entry point and the transfer are the handbook's account of the incident; the analysis of why each step was possible is the retailer's post-incident review. The logistics board receives the risk register with an owner and a measure for each condition.
+The analysis of why each step was possible comes from the post-incident review. The logistics board receives the risk register with an owner and a measure for each condition.
 
 ---
 

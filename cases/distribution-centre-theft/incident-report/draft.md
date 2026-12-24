@@ -139,7 +139,7 @@ CA-01 and CA-02 come from the incident's two failure points [@dc-handbook-12-6] 
 
 # Lessons Learned {#sec-lessons_learned}
 
-**What went well.** Triage that looked at what the entity did next turned a single endpoint alert into a scoped intrusion within the hour. Silent scoping, with blocks on known infrastructure, let the team contain nine hosts in one coordinated action without stopping shipping. The decision to notify each regime from one fact sheet met every deadline with time to spare [@dc-handbook-18-6].
+**What went well.** Triage that looked at what the entity did next turned a single endpoint alert into a scoped intrusion within the hour. Silent scoping, with blocks on known infrastructure, let the team contain nine hosts in one coordinated action without stopping shipping. The decision to notify each regime as its clock required met every deadline with time to spare [@dc-handbook-18-6]; the single fact sheet behind it held for every notice but the NIS2 notification.
 
 **What did not.** The scope stopped at the first site's network, and the adversary's second foothold stayed for two days. Two teams drafted figures from two documents and reported two different numbers to two authorities. And the theft itself was invisible: 1.2 GB left a warehouse server with no alert.
 
