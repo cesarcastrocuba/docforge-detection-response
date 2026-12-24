@@ -13,7 +13,7 @@ assumptions:
     why: "The handbook gives a Wednesday, clock times, days after the event and durations, not dates; local times are CEST."
     status: proposed
   - id: incident-details
-    value: "the incident number INC-2025-018; the scope table's confidence levels; the root cause's conditions beyond the exploited vulnerability (no gateway in front of the server, the patch not applied, the service account's unused rights, no upload alert on that server); corrective actions CA-04 to CA-09 with owners and dates; the supplier's fix published twelve days before exploitation; the manifests of delivered parcels in the staged archive; the tenth host's remote access tool installed over the network as a Windows service; the day-three notifications stating the cross-border count and the tenth host"
+    value: "the incident number INC-2025-018; the scope table's confidence levels; the root cause's conditions beyond the exploited vulnerability (no gateway in front of the server, the patch not applied, the service account's unused rights, no upload alert on that server); corrective actions CA-04 to CA-09 with owners and dates; the supplier's fix published twelve days before exploitation; the manifests of delivered parcels in the staged archive; the tenth host's remote access tool installed over the network as a Windows service; the day-three notifications stating the cross-border count and the tenth host; the shipment files sent to the carriers again over the backup route, which made some replenishment and home deliveries hours late while outbound shipping continued"
     used_in: [incident-report, deck]
     why: "The handbook gives the entry point, the movement, the transfer and two failure points, not the post-incident analysis."
     status: proposed

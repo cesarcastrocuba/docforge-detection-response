@@ -56,7 +56,7 @@ All times in the text are local (CEST, UTC+2); the tables show UTC.
 
 : Impact {#tbl-impact}
 
-The figures come from the forensic report and the notification work [@dc-handbook-14-5] [@dc-handbook-18-6]. Payment data was ruled out by the forensic examination, not assumed: the affected servers do not store or process it. The warehouse systems are an important business service with a four-hour tolerance for disruption to outbound shipping, and outbound shipping was never stopped [@dc-handbook-12-6].
+The figures come from the forensic report and the notification work [@dc-handbook-14-5] [@dc-handbook-18-6]. Payment data was ruled out by the forensic examination, not assumed: the affected servers do not store or process it. The warehouse systems are an important business service with a four-hour tolerance for disruption to outbound shipping, and outbound shipping was never stopped [@dc-handbook-12-6]. Replenishment and home delivery were disrupted all the same: lorries kept leaving, but the shipment files had to be sent to the carriers again over the backup route, so some store and home deliveries left hours after their slot [@dc-assumptions].
 
 # Timeline {#sec-timeline}
 

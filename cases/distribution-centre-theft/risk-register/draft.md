@@ -120,7 +120,7 @@ R-06, inconsistent figures in notifications, has its treatment in place: the fac
 
 : Scores now and after treatment {#tbl-target}
 
-R-01, R-03 and R-07 stay medium at best, because no treatment changes what a successful attack or a day without shipping would cost; the logistics board accepts that when it approves the plan. Taking the exchange servers off the internet altogether was considered and rejected: carriers would need the retailer's client software on their side, which the smaller ones cannot run [@dc-assumptions].
+Seven of the eight risks stay medium after treatment, at scores of 8 to 10; only R-06 becomes low. For six of the seven the treatments lower the likelihood and not what a successful attack or a day without shipping would cost. For R-05 they lower the impact and not the likelihood. The logistics board accepts all seven when it approves the plan. Taking the exchange servers off the internet altogether was considered and rejected: carriers would need the retailer's client software on their side, which the smaller ones cannot run [@dc-assumptions].
 
 The scoping and fact sheet treatments for R-04 and R-06 come from the incident [@dc-handbook-12-6] [@dc-handbook-18-6] and the gateway for R-01 from the rebuild [@dc-handbook-15-2]; the other treatments, the retention period and the measures are the retailer's own [@dc-assumptions].
 

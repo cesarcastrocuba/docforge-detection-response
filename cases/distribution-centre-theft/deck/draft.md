@@ -67,24 +67,24 @@ The commander blocked the adversary's known addresses at once, so nothing more c
 
 <!-- layout: cards -->
 Kicker: Impact
-# About 85,000 customers' names and addresses left; shipping never stopped
+# About 85,000 customers' names and addresses left; shipping continued with several hours of disruption
 
 ## Data
 - 1.2 GB of manifests sent
-- Names and delivery addresses
+- About 85,000 customers' names and delivery addresses
+
+## Operations
+- Outbound shipping never stopped
+- Replenishment and home delivery disrupted for several hours
 
 ## Not affected
 - No payment data
 - Not stored on those servers
 
-## Customers
-- About 85,000
-- Names and addresses
-
-Source: [@dc-handbook, Section 14.5]
+Source: [@dc-handbook, Section 18.6]
 
 Note:
-The theft happened before the first alert; the response could limit the adversary's stay, not undo the transfer. Payment data was ruled out by the forensic examination of the servers, not assumed.
+The theft happened before the first alert; the response could limit the adversary's stay, not undo the transfer. Payment data was ruled out by the forensic examination of the servers, not assumed. Lorries kept leaving on the backup exchange route from 03:10, but shipment files had to be sent to the carriers again, so some store replenishment and home deliveries ran hours late.
 
 ---
 
