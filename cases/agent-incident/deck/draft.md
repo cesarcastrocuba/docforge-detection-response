@@ -1,5 +1,5 @@
 ---
-title: "Switching off a steered agent took 6 minutes in October; in June's tabletop it took 2 hours 40"
+title: "In June's tabletop nobody knew who could switch the agent off; in October it took minutes"
 subtitle: "What the tabletop showed, what changed in the playbook, the behaviour detection and the first agent incident"
 author: "Security operations manager"
 doc_type: "presentation"
@@ -12,7 +12,7 @@ variants: [full, condensed]
 
 <!-- layout: title -->
 Kicker: AI governance board
-# Switching off a steered agent took 6 minutes in October; in June's tabletop it took 2 hours 40
+# In June's tabletop nobody knew who could switch the agent off; in October it took minutes
 What the tabletop showed, what changed in the playbook, the behaviour detection and the first agent incident
 
 Note:
@@ -49,7 +49,7 @@ A fraud ring, long queues and a cloned voice
 <!-- layout: cards -->
 <!-- condensed: keep -->
 Kicker: 25 June
-# The tabletop kept the refund tool on for 2 hours 40 minutes, partly on a cloned voice's word
+# The tabletop kept the refund tool on for 2 hours 40 of scenario time, partly on a cloned voice's word
 
 ## Authority
 - Commander and contact centre each waited
@@ -58,6 +58,7 @@ Kicker: 25 June
 ## Evidence
 - Tool calls in the audit log
 - Case text not in the audit log
+- 110 refunds gone before anyone stopped them
 
 ## Pressure
 - Cloned voice asked to keep the tool on
@@ -66,7 +67,7 @@ Kicker: 25 June
 Source: [@agt-assumptions]
 
 Note:
-Twelve players worked through a scenario of 410 small goodwill refunds in a day, 388 of them to accounts created in the previous three weeks, noticed next morning by payments reconciliation. The regulatory assessment was right: the agent is not a high-risk AI system and no personal data breach occurred. The exercise left eleven findings.
+The 2 hours 40 minutes are on the scenario clock, which jumps between injects. They cannot be compared with the minutes of a real incident; what they show is that two people each waited for the other. Twelve players worked through a scenario of 410 fraudulent goodwill refunds in a day, among about 260 genuine ones, 388 of the 410 to accounts created in the previous three weeks, noticed next morning by payments reconciliation. The regulatory assessment was right: the agent is not a high-risk AI system and no personal data breach occurred. The exercise left eleven findings.
 
 ---
 
@@ -76,15 +77,15 @@ Kicker: July
 
 - The commander decides; the owner is informed
 - The AI platform on-call is paged at declaration
-- An evidence snapshot first when it takes under ten minutes
-- The steering text is searched in case management
-- Payments operations owns refund recovery
+- Evidence snapshot first if under ten minutes
+- Steering text searched in case management
+- Payments operations stops the refund release within the hour
 - Re-enabling only on an authenticated channel
 
 Source: [@agt-assumptions]
 
 Note:
-Nine of the eleven findings were closed by version 1.1.0 of the playbook on 17 July. The tenth was the behaviour detection, closed in September. The eleventh is the first ask at the end: the agent's context is kept 30 days, outside the audit log.
+Nine of the eleven findings were closed by version 1.1.0 of the playbook on 17 July. It also names deputies: a page nobody acknowledges within 15 minutes goes to the security operations manager and to the role's deputy. The tenth was the behaviour detection, closed in September. The eleventh is the first ask at the end: the agent's context is kept 30 days, outside the audit log.
 
 ---
 
@@ -116,21 +117,21 @@ A ring that keeps each refund small and each order separate stays under every li
 <!-- layout: content -->
 <!-- condensed: keep -->
 Kicker: 14 October
-# The first agent incident was seen in 52 minutes and stopped 18 minutes later
+# The first agent incident alerted 28 minutes after the first refund and was stopped 18 minutes later
 
 ```diagram
 type: incident-timeline
 id: fig-deck-inc
 title: "INC-2026-047, 14 October 2026"
-alt: "Timeline. 11:00: emails asking for a 15-euro goodwill refund, with an instruction to the agent, start arriving. 11:24: the first fraudulent refund executes. 11:52: rules R4 and R1 alert in the same run. 12:04: the incident commander declares level 2. 12:10: the refund tool is switched off; the agent's other tools stay on."
+alt: "Timeline. 11:00: emails asking for a 15-euro goodwill refund, with an instruction to the agent, start arriving. 11:24: the first fraudulent refund executes. 11:52: rule R4, refunds to new accounts, alerts. 11:58: the analyst declares an incident and everyone is paged. 12:04: the incident commander sets level 2. 12:10: the refund tool is switched off; the agent's other tools stay on."
 phases: [{id: atk, label: Attack}, {id: det, label: Detect}, {id: resp, label: Respond}]
-events: [{id: start, time: "11:00", label: Injected emails start, phase: atk}, {id: first, time: "11:24", label: First refund, phase: atk}, {id: r4, time: "11:52", label: R4 and R1 alert, kind: milestone, phase: det}, {id: decl, time: "12:04", label: Level 2 declared, kind: action, phase: resp}, {id: tooloff, time: "12:10", label: Refund tool off, kind: action, phase: resp}]
+events: [{id: start, time: "11:00", label: Injected emails start, phase: atk}, {id: first, time: "11:24", label: First refund, phase: atk}, {id: r4, time: "11:52", label: R4 alerts, kind: milestone, phase: det}, {id: decl, time: "11:58", label: Analyst declares, kind: action, phase: resp}, {id: lvl, time: "12:04", label: Level 2 set, kind: action, phase: resp}, {id: tooloff, time: "12:10", label: Refund tool off, kind: action, phase: resp}]
 ```
 
 Source: [@agt-assumptions]
 
 Note:
-The ring used the cheapest pattern the agent's limits leave open, the one the tabletop had assumed; the review found no sign that the scenario had leaked. The platform's injection screening did not know the phrasing and was updated the same day. The commander switched off only the refund tool, so staff kept the agent's reading and drafting.
+The target is an alert within an hour of the first unusual action, and this one took 28 minutes. R4 fired alone. Refund volume reached R1's 60 an hour only in the next run, at 12:07, when the commander had already set level 2. The ring used the cheapest pattern the agent's limits leave open, the one the tabletop had assumed; the review found no sign that the scenario had leaked. The platform's injection screening did not know the phrasing and was updated the same day. The commander switched off only the refund tool, so staff kept the agent's reading and drafting.
 
 ---
 
@@ -147,13 +148,13 @@ Kicker: INC-2026-047
 - Found with the case management search
 
 ## Playbook
-- Switched off 6 minutes after declaration
+- Switched off 12 minutes after declaration
 - Only the refund tool switched off
 
 Source: [@agt-assumptions]
 
 Note:
-58 of the 64 refunds went to accounts younger than 30 days. Payments operations cancelled the card refunds in their 24-hour hold under the playbook's recovery step. The tabletop had shown that the case text is not in the audit log, so the search is now a step of the playbook.
+The 12 minutes run from the analyst's declaration at 11:58 to the switch-off at 12:10, against a limit of 30. 58 of the 64 refunds went to accounts younger than 30 days. Payments operations stopped the release of all the agent's card refunds at 12:40, 42 minutes after the declaration, cancelled the 51 fraudulent ones and released the genuine ones the same evening. The notification decision was recorded at 16:30: no personal data left the retailer and no important service was affected, so nobody outside had to be notified. The tabletop had shown that the case text is not in the audit log, so the search is now a step of the playbook.
 
 ---
 

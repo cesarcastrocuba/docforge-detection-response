@@ -56,7 +56,7 @@ All times in the text are local (CEST, UTC+2); the tables show UTC.
 
 : Impact {#tbl-impact}
 
-The figures come from the forensic report and the notification work [@dc-handbook-14-5] [@dc-handbook-18-6]. Payment data was ruled out by the forensic examination, not assumed: the affected servers do not store or process it. The warehouse systems are an important business service with a four-hour tolerance for disruption to outbound shipping, and outbound shipping was never stopped [@dc-handbook-12-6].
+The figures come from the forensic report and the notification work [@dc-handbook-14-5] [@dc-handbook-18-6]. Payment data was ruled out by the forensic examination, not assumed: the affected servers do not store or process it. The warehouse systems are an important business service with a four-hour tolerance for disruption to outbound shipping, and outbound shipping was never stopped [@dc-handbook-12-6]. Replenishment and home delivery were disrupted all the same: lorries kept leaving, but the shipment files had to be sent to the carriers again over the backup route, so some store and home deliveries left hours after their slot [@dc-assumptions].
 
 # Timeline {#sec-timeline}
 
@@ -95,21 +95,19 @@ The commander chose the third and recorded the reasoning in the case at 00:25 [@
 
 **Coordinated containment.** At 03:10 all nine hosts were isolated, both accounts disabled, the file transfer server taken offline and carriers switched to the backup exchange route; time from first alert to coordinated containment was 3 hours 30 minutes [@dc-handbook-12-6]. The commander recorded 03:10 as the moment of awareness for NIS2 and GDPR and raised the incident to level 1 [@dc-handbook-18-6].
 
-**The tenth host.** Scoping had searched for the tools and addresses seen at the first site and traced the administrator account only within that site's network. Two days later a hunt for the adversary's techniques across all four distribution centres found one more host at a second site, with a different remote access tool, installed with the same administrator account before it was disabled [@dc-handbook-12-6]. It was contained the same day.
+**The tenth host.** Scoping had searched for the tools and addresses seen at the first site and traced the administrator account only within that site's network. Two days later a hunt for the adversary's techniques across all four distribution centres found one more host at a second site, with a different remote access tool, installed over the network as a Windows service with the same administrator account before it was disabled [@dc-handbook-12-6] [@dc-assumptions]. It was contained the same day.
 
 **Eradication and recovery.** All ten affected hosts were rebuilt from golden images rather than cleaned, because the adversary had held administrative rights. The file transfer server was rebuilt on a patched version behind the supplier access gateway, both compromised accounts were replaced with new ones, and a sweep of directory and cloud configuration against snapshots from before the intrusion found and removed a scheduled task and a second remote access tool installation [@dc-handbook-15-2].
 
 # Root Cause {#sec-root_cause}
 
-The adversary entered through a vulnerability in the managed file transfer server that carriers use to exchange shipment files [@dc-handbook-12-6]. Three conditions turned that entry into a data theft, and a fourth made it larger:
+The adversary entered through a vulnerability in the managed file transfer server that carriers use to exchange shipment files [@dc-handbook-12-6]. Three conditions turned that entry into a data theft, a fourth made it larger and a fifth kept the adversary's last foothold open:
 
 1. **An internet-facing exchange server inside the warehouse network.** The server faced carriers on the internet and sat in the same network as the warehouse servers it exchanged files with, without the supplier access gateway in front of it. The supplier's fix had been published twelve days before the exploitation and was scheduled for the next monthly maintenance window [@dc-assumptions].
 2. **A service account with rights it never used.** The account that runs the file exchange could log on to other servers and create services there. Nothing alerted when it did something it had never done [@dc-assumptions].
 3. **No alert on the transfer.** 1.2 GB left a warehouse server for a hosting provider before any alert fired [@dc-handbook-12-6]. Uploads to file transfer and hosting services are one of the destinations network detections should watch, and none watched this server [@dc-handbook-10-2].
-
 4. **Manifests kept after delivery.** The 4 GB the adversary staged included manifests of parcels delivered long before: nothing deleted manifest files from warehouse servers after delivery, so the theft reached more customers than the shipments in flight [@dc-assumptions]. Keeping personal data no longer than its purpose needs is a GDPR principle, and the supervisory authority may ask about it.
-
-One more condition made the response slower than it needed to be: the scoping traced compromised accounts within the first site only, so the tenth host stayed reachable for two days.
+5. **Scoping that stopped at one site.** The checklist did not say how far to trace a compromised account, so the team traced both within the first site and the tenth host stayed reachable for two days [@dc-handbook-12-6].
 
 # Notifications {#sec-notifications}
 
@@ -117,7 +115,7 @@ Five clocks ran from 03:10: four statutory, under NIS2 and GDPR, and the insurer
 
 <!-- notification-deadlines -->
 
-The early warning stated a suspected malicious cause and no known cross-border impact. The GDPR notification went to the lead supervisory authority under the one-stop-shop [@dc-handbook-18-4]. The early warning had stated no known cross-border impact; by day three the count showed about 9,000 customers in a neighbouring member state, and both day-three notifications said so. The NIS2 incident notification, sent after the tenth host was found that morning, included it [@dc-assumptions]. Customers were notified on day seven by email and, for about 12,000 without an email address, by letter [@dc-handbook-18-6].
+The incident was significant under the retailer's agreed reading of NIS2, which counts any exposure of the personal data of more than 10,000 people. The early warning stated a suspected malicious cause and no known cross-border impact. By day three the count showed about 9,000 customers in a neighbouring member state, and both day-three notifications said so. The GDPR notification went to the lead supervisory authority under the one-stop-shop at 11:00 [@dc-handbook-18-4]; the NIS2 incident notification went at 16:00 and included the tenth host, found at 12:30 that day [@dc-assumptions]. Customers were notified on day seven by email and, for about 12,000 without an email address, by letter [@dc-handbook-18-6].
 
 The figures did not stay consistent. The GDPR notification stated about 85,000 customers, a count of unique customers after removing duplicates across manifests. The NIS2 incident notification, drafted five hours later by the compliance team from the forensic interim report, stated about 92,000 "records affected" without saying that this counted duplicates. The CSIRT and the supervisory authority noticed the difference, and the retailer sent a clarification to both [@dc-handbook-18-6]. The supervisory authority asked two follow-up questions; its file is open at the date of this report.
 
@@ -128,7 +126,7 @@ The figures did not stay consistent. The GDPR notification stated about 85,000 c
 | CA-01 | Trace every compromised account's activity across the whole estate, and search for techniques as well as indicators, in the scoping checklist | Security operations manager | 2025-06-30 | Done |
 | CA-02 | Fact sheet of record for every level 1 and 2 incident, each figure with its derivation; every notification cites the fact sheet version it was drafted from | Data protection officer | 2025-07-31 | Done |
 | CA-03 | File transfer server rebuilt on a patched version behind the supplier access gateway | Head of logistics IT | 2025-06-20 | Done |
-| CA-04 | Detection for a service account that creates services or logs on where it never does, across all sites (DET-0112) | Detection engineering lead | 2025-08-29 | In progress |
+| CA-04 | Detection for a service installed remotely by a service account outside its baseline or by an administrator outside a change, across all sites (DET-0112) | Detection engineering lead | 2025-08-29 | In progress |
 | CA-05 | Detection for large uploads from servers to hosting and file transfer services | Detection engineering lead | 2025-09-30 | Planned |
 | CA-06 | Remove interactive and remote logon rights from service accounts that do not need them, starting with logistics | Identity team lead | 2025-10-31 | In progress |
 | CA-07 | Internet-facing exchange servers in the vulnerability management tier with the shortest fix target | Head of infrastructure | 2025-08-29 | In progress |
@@ -141,7 +139,7 @@ CA-01 and CA-02 come from the incident's two failure points [@dc-handbook-12-6] 
 
 # Lessons Learned {#sec-lessons_learned}
 
-**What went well.** Triage that looked at what the entity did next turned a single endpoint alert into a scoped intrusion within the hour. Silent scoping, with blocks on known infrastructure, let the team contain nine hosts in one coordinated action without stopping shipping. The decision to notify each regime from one fact sheet met every deadline with time to spare [@dc-handbook-18-6].
+**What went well.** Triage that looked at what the entity did next turned a single endpoint alert into a scoped intrusion within the hour. Silent scoping, with blocks on known infrastructure, let the team contain nine hosts in one coordinated action without stopping shipping. The decision to notify each regime as its clock required met every deadline with time to spare [@dc-handbook-18-6]; the single fact sheet behind it held for every notice but the NIS2 notification.
 
 **What did not.** The scope stopped at the first site's network, and the adversary's second foothold stayed for two days. Two teams drafted figures from two documents and reported two different numbers to two authorities. And the theft itself was invisible: 1.2 GB left a warehouse server with no alert.
 

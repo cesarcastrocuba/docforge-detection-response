@@ -94,11 +94,14 @@ a reduced range and heavy manual effort in the north for the thirty-one hours un
 
 This section is written after the fact. Response costs were about 0.9 million euros and lost
 sales in the northern region about 2.1 million euros. The legacy remote access service was shut
-down two months ahead of plan *(handbook 17.6)*.
+down two months ahead of plan *(handbook 17.6)*. The warehouse system and label printing moved from the
+clean room back to the rebuilt cluster on 27 September. A week later, on 4 October, with this
+incident still open, an adversary deleted the click and collect databases. The retainer found no
+link between the two, and the second incident, INC-2026-044, has its own case *(assumed)*.
 
 ## Provenance
 
-The figures come from Sections 2.5, 4.3, 4.4, 4.5, 7.2, 14.5, 15.1, 15.4, 15.5, 16.1, 17.1, 17.2, 17.3,
+The figures come from Sections 2.5, 2.6, 4.3, 4.4, 4.5, 7.2, 14.5, 15.1, 15.4, 15.5, 16.1, 17.1, 17.2, 17.3,
 17.4, 17.5, 17.6, 18.1, 18.2, 18.3, 18.5, 19.1, 19.2 and 19.3 of the *Detection and Incident
 Response Handbook* v1.0.0 and Section 21.6 of the *Security Architecture Handbook* v1.0.0; the
 rest is listed in `assumptions.yaml`.

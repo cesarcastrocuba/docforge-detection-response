@@ -8,7 +8,7 @@ assumptions:
     why: "The detection cases reuse the architecture trilogy's enterprise and the security cases' vault; the handbook gives no dates and does not name the distribution centre's rank."
     status: proposed
   - id: calendar
-    value: "the incident from Friday 18 September 2026 (local times CEST, UTC+2; hours counted from the declaration at 23:45); the contractor sign-in at 22:05; the correction published on Monday 21 September at 09:30; the NIS2 notification on Monday at 18:00; customers notified on Wednesday 23 September; the NIS2 final report on 16 October; the incident closed on 22 October; the review of the statement on 2 October and its postmortem on 9 October; the incident report on 23 October; the board deck on 30 October; playbook PB-01 1.0.0 on 23 August 2024 with the incident response plan, 1.1.0 on 14 March 2025 after the executive exercise and 2.0.0 on 6 November 2026"
+    value: "the incident from Friday 18 September 2026 (local times CEST, UTC+2; hours counted from the declaration at 23:45); the contractor sign-in at 22:05; the correction published on Monday 21 September at 09:30; the NIS2 notification on Monday at 18:00; customers notified on Wednesday 23 September; the NIS2 final report on 16 October; the incident closed on 22 October; the review of the statement on 2 October, two working days later than the five the rule allows, and its postmortem on 9 October; the incident report on 23 October; the facilitated review of INC-2026-039 planned for 28 October, four working days after closure, and held that day, confirming the report's causes, adding no action and asking that each decision point of the playbook open with its rule; the board deck on 30 October; playbook PB-01 1.0.0 on 23 August 2024 with the incident response plan, 1.1.0 on 14 March 2025 after the executive exercise and 2.0.0 on 6 November 2026"
     used_in: [case, incident-report, postmortem, ir-playbook, deck]
     why: "The handbook gives a Friday, clock times on the night and hours from the start, not dates."
     status: proposed
@@ -22,8 +22,13 @@ assumptions:
     used_in: [incident-report, postmortem, deck]
     why: "The handbook gives the phrase, its origin in late legal review, the discovery at hour 50 and the new approval rule, not the review."
     status: proposed
+  - id: relation-inc-2026-044
+    value: "the northern warehouse system and label printing moved from the clean room back to the rebuilt hypervisor cluster on Sunday 27 September 2026; heightened monitoring from 21 September and hunts on 28 September and 21 October before the closure of 22 October; no link found between this incident and the click and collect incident INC-2026-044 of 4 October 2026, open until 5 November: different ways in, no shared addresses, tools or accounts, the retainer working on both; the statement rule agreed at the review of 2 October and first used on 4 October for the storefront notice, ten minutes after the decision to suspend, and the apology"
+    used_in: [case, incident-report, postmortem, ir-playbook, deck]
+    why: "The handbook tells the two incidents in separate chapters without dates; the cases place them sixteen days apart and must say how they relate."
+    status: proposed
   - id: playbook
-    value: "playbook number PB-01, its versions and its 20 steps, owners, decisions and target times; the jump server removed from the isolation exception list; the statement gate with an internal senior forensic analyst as forensic lead until the retainer arrives; the escalation of an unacknowledged page to the security operations manager; the notification decision recorded within six hours; the yearly executive exercise and six-monthly review; the breadth table adapted so that encryption confined to one isolated segment stays a segment decision; the shift plan within six hours"
+    value: "playbook number PB-01, its versions and its 20 steps, owners, decisions and target times; the jump server removed from the isolation exception list; the statement gate with an internal senior forensic analyst as forensic lead until the retainer arrives; the escalation of an unacknowledged page to the security operations manager; the notification decision recorded within six hours; the yearly executive exercise and six-monthly review; the breadth table adapted so that encryption confined to one isolated segment stays a segment decision; the shift plan within six hours; the commander pre-authorized up to a whole data centre or one store region, and isolating region by region while the chief operating officer decides on all stores"
     used_in: [ir-playbook]
     why: "The handbook describes the playbook's shape and the changes after the incident, not its steps."
     status: proposed

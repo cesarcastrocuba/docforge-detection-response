@@ -57,7 +57,7 @@ All times in the text are local (CEST, UTC+2); the generated timeline and notifi
 
 : Impact {#tbl-impact}
 
-The counts are the handbook's [@ai-handbook-19-6]; what the accounts exposed, the redemptions and the assistant's tools are the case's [@ai-assumptions]. The assistant itself never saw a customer's password: the credentials were typed into the attacker's page, outside the app.
+The counts come from the review of the incident [@ai-handbook-19-6]; what the accounts exposed, the redemptions and the assistant's tools come from the investigation's records [@ai-assumptions]. The assistant itself never saw a customer's password: the credentials were typed into the attacker's page, outside the app.
 
 # Timeline {#sec-timeline}
 
@@ -69,9 +69,9 @@ The phishing domain had been registered on Friday 3 July, three days before the 
 
 **Detection.** The assistant's telemetry recorded every prompt, retrieved passage and response, and detections covered injection attempts in users' prompts, responses containing another customer's personal data, order lookups for orders the customer did not own and token anomalies [@ai-handbook-10-5]. None looked at instructions inside retrieved content or at links in responses, so for two days nothing alerted [@ai-handbook-19-6]. A customer who suspected the bonus called customer service, whose team lead escalated to security within 20 minutes [@ai-handbook-19-6].
 
-**Containment.** The incident commander declared level 2: customers' accounts had been taken over through a retailer channel, within the service's tolerance [@ai-handbook-4-3]. The product team used the switch designed into the feature to disable review retrieval at 09:05, 55 minutes after the report and ten minutes after level 2, without a release [@ai-handbook-21-3]. The review was removed, the domain was reported to its registrar and hosting provider, and the four accounts' sessions were revoked and their passwords reset; customer service called each customer before the email went out [@ai-assumptions].
+**Containment.** The incident commander declared level 2 at 08:55 because a retailer channel was showing customers a phishing page that asked for their loyalty credentials; takeovers were suspected and not yet known [@ai-handbook-4-3] [@ai-assumptions]. The product team used the switch designed into the feature to disable review retrieval at 09:05, 55 minutes after the report and ten minutes after level 2, without a release [@ai-handbook-21-3]. The review was removed, the domain was reported to its registrar and hosting provider, and the four accounts' sessions were revoked and their passwords reset; customer service called each customer before the email went out [@ai-assumptions].
 
-**Scope.** Because the telemetry kept the retrieved passages, the analysts searched for the injected text and for the domain in responses and found exactly 312 conversations, with the customers behind them [@ai-handbook-21-3]. Reproduction in a test environment was only partial, as it often is with a probabilistic model; the scope rests on the logs, not on reproduction [@ai-handbook-21-3]. The loyalty platform's sign-in logs showed four sign-ins from addresses never seen for those customers within two days of their clicks, and no other account used those addresses [@ai-assumptions].
+**Scope.** Because the telemetry kept the retrieved passages, the analysts searched for the injected text and for the domain in responses and found exactly 312 conversations, with the customers behind them [@ai-handbook-21-3]. Reproduction in a test environment was only partial, as it often is with a probabilistic model; the scope rests on the logs, not on reproduction [@ai-handbook-21-3]. The loyalty platform's sign-in logs showed four sign-ins from addresses never seen for those customers within two days of their clicks, and no other account used those addresses. That match, completed at 12:30, turned the suspected takeovers into confirmed ones [@ai-assumptions].
 
 **Recovery.** Review retrieval stayed off until the output filter allowed only the retailer's own domains in links and retrieved content was wrapped, labelled as untrusted and screened for instruction patterns [@ai-handbook-19-6]. The decision to switch it back on is the digital product lead's, once the threat model has been updated and the evaluation suite includes indirect injection tests.
 
@@ -89,7 +89,7 @@ Output monitoring is often more reliable than input detection: whatever the inje
 
 # Notifications {#sec-notifications}
 
-The notification map was applied when the takeovers were confirmed at 12:30 on Thursday, the moment of awareness for the GDPR [@ai-handbook-18-1] [@ai-assumptions]. The incident did not stop online orders or replenishment and touched four customers, so under the retailer's interpretation it was not significant for NIS2 [@ai-handbook-18-2]. The shopping assistant is not a high-risk AI system, so AI Act incident reporting did not apply; its classification is recorded [@ai-handbook-19-6] [@ai-handbook-21-3]. Security operations handed the incident to the product security team, which owns Cyber Resilience Act reporting for the loyalty app [@ai-handbook-18-2]; the Act's reporting obligations apply only from September 2026, so none applied in July [@ai-handbook-18-1].
+The notification map was applied when the sign-in logs confirmed the takeovers at 12:30 on Thursday, the moment of awareness for the GDPR; at 08:55 the retailer knew of the link and only suspected a breach [@ai-handbook-18-1] [@ai-assumptions]. The incident did not stop online orders or replenishment and touched four customers, so under the retailer's interpretation it was not significant for NIS2 [@ai-handbook-18-2]. The shopping assistant is not a high-risk AI system, so AI Act incident reporting did not apply; its classification is recorded [@ai-handbook-19-6] [@ai-handbook-21-3]. Security operations handed the incident to the product security team, which owns Cyber Resilience Act reporting for the loyalty app [@ai-handbook-18-2]; the Act's reporting obligations apply only from September 2026, so none applied in July [@ai-handbook-18-1].
 
 <!-- notification-deadlines -->
 
@@ -108,7 +108,7 @@ The data protection officer assessed the four takeovers as a personal data breac
 
 : Corrective actions {#tbl-actions}
 
-CA-01 to CA-05 are the five actions the review agreed [@ai-handbook-19-6]; CA-06 follows its fifth factor. Owners, dates and statuses are the case's own [@ai-assumptions]. Overdue actions of a level 2 incident go to the executive committee after a month [@ai-handbook-19-3].
+CA-01 to CA-05 are the five actions the review agreed [@ai-handbook-19-6]; CA-06 follows its fifth factor. Owners, dates and statuses are those of the action register [@ai-assumptions]. Overdue actions of a level 2 incident go to the executive committee after a month [@ai-handbook-19-3].
 
 # Lessons Learned {#sec-lessons_learned}
 

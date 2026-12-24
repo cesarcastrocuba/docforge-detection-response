@@ -1,9 +1,9 @@
 service,tier,mtpd,rto,rpo,strategy,depends_on,last_test,test_result
-Vault access and clean room,2,24h,3h,24h,backup-restore,,2026-10-04,pass
-Event stream export,2,24h,3h,1h,backup-restore,,2026-10-04,fail
-Secrets and certificates,2,24h,4h,24h,backup-restore,Vault access and clean room,2026-10-04,pass
-Click and collect database,2,24h,5h,24h,backup-restore,Vault access and clean room,2026-10-04,pass
-Click and collect service,2,24h,6h,24h,backup-restore,Click and collect database;Secrets and certificates,2026-10-04,pass
-Order reconciliation,2,24h,9h,0m,backup-restore,Click and collect service;Event stream export,2026-10-04,pass
-Outbound integrations,2,24h,11h,0m,backup-restore,Order reconciliation,2026-10-04,fail
-Customer ordering (national),2,24h,12h,0m,backup-restore,Outbound integrations,2026-10-04,pass
+Vault access and clean room,2,24h,3h,24h,backup-restore,,2026-10-04,partial
+Event stream export,2,24h,3h,5m,backup-restore,,2026-10-04,fail
+Secrets and certificates,2,24h,4h,24h,backup-restore,Vault access and clean room,2026-10-04,partial
+Click and collect database,2,24h,5h,24h,backup-restore,Vault access and clean room,2026-10-04,partial
+Click and collect service,2,24h,6h,24h,backup-restore,Click and collect database;Secrets and certificates,2026-10-04,partial
+Order reconciliation,2,24h,9h,5m,backup-restore,Click and collect service;Event stream export,2026-10-04,partial
+Outbound integrations,2,24h,11h,5m,backup-restore,Order reconciliation,2026-10-04,fail
+Customer ordering (national),2,24h,12h,5m,backup-restore,Outbound integrations,2026-10-04,partial

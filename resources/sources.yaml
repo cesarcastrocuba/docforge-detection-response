@@ -109,6 +109,11 @@ sources:
     publisher: "DocForge detection and incident response examples"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/docforge-detection-response/blob/main/cases/hybrid-soc/assumptions.yaml"
+  - id: soc-nis2
+    title: "Directive (EU) 2022/2555 (NIS2), Articles 23 and 41: Reporting obligations; Transposition"
+    publisher: "European Parliament and Council of the European Union"
+    date: "2022-12-14"
+    url: "https://eur-lex.europa.eu/eli/dir/2022/2555/oj"
   - id: dc-handbook
     title: "Detection and Incident Response Handbook, release v1.0.0"
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
@@ -346,6 +351,11 @@ sources:
     url: "https://github.com/cesarcastrocuba/handbook-detection-response/releases/tag/v1.0.0"
   - id: rw-handbook-2-5
     title: "Detection and Incident Response Handbook, Section 2.5: Governance and Service Levels"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch02-security-operations-operating-model.qmd"
+  - id: rw-handbook-2-6
+    title: "Detection and Incident Response Handbook, Section 2.6: Worked Example — Choosing a Hybrid SOC"
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch02-security-operations-operating-model.qmd"
@@ -664,6 +674,11 @@ sources:
     publisher: "OWASP Foundation"
     date: "2026-12-16"
     url: "https://genai.owasp.org/llm-top-10/"
+  - id: ai-owasp-llm-2026
+    title: "OWASP Top 10 for LLM Applications 2026"
+    publisher: "OWASP Foundation"
+    date: "2026-12-24"
+    url: "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
   - id: ai-atlas
     title: "MITRE ATLAS"
     publisher: "The MITRE Corporation"
@@ -699,6 +714,16 @@ sources:
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
     date: "2026-12-17"
     url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.1.0/manuscript/chapters/ch13-automation-orchestration.qmd"
+  - id: agt-handbook-18-1
+    title: "Detection and Incident Response Handbook, Section 18.1: The Notification Map"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.1.0/manuscript/chapters/ch18-regulatory-notification.qmd"
+  - id: agt-handbook-18-2
+    title: "Detection and Incident Response Handbook, Section 18.2: Assessing Significance and Materiality"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-17"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.1.0/manuscript/chapters/ch18-regulatory-notification.qmd"
   - id: agt-handbook-20-1
     title: "Detection and Incident Response Handbook, Section 20.1: Tabletop Exercises"
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"

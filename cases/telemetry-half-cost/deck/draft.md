@@ -152,7 +152,7 @@ Kicker: Fixed
 Source: [@tel-handbook, Section 5.6]
 
 Note:
-The rebuilt detection runs every hour and alerts up to about 75 minutes later than the old SIEM rule could; it passed twelve validation cases in the lab. Daily test events and silence alerts come from the telemetry requirements work. We accepted that delay to keep every DNS query out of the expensive tier.
+The rebuilt detection runs every hour and alerts up to about 75 minutes later than the old SIEM rule could; it passed thirteen validation cases in the lab. Daily test events and silence alerts come from the telemetry requirements work. We accepted that delay to keep every DNS query out of the expensive tier.
 
 ---
 
@@ -173,5 +173,5 @@ The purple team found the broken detection because it tested end to end. The det
 ---
 
 <!-- layout: closing -->
-# Half the ingest, more of what matters, and every detection tied to its data
+# Half the ingest, nearly all crown jewel sources, every detection tied to its data
 Next: the proxy routing change in June, checked by the pipeline before it goes live

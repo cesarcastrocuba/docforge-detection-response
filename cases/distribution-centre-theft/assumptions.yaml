@@ -8,22 +8,22 @@ assumptions:
     why: "The detection cases reuse the architecture trilogy's enterprise; the handbook leaves the retailer unnamed."
     status: proposed
   - id: calendar
-    value: "exploitation on Sunday 8 June 2025 at about 23:00 local; first alert on Wednesday 11 June 2025 at 23:40 local (21:40 UTC); the remote service at 23:46, blocks at 00:30 right after the 00:25 decision, and the scope at 03:00; the tenth host found on 14 June; clarification to both authorities on 17 June; post-incident review on 3 July; incident report on 11 July; deck on 18 July; risk register on 25 July 2025; DET-0112 1.0.0 on 4 July and 1.1.0 on 22 August 2025"
+    value: "exploitation on Sunday 8 June 2025 at about 23:00 local; first alert on Wednesday 11 June 2025 at 23:40 local (21:40 UTC); the remote service at 23:46, blocks at 00:30 right after the 00:25 decision, and the scope at 03:00; the tenth host found on 14 June; clarification to both authorities on 17 June; post-incident review on 3 July; rule A of DET-0112 in monitoring mode from 4 to 10 July and rule B from 1 to 14 August; incident report on 11 July; deck on 18 July; risk register on 25 July 2025; DET-0112 1.0.0 on 4 July and 1.1.0 on 22 August 2025"
     used_in: [incident-report, detection-spec, risk-register, deck]
     why: "The handbook gives a Wednesday, clock times, days after the event and durations, not dates; local times are CEST."
     status: proposed
   - id: incident-details
-    value: "the incident number INC-2025-018; the scope table's confidence levels; the root cause's conditions beyond the exploited vulnerability (no gateway in front of the server, the patch not applied, the service account's unused rights, no upload alert on that server); corrective actions CA-04 to CA-09 with owners and dates; the supplier's fix published twelve days before exploitation; the manifests of delivered parcels in the staged archive; the day-three notifications stating the cross-border count and the tenth host"
+    value: "the incident number INC-2025-018; the scope table's confidence levels; the root cause's conditions beyond the exploited vulnerability (no gateway in front of the server, the patch not applied, the service account's unused rights, no upload alert on that server); corrective actions CA-04 to CA-09 with owners and dates; the supplier's fix published twelve days before exploitation; the manifests of delivered parcels in the staged archive; the tenth host's remote access tool installed over the network as a Windows service; the day-three notifications stating the cross-border count and the tenth host; the shipment files sent to the carriers again over the backup route, which made some replenishment and home deliveries hours late while outbound shipping continued"
     used_in: [incident-report, deck]
     why: "The handbook gives the entry point, the movement, the transfer and two failure points, not the post-incident analysis."
     status: proposed
   - id: detection
-    value: "DET-0112, its baseline method, the path list, the enrichment fields, the 41 matches in monitoring mode, the companion collection rule, the two lab servers labelled as distribution centres, the ten validation cases and the expected volume"
+    value: "DET-0112, its baseline method, the path list, the enrichment fields, the 41 matches in monitoring mode, the companion collection rule, the two lab servers labelled as distribution centres, the twelve validation cases and the expected volume; rule B for administrators against open changes, its 23 matches in monitoring mode, the alternatives rejected for it, the assigned sites and the nightly replay of both steps on a test server in each distribution centre from 1 September 2025"
     used_in: [detection-spec]
     why: "The handbook says the hunt and the scoping changed; it does not specify a detection."
     status: proposed
   - id: register
-    value: "the register's items, scores, owners and dates; the finding that manifests were never deleted after delivery; the 30-day retention; the measures and the review dates"
+    value: "the register's items, scores, owners and dates; the finding that manifests were never deleted after delivery; the 30-day retention; the measures, the target scores and the review dates; the rejected option of taking the exchange servers off the internet"
     used_in: [risk-register, deck]
     why: "The handbook gives the incident and its corrective actions, not a risk register."
     status: proposed

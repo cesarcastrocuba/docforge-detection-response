@@ -3,7 +3,7 @@
 case: telemetry-half-cost
 assumptions:
   - id: client-profile
-    value: "Quillmere Retail Group as the reference retailer; the telemetry platform team of four engineers formed with the new operating model in 2024; the SIEM licence renewal due on 1 February 2025, quoted in August 2024"
+    value: "Quillmere Retail Group as the reference retailer; the telemetry platform team of three engineers, moved from IT by the operating model of April 2024 (hybrid SOC case); the SIEM licence renewal due on 1 February 2025, quoted in August 2024"
     used_in: [case, tech-eval, tco, detection-spec, deck]
     why: "The detection cases reuse the architecture trilogy's enterprise; the handbook gives the licence cost and the quote, not the renewal date or the team size."
     status: proposed
@@ -18,17 +18,17 @@ assumptions:
     why: "The handbook gives the totals, the firewall share and the identity and cloud share, not the full breakdown."
     status: proposed
   - id: costs
-    value: "the licence price of about 1,500 euros per GB of daily ingest a year today and 1,800 at the renewal quote; the 300 GB tier quoted at about 0.5 million euros; a vendor change at about 0.65 million euros a year from year 1 with 260 person-days of migration and 40,000 euros of training; an internal day at 650 euros; pipeline infrastructure at 36,000 euros a year and 0.3 of an engineer at 90,000 euros a year to run it; the separate observability collection at 80,000 euros a year; the three-year horizon from the February 2025 renewal, matching the renewal term; 30 person-days to onboard the 23 missing source types in every scenario; the 300 GB tier measured as a 30-day average with 90 days of hot retention and overage at the renewal price; 10 percent volume growth a year in the sensitivity; the lake cost and the 70 person-days estimated in September 2024"
+    value: "the licence price of about 1,500 euros per GB of daily ingest a year today and 1,800 at the renewal quote; the 300 GB tier quoted at about 0.5 million euros; a vendor change at about 0.65 million euros a year from year 1 with 260 person-days of migration and 40,000 euros of training; an internal day at 650 euros; pipeline infrastructure at 36,000 euros a year and 0.3 of an engineer at 90,000 euros a year to run it; the separate observability collection at 80,000 euros a year; the three-year horizon from the February 2025 renewal, matching the renewal term; 30 person-days to onboard the 23 missing source types in every scenario; the 300 GB tier measured as a 30-day average with 90 days of hot retention and overage at the renewal price; 10 percent volume growth a year in the sensitivity; dropping firewall and proxy logs priced for the record at 382 GB a day (600 less 210 and 60, plus 52), about 687,600 euros a year at the renewal price and 2,322,300 euros over three years with the observability collection and the onboarding; the lake cost and the 70 person-days estimated in September 2024"
     used_in: [tco, tech-eval, deck]
     why: "The handbook gives today's licence, the 20 percent increase, the renegotiated licence, the lake cost and the effort, not unit prices or the alternatives' costs."
     status: proposed
   - id: evaluation
-    value: "the evaluation's criteria, weights and scores; two vendors' informal estimates of a 12-month migration; the routing review of 212 active detections, of which 7 lost a data source under the first routing draft; the detection-to-data map built from the detections' queries in September 2024; the SIEM's DNS filter (threat intelligence matches and the first daily query to each domain new to the organization); the coverage target above 90 percent"
+    value: "the evaluation's criteria, weights and scores; two vendors' informal estimates of a 12-month migration; the routing review of 212 active detections, of which 7 lost a data source under the first routing draft (the three firewall detections, two that read DNS answers for known-bad domains and two that need every DNS query); the detection-to-data map built from the detections' queries in September 2024; the SIEM's DNS filter (threat intelligence matches and the first daily query to each domain new to the organization); the coverage target above 90 percent"
     used_in: [tech-eval, deck]
     why: "The handbook names the options and the choice, not the scoring."
     status: proposed
   - id: detection-details
-    value: "detection number DET-0042, its versions, the query, its thresholds (at least 24 queries to one registered domain from one device in 24 hours, at intervals whose spread is under 10 percent of the mean, to a domain seen from fewer than 5 devices in 30 days), the validation cases C-01 to C-10 and their results, the monitoring-mode volumes, the lake's ingest delay of about 15 minutes, the approved polling list, the expected volume and the response steps; DNS added in 2.0.0 in November 2024 without updating the map; the manual twice-daily lake search from 28 January 2025 until 3.0.0; the robust regularity measure and per-source series; monitoring mode from 28 February to 6 March 2025"
+    value: "detection number DET-0042, its versions, the query, its thresholds (at least 24 queries to one registered domain from one device in 24 hours, at least 80 percent of the gaps within 10 percent of the median gap, to a domain seen from fewer than 5 devices in 30 days), the validation cases C-01 to C-13 and their results, the monitoring-mode volumes, the lake's ingest delay of about 15 minutes, the approved polling list, the internal health endpoint on it, the rejected option of routing every DNS query back to the SIEM (74 GB a day, 64 GB above the tier, about 115,000 euros a year), the expected volume and the response steps; DNS added in 2.0.0 in November 2024 without updating the map; the manual twice-daily lake search from 28 January 2025 until 3.0.0; the robust regularity measure and per-source series; monitoring mode from 28 February to 6 March 2025"
     used_in: [detection-spec, deck]
     why: "The handbook gives the failure and the three changes, not the rule."
     status: proposed
@@ -36,4 +36,9 @@ assumptions:
     value: "the before and after coverage of four source classes shown to the risk forum; the net saving of about 0.3 million euros a year against today and about 0.6 million against the renewal quote; the next routing change (proxy summaries) planned for June 2025; the ask to keep part of the licence saving for the detection lab and emulation"
     used_in: [deck]
     why: "The handbook does not describe the report to the risk forum."
+    status: proposed
+  - id: epilogue
+    value: "the proxy routing change of June 2025: the pipeline's check refused the first draft because three web detections still read the SIEM's proxy table (not DET-0042, which reads the lake since 3.0.0 of March 2025); it went live on 30 June with full records in the lake and hourly summaries in the SIEM, taking about 50 GB a day out of the SIEM"
+    used_in: [case]
+    why: "The handbook ends with the automatic check, not its first use."
     status: proposed

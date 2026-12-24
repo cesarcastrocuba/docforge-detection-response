@@ -84,6 +84,8 @@ The rota of incident commanders draws on security operations, site reliability e
 
 # Response Steps {#sec-response_steps}
 
+The steps are numbered in the order they start, and the table groups them by phase. Until S-04 the provider works alone and may only look, because the supplier gateway is a call-first asset; from S-04 the on-call commander owns the decisions and the provider's analyst carries out what the commander approves. On a night without adversary activity, the commander's work ends with S-08 and the message to the business owner (S-11). S-09 and S-10 wait for the day shift, which knows the supplier's normal work better than the provider does.
+
 <!-- playbook-steps -->
 
 <!-- playbook-owners -->
@@ -123,7 +125,7 @@ messages:
 
 Inside the retailer, the business owner of the supplier hears before operations start what is suspended and what it affects; a warehouse that cannot reach its automation vendor at 6 a.m. should learn it from the incident commander, not from a failed support call. The CISO hears within an hour at level 2 and at once at level 1. Staff outside the response are told only what they need to work around the suspension.
 
-Outside, the supplier is called through the register and asked to confirm or investigate. For levels 1 and 2 the incident commander records the notification decision with the data protection officer and legal within six hours of declaration, whatever the decision: a personal data breach under GDPR within 72 hours, a significant incident under NIS2 with its early warning within 24 hours, the acquirer's notice if card data may be involved, and the notices the supplier's contract requires [@soc-handbook-4-2] [@soc-assumptions]. Six hours leaves time to prepare a 24-hour early warning on the facts known by then. Insurers are told as the policy requires, before the retainer starts work [@soc-handbook-4-4].
+Outside, the supplier is called through the register and asked to confirm or investigate. For levels 1 and 2 the incident commander records the notification decision with the data protection officer and legal within six hours of declaration, whatever the decision: a personal data breach under GDPR within 72 hours, a significant incident under NIS2 with its early warning within 24 hours, the acquirer's notice if card data may be involved, and the notices the supplier's contract requires [@soc-handbook-4-2] [@soc-assumptions]. Six hours leaves time to prepare a 24-hour early warning on the facts known by then. The NIS2 times are the retailer's policy for now: member states apply their national measures from 18 October 2024, and the duty binds the retailer once the national law is in force [@soc-nis2] [@soc-assumptions]. Insurers are told as the policy requires, before the retainer starts work [@soc-handbook-4-4].
 
 # Evidence Handling {#sec-evidence_handling}
 
@@ -137,7 +139,7 @@ The incident commander closes the incident when the access decision is made, era
 
 # Post-Incident Review {#sec-post_incident_review}
 
-Level 1 and 2 incidents are reviewed within five working days; level 3 cases at the monthly service review, where ten escalations and ten closed alerts are sampled jointly with the provider [@soc-handbook-2-5]. Findings become actions in the detection backlog or changes to this playbook.
+Level 1 and 2 incidents are reviewed within five working days of closure; level 3 cases at the monthly service review, where ten escalations and ten closed alerts are sampled jointly with the provider [@soc-handbook-2-5]. Findings become actions in the detection backlog or changes to this playbook.
 
 Two routines keep the night path working, both added after August [@soc-handbook-2-6]:
 

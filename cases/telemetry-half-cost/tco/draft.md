@@ -32,20 +32,22 @@ document_control:
 
 # Executive Summary {#sec-executive_summary}
 
-Over the three years from the renewal on 1 February 2025, routing telemetry by value through a pipeline into a SIEM and a security data lake costs about 2.05 million euros, against about 3.78 million for renewing as is with the 23 missing source types added, and about 3.59 million for changing SIEM vendor. The pipeline saves about 1.73 million euros over three years against the renewal, close to half, while it adds the missing sources and keeps 13 months of history instead of 30 days [@tel-handbook-5-4] [@tel-assumptions]. It is also the only option that stays below today's licence of about 0.9 million euros in every year [@tel-handbook-5-6].
+Over the three years from the renewal on 1 February 2025, routing telemetry by value through a pipeline into a SIEM and a security data lake costs about 2.05 million euros, against about 3.78 million for renewing as is with the 23 missing source types added, and about 3.59 million for changing SIEM vendor. The pipeline saves about 1.73 million euros over three years against the renewal, close to half, while it adds the missing sources and keeps 13 months of history instead of 30 days [@tel-handbook-5-4] [@tel-assumptions]. It is also the only one of the three that stays below today's licence of about 0.9 million euros in every year [@tel-handbook-5-6].
 
-The result depends above all on one number the retailer does not control: the price of the SIEM's lower tier. At the quoted 0.5 million euros the pipeline saves about 1.73 million; at 0.65 million it still saves about 1.28 million. All unit prices and the alternatives' costs are the case's own and illustrative [@tel-assumptions].
+The result depends above all on one number the retailer does not control: the price of the SIEM's lower tier. At the quoted 0.5 million euros the pipeline saves about 1.73 million; at 0.65 million it still saves about 1.28 million. The unit prices and the costs of the other two scenarios are the team's estimates of September 2024 [@tel-assumptions].
 
 <!-- standards -->
 
 # Scope and Assumptions {#sec-scope_and_assumptions}
 
-The comparison covers the security telemetry platforms and their collection: the SIEM licence, the data lake, the pipeline, the migration or build work, and the observability team's separate collection, which only the pipeline lets the retailer retire [@tel-handbook-5-3]. Three years matches the renewal term the vendor offers, and the year runs from February to January [@tel-assumptions]; the handbook asks for costs over several years when an architecture is chosen [@tel-handbook-5-4].
+The comparison covers the security telemetry platforms and their collection: the SIEM licence, the data lake, the pipeline, the migration or build work, and the observability team's separate collection, which only the pipeline lets the retailer retire [@tel-handbook-5-3]. Three years matches the renewal term the vendor offers, and the year runs from February to January [@tel-assumptions]; an architecture is chosen on its cost over several years, not on the first year's [@tel-handbook-5-4].
+
+Two of the three scenarios are options of the technology evaluation; the third is renewing as is, the baseline finance compares them with. The evaluation's other option, dropping sources, is not a scenario, because the evaluation ruled it out on investigation evidence and not on cost. For the record, without firewall and proxy logs and with the missing sources added, the SIEM would take about 382 GB a day and cost about 0.69 million euros a year at the renewal price. With the separate observability collection and the onboarding work that is about 2.32 million euros over three years, 0.27 million more than the pipeline at the quoted tier price; above a tier price of about 0.59 million euros a year it would be the cheaper of the two, and would still lose the evidence [@tel-assumptions].
 
 - Today the SIEM takes about 600 GB a day for about 0.9 million euros a year, about 1,500 euros per GB of daily ingest; the renewal quote is 20 percent higher, about 1,800 euros per GB [@tel-handbook-5-6] [@tel-assumptions].
 - The 23 missing source types add about 52 GB a day, and onboarding them takes about 30 person-days in every scenario; the routing in the technology evaluation targets about 290 GB [@tel-assumptions].
 - The vendor has quoted about 0.5 million euros a year for a tier of up to 300 GB a day, measured as the 30-day average, with 90 days of hot retention; ingest above the tier is charged at the renewal price of about 1,800 euros per GB a year [@tel-assumptions].
-- The lake's storage and query costs are estimated at about 0.1 million euros a year at 13 months of retention, and the build at about 70 person-days of the telemetry platform team over four months; an internal day is valued at 650 euros [@tel-assumptions]. These are the team's estimates; the handbook reports the same figures as outcomes [@tel-handbook-5-6].
+- The lake's storage and query costs are estimated at about 0.1 million euros a year at 13 months of retention, and the build at about 70 person-days of the telemetry platform team over four months; an internal day is valued at 650 euros [@tel-assumptions].
 - A vendor change takes about a year, during which the current SIEM must be renewed for one year [@tel-handbook-5-6] [@tel-assumptions].
 - Prices are held flat and undiscounted. Volume growth is tested in the sensitivity.
 
@@ -101,11 +103,11 @@ The benefits that matter most to security are not priced. Investigation history 
 | The 300 GB tier priced at 0.65 million euros | 2,504,000 | 1,276,300 | Pipeline cheapest |
 | Lake storage and query costs double | 2,354,000 | 1,426,300 | Pipeline cheapest |
 | Build effort doubles to 140 person-days | 2,099,500 | 1,680,800 | Pipeline cheapest |
-| SIEM and lake volume grow 10 percent a year from year 2 | 2,211,000 | 1,933,116 | Pipeline cheapest; the tier is exceeded from year 2 |
+| SIEM and lake volume grow 10 percent a year from year 2 | 2,210,820 | 1,933,296 | Pipeline cheapest; the tier is exceeded from year 2 |
 
 : Sensitivity of the pipeline's cost {#tbl-sensitivity}
 
-- **The tier price.** The vendor's quote is informal until the renewal is signed. Each 50,000 euros a year on the tier adds 150,000 euros over three years; the pipeline remains cheapest unless the tier costs more than about 1.01 million euros a year, above which the vendor change becomes cheaper; that is more than today's full licence.
+- **The tier price.** The vendor's quote is informal until the renewal is signed. Each 50,000 euros a year on the tier adds 150,000 euros over three years; the pipeline remains the cheapest of the three unless the tier costs more than about 1.01 million euros a year, above which the vendor change becomes cheaper; that is more than today's full licence.
 - **Volume growth and headroom.** At about 290 GB the pipeline uses 97 percent of the 300 GB tier from the start. At 10 percent growth a year (an assumption for the test [@tel-assumptions]), SIEM ingest reaches about 319 GB in year 2 and 351 GB in year 3, charged above the tier at the renewal price: about 126,000 euros over three years, plus about 31,000 for the lake. The renewal scenario pays about 364,000 for the same growth. Because new sources are routed by value before they reach the SIEM, growth in the SIEM should be slower than in total volume [@tel-handbook-5-3]; the next routing change, proxy summaries, is the main lever if the average nears the tier.
 - **Lake costs.** Query costs depend on how investigators use the lake. Costs are reported per team and reviewed quarterly.
 - **Broken detections.** The largest risk is not priced: a detection that silently loses its data. The detection-to-data map and the reviews in the technology evaluation are the mitigation; a purple team exercise after the move checks them.
@@ -116,4 +118,4 @@ Fund pipeline and tiering for the renewal of 1 February 2025: sign the SIEM at t
 
 # Annexes {#sec-annexes}
 
-The line items are in `data/costs.csv`. Unit prices, volumes and the alternatives' costs come from the case's assumptions, which are illustrative and listed with their status in `assumptions.yaml`.
+The line items are in `data/costs.csv`. Unit prices, volumes and the costs of the other two scenarios are listed with their status in `assumptions.yaml`.

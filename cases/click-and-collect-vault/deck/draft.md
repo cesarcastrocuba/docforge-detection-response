@@ -43,7 +43,7 @@ events: [{id: del, time: "05:40", label: Databases deleted, phase: attack}, {id:
 Source: [@cnc-handbook, Section 15.6]
 
 Note:
-The adversary also tried to delete the central backups and to shorten their retention. An organization policy denied the first and the second waited for a second administrator. Home delivery runs on a separate service and kept trading all day.
+This was the second level 1 incident in sixteen days. The retainer worked on both and found no link with September's ransomware: a different way in, different infrastructure, no shared indicators. The clean room was free because the warehouse system had moved back a week before. Home delivery runs on a separate service and kept trading all day.
 
 ---
 
@@ -90,7 +90,7 @@ The effort covers three weeks, including the move back to the primary cloud nine
 
 <!-- layout: section -->
 # What went wrong
-Two conditions let the adversary in; one made the recovery worse
+What let the adversary in, and what made the recovery worse
 
 ---
 
@@ -106,7 +106,24 @@ Kicker: Entry
 Source: [@cnc-handbook, Section 15.6]
 
 Note:
-The postmortem lists five contributing factors in four categories; these two made the attack possible. Two medium-severity alerts on the users the adversary created waited in a queue in the 42 minutes before the deletion.
+The postmortem lists eight contributing factors. Three are in prevention: the session that was not bound to the laptop, the standing role, and clusters without deletion protection. The other five let the attack run longer or made the recovery worse. Two medium-severity alerts on the users the adversary created waited in a queue in the 42 minutes before the deletion.
+
+---
+
+<!-- layout: content -->
+<!-- condensed: keep -->
+Kicker: Warning
+# The clearest warning came 19 minutes early and alerted nobody
+
+- 05:21: deleting the central backups, denied
+- 05:27: shortening their retention, left pending
+- Both calls were logged; no rule watched for them
+- Now: either call pages the on-call commander
+
+Source: [@cnc-assumptions]
+
+Note:
+The controls on the central backups worked: an organization policy denied the deletion, and the retention change waited for a second administrator who never came. Nobody was told that somebody had tried. The new rule was tested by replaying both calls, and it starts the playbook for destructive cloud actions, which allows 15 minutes from alert to suspension.
 
 ---
 
@@ -152,7 +169,7 @@ Kicker: In place
 Source: [@cnc-handbook, Section 15.6]
 
 Note:
-Just-in-time elevation replaced the standing roles within six weeks. Suspension waits for a person because suspending a platform identity by mistake can stop a deployment; the playbook drills it every month. Cluster deletion outside the pipeline is now denied by organization policy. Still open: an alert on cookie-store reads, faster evaluation of the deletion detection, the pre-approved decision, the rehearsal with integrations and the event export.
+Just-in-time elevation replaced the standing roles within six weeks. Suspension waits for a person because suspending a platform identity by mistake can stop a deployment; the playbook drills it every month. Cluster deletion outside the pipeline is now denied by organization policy. The pre-approved clean-room decision is in the recovery plan since 26 November; the crisis team's next exercise will test it. Still open: an alert on cookie-store reads, faster evaluation of the deletion detection, the rehearsal with integrations and the event export.
 
 ---
 
@@ -177,14 +194,14 @@ Kicker: What we ask
 # Fund the vault's scope review for the services beyond the minimum viable company
 
 - Click and collect proved a service outside the core can return
-- Each new service needs copies, images, a plan and a rehearsal
-- Choose the next services by weekend sales at risk
+- The review: 40 person-days, about 26,000 euros, led by the CISO
+- Result by 26 March: next services, ranked by weekend sales at risk
 - Keep the vault's own exercises for the core
 
 Source: [@cnc-assumptions]
 
 Note:
-The vault was built for the minimum viable company. Adding services outside it costs storage, plans and rehearsals; the committee should decide which, rather than add them one incident at a time.
+The vault was built for the minimum viable company. Each service added outside it needs copies, images, a plan and a rehearsal. The money asked for today pays for the review only; its result will put a cost on each service, and the committee should decide which, rather than add them one incident at a time.
 
 ---
 

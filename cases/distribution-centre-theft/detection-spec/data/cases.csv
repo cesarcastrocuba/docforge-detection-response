@@ -4,8 +4,10 @@ C-02,"The same service account and technique at a different distribution centre,
 C-03,A service account with no baseline creates a service on a store server,alert,pass,2025-08-14
 C-04,The deployment service account installs its agent service on a server in its declared baseline,no-alert,pass,2025-08-14
 C-05,The deployment service account installs a service on a host outside its baseline,alert,pass,2025-08-14
-C-06,"An administrator's personal privileged account creates a service remotely (covered by the administrator rules, not this one)",no-alert,pass,2025-08-14
+C-06,An administrator creates a service remotely on a server that their open change names,no-alert,pass,2025-08-18
 C-07,A service account installs a service locally on its own host after a vendor update,no-alert,pass,2025-08-15
 C-08,A service is created with a randomized name and a command shell in its binary path by a service account,alert,pass,2025-08-15
 C-09,Security event collection stopped on a warehouse server for two hours at night,alert,pass,2025-08-15
 C-10,A service account creates a scheduled task remotely instead of a service,no-alert,pass,2025-08-15
+C-11,"Replay of the INC-2025-018 step at the second site: an administrator assigned to one distribution centre installs a remote access tool as a service on a server at another, with no change; critical",alert,pass,2025-08-18
+C-12,An administrator with an open change for one warehouse server installs a service on a different one,alert,pass,2025-08-18

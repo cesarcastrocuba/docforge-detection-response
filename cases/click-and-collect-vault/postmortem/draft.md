@@ -61,15 +61,17 @@ This review follows the retailer's template for level 1 and level 2 incidents: t
 
 : Impact {#tbl-impact}
 
-The figures are the handbook's [@cnc-handbook-15-6]. Home delivery runs on a separate service and kept trading. Sunday collections already booked, about 14,000 [@cnc-assumptions], were served by staff who looked orders up in the order service, which the adversary had not touched [@cnc-handbook-15-6].
+The figures are those of the incident record [@cnc-handbook-15-6]. Home delivery runs on a separate service and kept trading. Sunday collections already booked, about 14,000 [@cnc-assumptions], were served by staff who looked orders up in the order service, which the adversary had not touched [@cnc-handbook-15-6].
 
-The incident was declared at level 1 because an adversary held a role that could assign roles across the order domain, which threatened online ordering, an important business service, beyond its tolerance [@cnc-handbook-4-3]. Under the retailer's NIS2 interpretation an incident that stops online orders for more than two hours is significant, and level 1 incidents almost always are [@cnc-handbook-18-2]; the decision was recorded at 11:40, within six hours of declaration, and the early warning went to the national CSIRT at 15:00, followed by the notification and the final report [@cnc-assumptions].
+**Relation to INC-2026-039.** The ransomware incident of 18 September was still open, under heightened monitoring, when this one began. Two level 1 incidents in sixteen days made a link the first question for the retainer, which had worked on both. It found none: the ransomware operators came in with a contractor's reused password through the legacy remote access service, which had been offline since that night; this adversary came in with a session copied from an engineer's laptop on 3 October. The addresses, tools and accounts do not overlap, and the engineer held no role in the remaining data centre. The assessment was repeated before each case closed, and a shared indicator would reopen both [@cnc-assumptions]. The two incidents did share people. The crisis team met for the second time in a month, and the commander of September's incident was kept off the 4 October rota. The clean room was free because the warehouse system and label printing had moved back to their rebuilt cluster on 27 September [@cnc-assumptions].
+
+The incident was declared at level 1 because an adversary held a role that could assign roles across the order domain, which threatened online ordering, an important business service, beyond its tolerance [@cnc-handbook-4-3]. Under the retailer's NIS2 interpretation an incident that stops online orders for more than two hours is significant, and level 1 incidents almost always are [@cnc-handbook-18-2]; the decision was recorded at 11:40, within six hours of declaration, and the early warning went to the national CSIRT at 15:00, followed by the notification on 6 October and the final report on 5 November [@cnc-assumptions].
 
 The deletion was a personal data breach, a loss of availability of customer records [@cnc-gdpr]. The data protection officer did not notify the supervisory authority, on a stated assumption: the database audit logs, streamed to the central log platform and so not deleted with the clusters, show no queries between 04:58 and 05:40 from any identity other than the service's own, the secrets manager's audit log shows no read of the database credentials during the session, and no snapshot was shared or copied out. If customer data from the service appears anywhere, the assessment is reopened [@cnc-handbook-18-2] [@cnc-assumptions].
 
 # Root Causes {#sec-root_causes}
 
-No single cause explains the incident [@cnc-handbook-19-2]. Three conditions in prevention made the deletion possible, three in detection and response let it run and stay unseen longer, and one in recovery made the recovery worse. @fig-pm-paths shows the paths the adversary needed and where the defences stood that morning.
+No single cause explains the incident [@cnc-handbook-19-2]. Three conditions in prevention made the deletion possible, four in detection and response let it run and stay unseen longer, and one in recovery made the recovery worse. @fig-pm-paths shows the paths the adversary needed and where the defences stood that morning.
 
 ```diagram
 type: attack-tree
@@ -93,6 +95,7 @@ nodes:
 | Prevention | Platform engineers in the order domain kept a standing elevated role, including the right to assign roles, as an exception to just-in-time access [@cnc-handbook-15-6] [@cnc-assumptions] | Role inventory of 1 October |
 | Prevention | Nothing made the deletion itself fail: the clusters had no deletion protection, no final snapshot was kept, and no organization policy limited cluster and snapshot deletion to the pipeline identity, as it already did for the central backups [@cnc-handbook-9-2] [@cnc-assumptions] | Cluster configuration; organization policies |
 | Detection | Users created outside the pipeline identity raised medium-severity alerts queued for morning triage, although such creations are rare in production and deserve a page [@cnc-handbook-9-2] [@cnc-assumptions] | Alert queue: alerts at 05:06 and 05:14 |
+| Detection | No rule watched for blocked calls against the central backups. The policy and the two-administrator rule stopped the denied deletion and the pending retention change, both were logged, and nobody was alerted, although neither call has a legitimate use [@cnc-assumptions] | Cloud audit log at 05:21; backup service log at 05:27 |
 | Detection | The EDR agent recorded the read of the browser's cookie store but no rule raised it to an alert [@cnc-handbook-7-2] [@cnc-assumptions] | EDR event of 3 October |
 | Response | Scoping started from the deletion, not from the start of the session, so the two users the adversary created stayed live for 2 hours 20 minutes after the identity was contained [@cnc-assumptions] | Case INC-2026-044 at 08:40 |
 | Recovery | The recovery runbook disabled outbound integrations at the start, but restored the notification outbox with the database and did not drain it before the integration was enabled [@cnc-handbook-15-6] [@cnc-assumptions] | Messaging provider log at 17:20 |
@@ -103,14 +106,14 @@ The 4,000 messages trace back to the runbook, not to the engineer who enabled th
 
 # Trigger {#sec-trigger}
 
-The trigger was the use of the stolen session at 04:58 to act in the order domain accounts, ending with the deletion at 05:40 [@cnc-handbook-15-6]. Techniques are listed with what prevented, detected and answered each [@cnc-attack].
+The trigger was the use of the stolen session at 04:58 to act in the order domain accounts, ending with the deletion at 05:40 [@cnc-handbook-15-6]. Techniques are listed with what prevented, detected and answered each, with the identifiers of ATT&CK v20 [@cnc-attack].
 
 | Technique | Prevention | Detection | Response |
 | :--- | :--- | :--- | :--- |
 | T1539 Steal Web Session Cookie | None on the laptop | Low-severity EDR event only | Laptop isolated, memory captured, reimaged |
 | T1550.004 Web Session Cookie | Session not bound to device | None | Session revoked at 06:20 |
 | T1136.003 Create Account: Cloud Account | Role allowed it | Medium alerts, queued | Users found and blocked at 08:40 |
-| T1490 Inhibit System Recovery | Organization policy; two-administrator rule | Denied calls logged | Held |
+| T1490 Inhibit System Recovery | Organization policy; two-administrator rule | None: a denied deletion and a pending retention change, logged without an alert | Held by the controls; found in the scoping |
 | T1485 Data Destruction | None in the three accounts | Mass deletion detection, 12 minutes | Clean-room recovery |
 
 : Techniques {#tbl-techniques}
@@ -135,7 +138,7 @@ The service moved back nine days later, after the retainer's compromise assessme
 
 # Detection {#sec-detection}
 
-The mass deletion detection worked as designed: it alerted 12 minutes after the deletion, and the role was contained 28 minutes later [@cnc-handbook-15-6]. Twelve minutes was too late for the data; most of it is the detection's ten-minute evaluation batch [@cnc-assumptions]. The 42 minutes before the deletion produced two medium-severity alerts that nobody was paged for. The detection now suspends the acting identity automatically once the on-call commander approves, a human-in-the-loop action because suspending a platform identity by mistake can stop a deployment [@cnc-handbook-13-3] [@cnc-handbook-15-6].
+The mass deletion detection worked as designed: it alerted 12 minutes after the deletion, and the role was contained 28 minutes later [@cnc-handbook-15-6]. Twelve minutes was too late for the data; most of it is the detection's ten-minute evaluation batch [@cnc-assumptions]. The 42 minutes before the deletion produced two medium-severity alerts that nobody was paged for, and two calls against the central backups that raised no alert at all. The denied call at 05:21 was the clearest sign of destructive intent, 19 minutes before the deletion. Had it paged at once, a suspension within 15 minutes, the limit this review proposes for PB-11, would have ended the session by 05:36 [@cnc-assumptions]. It would not have stopped the keys of the two users created at 05:06 and 05:14, which PB-11 must close by scoping from the start of the session (steps D-04 and D-05 of its next version). AI-14 makes both calls page. The detection now suspends the acting identity automatically once the on-call commander approves, a human-in-the-loop action because suspending a platform identity by mistake can stop a deployment [@cnc-handbook-13-3] [@cnc-handbook-15-6].
 
 | Measure | Target | Achieved |
 | :--- | :--- | :--- |
@@ -149,7 +152,7 @@ The mass deletion detection worked as designed: it alerted 12 minutes after the 
 
 : Performance against service levels {#tbl-performance}
 
-The service levels are the hybrid service's and the crisis structure's [@cnc-handbook-2-5] [@cnc-handbook-17-1]; the acknowledgement and notification targets come from the retailer's playbooks, and the times are the case's [@cnc-assumptions]. Every target was met; none of them covered the minutes that mattered, which is why PB-11 2.0.0 adds one for containment.
+The service levels are the hybrid service's and the crisis structure's [@cnc-handbook-2-5] [@cnc-handbook-17-1]; the acknowledgement and notification targets come from the retailer's playbooks, and the times are those of the paging and case records [@cnc-assumptions]. Every target was met; none of them covered the minutes that mattered, which is why PB-11 2.0.0 adds one for containment.
 
 # Action Items {#sec-action_items}
 
@@ -165,10 +168,12 @@ Actions live in the owning teams' backlogs with the common label, and level 1 ac
 - The vault turned a recovery estimated in days into one of hours; the clean room's two-hour build matched its design [@cnc-handbook-15-4].
 - Integrations were enabled one at a time, so the wrong messages came from one integration and stopped within 25 minutes, before any customer could order [@cnc-handbook-15-6].
 - Reconciliation from the event stream and payment records recovered every order in the gap.
+- The forensic lead checked the storefront notice and the apology against the fact sheet before they went out, the rule proposed after September's incorrect statement; neither had to be corrected [@cnc-assumptions].
 
 ## What went wrong {#sec-went_wrong}
 
 - Two warnings in the 42 minutes before the deletion waited in a queue.
+- The clearest warning, an attempt on the central backups 19 minutes before the deletion, was blocked and logged but alerted nobody.
 - The two users the adversary created stayed usable for 2 hours 20 minutes after the identity was contained.
 - Reconciliation read the production event stream from the clean room through a temporary route, a dependency on the environment the plan treats as untrusted [@cnc-assumptions].
 - The decision between the three options took 90 minutes between declaration and the custodians' approval, because the plan had no pre-approved answer.
@@ -178,6 +183,7 @@ Actions live in the owning teams' backlogs with the common label, and level 1 ac
 
 - The adversary deleted rather than encrypted with its own keys, and did not reach the order service that stores used for lookups.
 - Click and collect had joined the vault's scope three weeks before; a month earlier the only way back was the two to three days of verification [@cnc-assumptions].
+- The clean room and its custodians were free. Eight days earlier the northern warehouse system was still running there, and a second service would have competed for the same people [@cnc-assumptions].
 - The keys of the two users were not used; a role trusting an external account would have survived every rotation [@cnc-handbook-9-2].
 
 # Timeline {#sec-timeline}
@@ -190,4 +196,4 @@ Actions live in the owning teams' backlogs with the common label, and level 1 ac
 - The retainer's forensic report on the laptop and the compromise assessment, held under legal privilege; this summary is the open part of the two-part format [@cnc-handbook-19-1].
 - Cloud audit logs of the three accounts and the organization, exported with hashes to the forensic account by the collection scripts [@cnc-handbook-14-3].
 - The recovery runbook record, the reconciliation report and the notification register.
-- Actions AI-04, AI-06, AI-07, AI-09 and AI-11 change playbook PB-11 and the click and collect cyber recovery plan; their next versions carry them.
+- Actions AI-04, AI-06, AI-07, AI-09, AI-11 and AI-14 change playbook PB-11 and the click and collect cyber recovery plan; their next versions carry them.

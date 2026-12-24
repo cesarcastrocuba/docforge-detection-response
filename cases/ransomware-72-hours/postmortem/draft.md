@@ -46,7 +46,7 @@ The time to detect runs from publication to the forensic finding. The phrase was
 
 <!-- standards -->
 
-The review followed the retailer's blameless format and its trained facilitators, the same as site reliability engineering uses, and names roles, not people [@rw-handbook-19-1]. Legal counsel agreed that this open summary carries the lessons and the actions, while the detailed analysis stays privileged [@rw-handbook-19-1].
+The review followed the retailer's blameless format and its trained facilitators, the same as site reliability engineering uses, and names roles, not people [@rw-handbook-19-1]. It was held on 2 October, seven working days after customers were told and two later than the retailer's rule allows, because people it needed were resting after the crisis week [@rw-assumptions]. Legal counsel agreed that this open summary carries the lessons and the actions, while the detailed analysis stays privileged [@rw-handbook-19-1].
 
 # Impact {#sec-impact}
 
@@ -60,7 +60,7 @@ The review followed the retailer's blameless format and its trained facilitators
 
 : Impact {#tbl-impact}
 
-The claim, the count and the press effect are the handbook's [@rw-handbook-17-6]; the duration follows from the times, and the call volumes are the case's [@rw-assumptions]. The customers' data had left before the statement; the statement did not change what they lost, it changed whether they could believe what the retailer told them next.
+The claim, the count and the press effect are those of the crisis record [@rw-handbook-17-6]; the duration follows from the times, and the call volumes come from customer service [@rw-assumptions]. The customers' data had left before the statement; the statement did not change what they lost, it changed whether they could believe what the retailer told them next.
 
 # Root Causes {#sec-root_causes}
 
@@ -90,7 +90,7 @@ type: swimlane
 orientation: landscape
 id: fig-statement-gate
 title: "How an external statement is approved now"
-alt: "Swimlane with four lanes. The communications lead drafts from the approved template. Legal counsel reviews it. The forensic lead checks every factual claim against the current fact sheet. If a claim does not match, the communications lead rewrites it. If every claim matches, the crisis lead approves the statement."
+alt: "Swimlane with four lanes. The communications lead drafts from the approved template. Legal counsel reviews it. The forensic lead checks every factual claim against the current fact sheet. If a claim does not match, the communications lead rewrites it and it goes back to the forensic lead's check. If every claim matches, the crisis lead approves the statement."
 lanes:
   - {id: comms, label: Communications lead}
   - {id: legal, label: Legal counsel}
@@ -107,13 +107,14 @@ flows:
   - {from: review, to: check}
   - {from: check, to: rewrite, label: "no"}
   - {from: check, to: approve, label: "yes"}
+  - {from: rewrite, to: check}
 ```
 
-@fig-statement-gate shows the chain since 9 October: the forensic lead checks every factual claim against the current fact sheet before the crisis lead approves, and a departure from the template needs the communications lead's and the forensic lead's agreement [@rw-handbook-17-6].
+@fig-statement-gate shows the chain in force since the review: the forensic lead checks every factual claim against the current fact sheet before the crisis lead approves, and a departure from the template needs the communications lead's and the forensic lead's agreement [@rw-handbook-17-6]. The rule was already agreed at the review of 2 October and had its first use two days later, when click and collect was suspended after a separate incident, INC-2026-044. The storefront notice went out within ten minutes of the decision with the forensic lead's check, and the apology for the wrong text messages the same evening; neither had to be corrected [@rw-assumptions].
 
 # Resolution {#sec-resolution}
 
-The forensic lead told the incident commander and the communications lead within 45 minutes of the finding. At 06:00 the crisis team decided to correct the statement before the notification to the supervisory authority, rather than let the authority read the contradiction first [@rw-assumptions]. The correction at 09:30 said what was taken, whose data it was, what the retailer was doing and when customers would hear from it; the forensic lead approved it for accuracy, anticipating the rule adopted on 9 October. The notification at hour 60 explained the earlier statement; the customers were notified on Wednesday with plain-language notices and customer service scripts [@rw-handbook-18-5] [@rw-handbook-17-6].
+The forensic lead told the incident commander and the communications lead within 45 minutes of the finding. At 06:00 the crisis team decided to correct the statement before the notification to the supervisory authority, rather than let the authority read the contradiction first [@rw-assumptions]. The correction at 09:30 said what was taken, whose data it was, what the retailer was doing and when customers would hear from it; the forensic lead approved it for accuracy, anticipating the rule the review adopted. The notification at hour 60 explained the earlier statement; the customers were notified on Wednesday with plain-language notices and customer service scripts [@rw-handbook-18-5] [@rw-handbook-17-6].
 
 # Detection {#sec-detection}
 

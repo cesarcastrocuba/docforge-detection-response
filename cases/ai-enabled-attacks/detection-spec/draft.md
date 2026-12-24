@@ -6,7 +6,7 @@ detection_id: "DET-0085"
 status: "stable"
 level: "high"
 attack:
-  - "T1656"
+  - "T1684.001"
   - "T1098.005"
   - "T1078.004"
 data_sources:
@@ -50,7 +50,7 @@ On 30 April 2026 a caller with a cloned voice of a regional operations director 
 
 # Categorization {#sec-categorization}
 
-The call is MITRE ATT&CK technique T1656, Impersonation, under Defense Evasion [@ai-attack]. What follows the reset is T1098.005, Account Manipulation: Device Registration, under Persistence and Privilege Escalation, when the adversary registers a new method, and T1078.004, Valid Accounts: Cloud Accounts, when they sign in to the identity provider with the reset account [@ai-attack]. The detection keys on what the adversary must do after any social engineering, whatever voice or face it used: use the reset from a device of their own [@ai-handbook-21-1].
+The technique identifiers are those of ATT&CK v19, released on 28 April 2026. The call is T1684.001, Social Engineering: Impersonation, under the Stealth tactic [@ai-attack]. Version 1.0.0 of this specification listed it as T1656, which v19 revoked in favour of the new sub-technique when it split Defense Evasion into Stealth and Defense Impairment. What follows the reset is T1098.005, Account Manipulation: Device Registration, under Persistence and Privilege Escalation, when the adversary registers a new method, and T1078.004, Valid Accounts: Cloud Accounts, when they sign in to the identity provider with the reset account [@ai-attack]. The detection keys on what the adversary must do after any social engineering, whatever voice or face it used: use the reset from a device of their own [@ai-handbook-21-1].
 
 <!-- detection-summary -->
 
@@ -107,17 +107,16 @@ correlation:
   timespan: 24h
 level: high
 tags:
-  - attack.defense-evasion
-  - attack.t1656
+  - attack.t1684.001
   - attack.initial-access
   - attack.persistence
   - attack.privilege-escalation
   - attack.t1078.004
 ```
 
-Sign-in events carry both successful and blocked attempts, so the conditional access result does not filter them. A second correlation of the same shape pairs `desk_reset` with `unmanaged_registration`, an audit rule on `Operation: authentication_method_registered` and `DeviceManaged: false`, grouped on `TargetUserId` in both and tagged T1098.005. Store staff signing in to the scheduling portal from a personal phone are left out of the high rule; a twin at level medium keeps them visible. The second rule is a plain selection on `Operation: authentication_method_reset`, `ActorRole: service_desk` and `TicketMatched: false`. A twin of each rule with `RoleGroup: [executive, finance, privileged]` runs at level critical. The alert carries the account, its manager, the ticket with the verification method the agent recorded, the agent, the device and location of the later attempt and the conditional access result, so the analyst can call the real person on a known number at once [@ai-handbook-21-6].
+Sign-in events carry both successful and blocked attempts, so the conditional access result does not filter them. A second correlation of the same shape pairs `desk_reset` with `unmanaged_registration`, an audit rule on `Operation: authentication_method_registered` and `DeviceManaged: false`, grouped on `TargetUserId` in both and tagged T1098.005. Store staff signing in to the scheduling portal from a personal phone are left out of the high rule; a twin at level medium keeps them visible. The second rule is a plain selection on `Operation: authentication_method_reset`, `ActorRole: service_desk` and `TicketMatched: false`. The Sigma tags carry the sub-technique without its tactic, because the Sigma tag list has no entry for Stealth yet. A twin of each rule with `RoleGroup: [executive, finance, privileged]` runs at level critical. The alert carries the account, its manager, the ticket with the verification method the agent recorded, the agent, the device and location of the later attempt and the conditional access result, so the analyst can call the real person on a known number at once [@ai-handbook-21-6].
 
-The detection declares its data sources, so a routing change that would drop identity audit or sign-in events from the SIEM fails the pipeline's check [@ai-handbook-5-6].
+The detection declares its data sources, so a routing change that would drop identity audit or sign-in events from the SIEM fails the pipeline's check [@ai-handbook-5-6]. That check runs only when a route changes, so a companion rule watches the running feed: it alerts when the identity provider's audit events stop for two hours in working hours (case C-09). At night too few audit events arrive to tell a stopped feed from a quiet one, and the rule waits for the morning [@ai-assumptions].
 
 # Blind Spots and Assumptions {#sec-blind_spots_and_assumptions}
 

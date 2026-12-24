@@ -13,7 +13,7 @@ examples, so the documents of one case are the context of the next.
 
 ## Cases
 
-The cases are being written; this table lists each one as it is merged.
+Seven cases, each with four documents and its own brief.
 
 | Case | The question | Documents |
 | --- | --- | --- |
@@ -24,3 +24,30 @@ The cases are being written; this table lists each one as it is merged.
 | [Seventy-two hours of a ransomware crisis](cases/ransomware-72-hours/case.md) | How should the retailer account for a three-day crisis to its regulators, its board and itself, fix the ransomware playbook where the night exposed it, and learn from a public statement that had to be corrected? | Incident report, postmortem, incident response playbook, presentation |
 | [When AI is the attack](cases/ai-enabled-attacks/case.md) | How should the retailer detect the next impersonation that gets past a human check, account for an incident in which its own AI feature attacked its customers, and change the assistant so that untrusted content cannot instruct it? | Incident report, threat model, detection specification, presentation |
 | [When the agent is the incident](cases/agent-incident/case.md) | When the retailer's own AI agent acts for an attacker, who switches it off, what must be kept, how is the harm undone, and how does security operations see it within hours rather than a week? | Incident response playbook, exercise plan, detection specification, presentation |
+
+## How the cases fit together
+
+The cases share one calendar and one security team. In order of date:
+
+| When | What happens | Case |
+| --- | --- | --- |
+| April to November 2024 | The hybrid operating model is approved, its supplier playbook corrected and its response plan exercised twice | Hybrid SOC |
+| September 2024 to June 2025 | Log sources are evaluated and moved from the SIEM to a data lake | SIEM ingest |
+| June to September 2025 | An adversary steals data at a distribution centre; the report, the risks and a new detection follow | Distribution centre |
+| April to July 2026 | Two impersonations and a poisoned review in the shopping assistant | AI as the attack |
+| June to October 2026 | The agent playbook is exercised, the behaviour detection goes live and the first agent incident is stopped | Agent incident |
+| 18 September to 22 October 2026 | Ransomware in the remaining data centre | Ransomware |
+| 4 October to 5 November 2026 | Click and collect is deleted and restored while the ransomware incident is still open; no link is found | Recovery vault |
+| November and December 2026 | The two-year review of the hybrid model, and the recovery and AI presentations | Hybrid SOC, recovery vault, AI as the attack |
+
+Some rules are the same in every case:
+
+| Rule | Value |
+| --- | --- |
+| Severity | One scale of four levels, set by the on-call incident commander; in the agent playbook the analyst declares first, which pages the commander |
+| Page not acknowledged | To the security operations manager after 15 minutes; after five in the playbook for destructive cloud actions |
+| Notification decision | Recorded within six hours of declaration |
+| Stores trading offline | About four hours is the technical limit; the board tolerates two |
+| Exercises | The four HSEEP ratings; no player reviews the injects |
+| Post-incident review | Within five working days of closure for levels 1 and 2 |
+| ATT&CK identifiers | The version in force on the document's date, named in the document |

@@ -31,12 +31,16 @@ the hybrid model, with an MDR provider at night and an on-call incident commande
 
 At 05:40 on Sunday 4 October 2026 *(assumed)* an adversary using a stolen browser session of a
 platform engineer deleted the database clusters, replicas and in-account snapshots of click and
-collect in its three production accounts. Organization policies and the two-administrator rule
-blocked the adversary's attempts to delete the central backups and shorten their retention. A
+collect in its three production accounts. Organization policies and the two-administrator rule had blocked the adversary's earlier attempts to delete the central backups and shorten their retention, but nobody was alerted to them *(assumed)*. A
 detection for mass deletion of databases alerted at 05:52, the session and the engineer's
 accounts were revoked by 06:20, and the incident was declared at level 1. Click and collect was
 suspended at 06:30 and reopened nationally at 19:30 from the vault's clean room, 13 hours
 50 minutes after the deletion *(handbook 15.6)*.
+
+It was the second level 1 incident in sixteen days. The ransomware incident INC-2026-039 of
+18 September was contained and restored but still open, under heightened monitoring. The retainer
+compared the two and found different ways in, different infrastructure and no shared indicators,
+so they were run as separate cases *(assumed)*.
 
 ## 3. The problem
 
@@ -102,7 +106,8 @@ orders to reconcile, integrations to re-point and a move back to plan nine days 
 
 This section is written after the fact. The service moved back to the primary cloud nine days
 later, after a compromise assessment found no further persistence; no data was lost
-permanently. Lost click and collect sales were estimated at about 0.3 million euros
+permanently. Nothing found before either case closed linked the incident to September's ransomware
+*(assumed)*. Lost click and collect sales were estimated at about 0.3 million euros
 *(handbook 15.6)*.
 
 ## Provenance

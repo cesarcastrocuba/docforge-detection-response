@@ -38,7 +38,7 @@ document_control:
     - version: "2.0.0"
       date: "2026-11-06"
       author: "Chief information security officer"
-      changes: "After INC-2026-039 and COM-2026-007: jump servers no longer excepted from automatic isolation; precursors on hypervisor management start the playbook at once; the forensic lead approves every statement; the holding statement within an hour; the file list reviewed for personal data from the first day; a shift plan within six hours; restores checked against the last upgrade"
+      changes: "After INC-2026-039 and COM-2026-007: jump servers no longer excepted from automatic isolation; precursors on hypervisor management start the playbook at once; the forensic lead approves every statement; the holding statement within an hour; the file list reviewed for personal data from the first day; a shift plan within six hours; restores checked against the last upgrade. The incident's facilitated review of 28 October confirmed these changes and asked that each decision point open with its rule"
 ---
 
 # Scope and Trigger {#sec-scope_and_trigger}
@@ -56,7 +56,7 @@ The playbook starts when any of these arrives, at any hour:
 
 The precursors are those the detection engineers built for: remote administration tools outside the approved list, credential access from memory, mass discovery, shadow copy deletion, attempts to disable EDR and changes to backup retention [@rw-handbook-16-1] [@rw-handbook-7-2]. Business email compromise, insider cases and destruction in cloud accounts have their own playbooks; when one of them finds encryption, this playbook takes over with the other's containment already done.
 
-**Why this playbook changed.** Version 1.1.0 worked where it was followed and failed where the retailer had drifted from it. On Friday 18 September 2026 the precursor alerts fired on a jump server at 22:50, forty minutes before a hypervisor cluster was encrypted. Jump servers sat on the automatic isolation exception list with the backup servers, so the MDR provider phoned instead of isolating [@rw-handbook-17-6] [@rw-assumptions]. The northern warehouse system came back seven hours after the minimum viable company objective because its restore had not been rehearsed since an upgrade, and a holding statement said that no customer data had been affected, which forensics disproved at hour 50 [@rw-handbook-17-6]. Version 2.0.0 closes each of these; the incident report INC-2026-039 and the review COM-2026-007 give the detail.
+**Why this playbook changed.** Version 1.1.0 worked where it was followed and failed where the retailer had drifted from it. On Friday 18 September 2026 the precursor alerts fired on a jump server at 22:50, forty minutes before a hypervisor cluster was encrypted. Jump servers sat on the automatic isolation exception list with the backup servers, so the MDR provider phoned instead of isolating [@rw-handbook-17-6] [@rw-assumptions]. The northern warehouse system came back seven hours after the minimum viable company objective because its restore had not been rehearsed since an upgrade, and a holding statement said that no customer data had been affected, which forensics disproved at hour 50 [@rw-handbook-17-6]. Version 2.0.0 closes each of these; the incident report INC-2026-039 and the review COM-2026-007 give the detail. The click and collect incident of 4 October, INC-2026-044, involved deletion and not encryption, and belongs to playbook PB-11; it was the first use of the new statement rule, which did not delay the storefront notice [@rw-assumptions].
 
 # Severity and Escalation {#sec-severity_and_escalation}
 
@@ -93,6 +93,8 @@ Crises run under one structure led by the chief operating officer, with the busi
 
 # Response Steps {#sec-response_steps}
 
+The steps are numbered in the order they start, and the table groups them by phase. Several run at the same time from the first hour: R-04 protects the backups and the vault while R-05 isolates, and R-06 declares the level and calls outside help without waiting for either to finish. Three checks hold later work back: evidence is taken before any rebuild (R-09), the way in is closed before a segment is reconnected (R-17), and the forensic lead checks the facts before any statement is published (R-07).
+
 <!-- playbook-steps -->
 
 <!-- playbook-owners -->
@@ -120,25 +122,27 @@ messages:
 
 # Decision Points {#sec-decision_points}
 
-**How broadly to contain (R-05).** Ransomware is the main case where immediate, broad containment beats careful scoping, because harm is ongoing and fast [@rw-handbook-16-1]. The incident commander is pre-authorized to take each of the three positions in @tbl-breadth; the right one depends on what the evidence shows, not on how much is known about the adversary.
+**How broadly to contain (R-05).** Contain at once, as broadly as the evidence in @tbl-breadth calls for. The incident commander is pre-authorized for the first two positions, up to a whole data centre or one store region; the third is the chief operating officer's decision. Ransomware is the main case where immediate, broad containment beats careful scoping, because harm is ongoing and fast [@rw-handbook-16-1].
 
-| Position | When | Consequence |
-| :--- | :--- | :--- |
-| Affected hosts only | A single host and no sign of spread | Least disruption; the adversary may hold other access |
-| The segment or site | Several hosts or credential theft observed | Stops spread within reach; the site is disrupted |
-| All sites | Encryption observed beyond one segment, or domain compromise | Most protection; major business disruption |
+| Position | When | Who decides | Consequence |
+| :--- | :--- | :--- | :--- |
+| Affected hosts only | A single host and no sign of spread | Incident commander | Least disruption; the adversary may hold other access |
+| The segment or site: a data centre segment, the whole data centre or one store region | Several hosts or credential theft observed | Incident commander | Stops spread within reach; the site is disrupted |
+| All sites, including all stores | Encryption observed beyond one segment, or domain compromise | Chief operating officer, on the commander's proposal | Most protection; major business disruption |
 
 : Breadth of containment {#tbl-breadth}
 
-The positions are adapted from the handbook's decision table [@rw-handbook-16-1]: the retailer reads encryption confined to one isolated segment as a segment decision, so that one encrypted cluster does not by itself isolate every store [@rw-assumptions]. Stores can be isolated by region because each can trade offline for four hours [@rw-handbook-15-1]. Isolating all stores at once is the chief operating officer's decision, the gap the executive tabletop found in the first year [@rw-handbook-16-1].
+The positions are adapted from a published decision table [@rw-handbook-16-1]: the retailer reads encryption confined to one isolated segment as a segment decision, so that one encrypted cluster does not by itself isolate every store [@rw-assumptions]. Stores can be isolated by region because each can trade offline for a time. The technical limit is about four hours [@rw-handbook-15-1]; the board tolerates two [@rw-handbook-2-6], so the commander asks the crisis lead for a decision before the second hour ends. Who may isolate all stores at once was the gap the executive tabletop found in the first year; the decision is the chief operating officer's, and the commander isolates region by region while waiting for it [@rw-handbook-16-1] [@rw-assumptions].
 
-**Protect recovery before anything else (R-04).** Backup administration is checked, and locked down to the separate backup identity domain if needed, before any other recovery step [@rw-handbook-16-1]. The vault is the reason the retailer can refuse to pay; its custodians pause replication when anything touches it [@rw-sec-21-6]. Since INC-2026-039, the hypervisor management network is checked with backups, because a path into it turned one jump server into a whole encrypted cluster [@rw-handbook-17-6].
+**Protect recovery before anything else (R-04).** Check backup administration and the hypervisor management network, and lock backups down to the separate backup identity domain if needed, before any other recovery step [@rw-handbook-16-1]. The vault's custodians pause replication when anything touches it [@rw-sec-21-6]; it is the reason the retailer can refuse to pay. The hypervisor network joined the check after INC-2026-039, when a path into it turned one jump server into a whole encrypted cluster [@rw-handbook-17-6].
 
 **What the business does while systems are down (R-13).** The crisis team chooses between waiting for recovery, running on the continuity plans and, in principle, paying. Distribution centres hold printed contingency picking procedures, and the continuity plans link each cyber scenario to its recovery runbooks [@rw-handbook-17-5]. Decision papers with options and criteria exist for the most likely decisions, so the first meeting decides rather than drafts [@rw-handbook-17-2].
 
-**The ransom (R-14).** The board's position is that no ransom is paid unless the crisis committee, with legal counsel, decides otherwise [@rw-handbook-16-1]. Paying funds criminal groups and guarantees neither working decryption nor deletion of data [@rw-handbook-16-1] [@rw-cisa]. An exception still needs sanctions screening of the actor, the insurer's view and law enforcement's input, and all contact with extortionists goes through counsel and a negotiator, never through the security team [@rw-handbook-16-1]. In September the position was confirmed at hour 14 [@rw-handbook-17-6].
+**The ransom (R-14).** No ransom is paid unless the crisis committee, with legal counsel, decides otherwise: that is the board's position [@rw-handbook-16-1]. Paying funds criminal groups and guarantees neither working decryption nor deletion of data [@rw-handbook-16-1] [@rw-cisa]. An exception still needs sanctions screening of the actor, the insurer's view and law enforcement's input, and all contact with extortionists goes through counsel and a negotiator, never through the security team [@rw-handbook-16-1]. In September the position was confirmed at hour 14 [@rw-handbook-17-6].
 
-**What to say (R-07, R-11).** A holding statement that says the retailer is aware, investigating, has engaged experts and will give updates can go out within an hour; it says "we are investigating" rather than "no data was affected" [@rw-handbook-17-3]. The forensic lead approves every external statement for factual accuracy, and any departure from an approved template needs the communications lead's and the forensic lead's agreement [@rw-handbook-17-6]. So that the rule cannot delay the first statement, the forensic lead role is held from the first hour by the retailer's senior forensic analyst on call and handed to the retainer's lead examiner when the retainer arrives [@rw-assumptions]. The hour-10 statement in September broke both rules and its correction drew more coverage than the incident [@rw-handbook-17-6].
+**What to say (R-07, R-11).** Say only what the fact sheet supports, and publish nothing the forensic lead has not approved for factual accuracy [@rw-handbook-17-6]. A holding statement goes out within an hour: the retailer is aware, is investigating, has engaged experts and will give updates. It says "we are investigating" rather than "no data was affected" [@rw-handbook-17-3]. Any departure from an approved template needs the communications lead's and the forensic lead's agreement [@rw-handbook-17-6].
+
+So that the rule cannot delay the first statement, the forensic lead role is held from the first hour by the retailer's senior forensic analyst on call and handed to the retainer's lead examiner when the retainer arrives [@rw-assumptions]. The hour-10 statement in September, sent before these rules existed, would have failed both, and its correction drew more coverage than the incident [@rw-handbook-17-6].
 
 # Communication {#sec-communication}
 
@@ -162,4 +166,4 @@ A major ransomware incident is a business crisis lasting weeks, not hours, so th
 
 Every level 1 and 2 use gets a facilitated, blameless review within five working days of closure, the retailer's rule for every playbook [@rw-handbook-19-1] [@rw-assumptions]. The review checks every external statement against the evidence available when it was made, the gap that let the September statement go unchallenged until hour 50 [@rw-assumptions]. Actions go to the owning teams' backlogs; actions of a level 1 or 2 incident more than a month overdue go to the executive committee, and the incident's techniques are replayed in the next purple team exercise [@rw-handbook-19-3].
 
-The playbook stays at four pages of steps for the night and links to the recovery runbooks and the crisis plan for the days after [@rw-handbook-16-1]. It was first exercised with the executive committee in its first year [@rw-handbook-16-1]; it is now exercised with the executive committee once a year, as one of the half-yearly crisis exercises, and reviewed after every level 1 or 2 use and at least every six months [@rw-assumptions]. The CISA #StopRansomware guide is the external reference for preparation and response [@rw-cisa].
+The playbook keeps to twenty steps for the night and links to the recovery runbooks and the crisis plan for the days after [@rw-handbook-16-1]. It was first exercised with the executive committee in its first year [@rw-handbook-16-1]; it is now exercised with the executive committee once a year, as one of the half-yearly crisis exercises, and reviewed after every level 1 or 2 use and at least every six months [@rw-assumptions]. The CISA #StopRansomware guide is the external reference for preparation and response [@rw-cisa].

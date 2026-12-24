@@ -73,7 +73,7 @@ cases cover, and site reliability operations beyond the shared severity scale an
 1. An **operating model** for 24-hour security operations.
 2. An **incident response playbook** for the night path the provider and the on-call share.
 3. An **exercise plan** for the first executive tabletop of the incident response plan.
-4. A **presentation** of the model's review before the MDR renewal.
+4. A **presentation** of the model's review before the MDR renewal, with the renewal's price and its alternatives.
 
 ## How the documents answer the brief
 
@@ -95,14 +95,14 @@ internal team, which need design and exercises *(handbook 2.6)*.
 
 This section is written after the fact; the brief above is what the team started from. In the
 second month of the MDR service an alert at the supplier gateway waited five hours in the old
-contract's mailbox; escalation became a paged call *(handbook 2.6)*. The first tabletop took 95
-minutes to declare level 1; after the criteria were simplified, the second took 20 minutes, and
+contract's mailbox; escalation became a paged call *(handbook 2.6)*. The first tabletop took 95 minutes to declare level 1; after the criteria were simplified, the second, two months later, took 20 minutes, and
 its identity provider inject showed the out-of-band tenant signed in through the corporate
 identity provider *(handbook 4.6)*. Six months after the switch, night containment took about
 40 minutes and 78 percent of escalations were justified *(handbook 2.6)*. After two years the
 retailer found 9 of 11 significant incidents itself and had validated alerting for 38 of 42
-profiled techniques; the old provider had deleted 13 months of logs 30 days after exit that a
-later investigation needed *(handbook 23.6)*.
+profiled techniques; the old provider had deleted 13 months of logs 30 days after exit that a later investigation needed *(handbook 23.6)*. In the autumn of 2026 two level 1 incidents, told in the
+ransomware and click and collect cases, tested the night path: the provider called within minutes
+both times, and both times the damage was faster than a call *(assumed)*.
 
 ## Provenance
 

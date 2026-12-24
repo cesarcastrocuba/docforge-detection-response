@@ -43,7 +43,7 @@ Until now the only control watching the contact-centre agent's behaviour was a w
 
 # Categorization {#sec-categorization}
 
-The harm the detection watches for is MITRE ATT&CK technique T1657, Financial Theft, under Impact [@agt-attack]. The way in is not in ATT&CK: MITRE ATLAS names it LLM Prompt Injection, Indirect (AML.T0051.001), followed by AI Agent Tool Invocation (AML.T0053) [@agt-atlas]. The detection keys on the tool invocation, not on the injection: whatever text steered the agent, the refunds it executes are in the audit log. Content-based detection of injected instructions, in the case text the agent reads, is a separate rule set of the AI platform and catches only the phrasings it knows [@agt-handbook-21-2].
+The harm the detection watches for is MITRE ATT&CK technique T1657, Financial Theft, under Impact, in ATT&CK v19 [@agt-attack]. The way in is not in that version: MITRE ATLAS names it LLM Prompt Injection, Indirect (AML.T0051.001), followed by AI Agent Tool Invocation (AML.T0053) [@agt-atlas]. The detection keys on the tool invocation, not on the injection: whatever text steered the agent, the refunds it executes are in the audit log. Content-based detection of injected instructions, in the case text the agent reads, is a separate rule set of the AI platform and catches only the phrasings it knows [@agt-handbook-21-2].
 
 <!-- detection-summary -->
 
