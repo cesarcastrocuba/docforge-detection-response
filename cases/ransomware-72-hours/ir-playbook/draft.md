@@ -122,17 +122,17 @@ messages:
 
 # Decision Points {#sec-decision_points}
 
-**How broadly to contain (R-05).** Ransomware is the main case where immediate, broad containment beats careful scoping, because harm is ongoing and fast [@rw-handbook-16-1]. The incident commander is pre-authorized to take each of the three positions in @tbl-breadth; the right one depends on what the evidence shows, not on how much is known about the adversary.
+**How broadly to contain (R-05).** Ransomware is the main case where immediate, broad containment beats careful scoping, because harm is ongoing and fast [@rw-handbook-16-1]. The incident commander is pre-authorized to take the first two positions in @tbl-breadth, up to a whole data centre or one store region; the third is the chief operating officer's decision. The right position depends on what the evidence shows, not on how much is known about the adversary.
 
-| Position | When | Consequence |
-| :--- | :--- | :--- |
-| Affected hosts only | A single host and no sign of spread | Least disruption; the adversary may hold other access |
-| The segment or site | Several hosts or credential theft observed | Stops spread within reach; the site is disrupted |
-| All sites | Encryption observed beyond one segment, or domain compromise | Most protection; major business disruption |
+| Position | When | Who decides | Consequence |
+| :--- | :--- | :--- | :--- |
+| Affected hosts only | A single host and no sign of spread | Incident commander | Least disruption; the adversary may hold other access |
+| The segment or site: a data centre segment, the whole data centre or one store region | Several hosts or credential theft observed | Incident commander | Stops spread within reach; the site is disrupted |
+| All sites, including all stores | Encryption observed beyond one segment, or domain compromise | Chief operating officer, on the commander's proposal | Most protection; major business disruption |
 
 : Breadth of containment {#tbl-breadth}
 
-The positions are adapted from the handbook's decision table [@rw-handbook-16-1]: the retailer reads encryption confined to one isolated segment as a segment decision, so that one encrypted cluster does not by itself isolate every store [@rw-assumptions]. Stores can be isolated by region because each can trade offline for a time. The technical limit is about four hours [@rw-handbook-15-1]; the board tolerates two [@rw-handbook-2-6], so the commander asks the crisis lead for a decision before the second hour ends. Isolating all stores at once is the chief operating officer's decision, the gap the executive tabletop found in the first year [@rw-handbook-16-1].
+The positions are adapted from a published decision table [@rw-handbook-16-1]: the retailer reads encryption confined to one isolated segment as a segment decision, so that one encrypted cluster does not by itself isolate every store [@rw-assumptions]. Stores can be isolated by region because each can trade offline for a time. The technical limit is about four hours [@rw-handbook-15-1]; the board tolerates two [@rw-handbook-2-6], so the commander asks the crisis lead for a decision before the second hour ends. Who may isolate all stores at once was the gap the executive tabletop found in the first year; the decision is the chief operating officer's, and the commander isolates region by region while waiting for it [@rw-handbook-16-1] [@rw-assumptions].
 
 **Protect recovery before anything else (R-04).** Backup administration is checked, and locked down to the separate backup identity domain if needed, before any other recovery step [@rw-handbook-16-1]. The vault is the reason the retailer can refuse to pay; its custodians pause replication when anything touches it [@rw-sec-21-6]. Since INC-2026-039, the hypervisor management network is checked with backups, because a path into it turned one jump server into a whole encrypted cluster [@rw-handbook-17-6].
 
@@ -140,7 +140,7 @@ The positions are adapted from the handbook's decision table [@rw-handbook-16-1]
 
 **The ransom (R-14).** The board's position is that no ransom is paid unless the crisis committee, with legal counsel, decides otherwise [@rw-handbook-16-1]. Paying funds criminal groups and guarantees neither working decryption nor deletion of data [@rw-handbook-16-1] [@rw-cisa]. An exception still needs sanctions screening of the actor, the insurer's view and law enforcement's input, and all contact with extortionists goes through counsel and a negotiator, never through the security team [@rw-handbook-16-1]. In September the position was confirmed at hour 14 [@rw-handbook-17-6].
 
-**What to say (R-07, R-11).** A holding statement that says the retailer is aware, investigating, has engaged experts and will give updates can go out within an hour; it says "we are investigating" rather than "no data was affected" [@rw-handbook-17-3]. The forensic lead approves every external statement for factual accuracy, and any departure from an approved template needs the communications lead's and the forensic lead's agreement [@rw-handbook-17-6]. So that the rule cannot delay the first statement, the forensic lead role is held from the first hour by the retailer's senior forensic analyst on call and handed to the retainer's lead examiner when the retainer arrives [@rw-assumptions]. The hour-10 statement in September broke both rules and its correction drew more coverage than the incident [@rw-handbook-17-6].
+**What to say (R-07, R-11).** A holding statement that says the retailer is aware, investigating, has engaged experts and will give updates can go out within an hour; it says "we are investigating" rather than "no data was affected" [@rw-handbook-17-3]. The forensic lead approves every external statement for factual accuracy, and any departure from an approved template needs the communications lead's and the forensic lead's agreement [@rw-handbook-17-6]. So that the rule cannot delay the first statement, the forensic lead role is held from the first hour by the retailer's senior forensic analyst on call and handed to the retainer's lead examiner when the retainer arrives [@rw-assumptions]. The hour-10 statement in September, sent before these rules existed, would have failed both, and its correction drew more coverage than the incident [@rw-handbook-17-6].
 
 # Communication {#sec-communication}
 

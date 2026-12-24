@@ -59,7 +59,7 @@ All times in the text are local (CEST, UTC+2) and hours count from the declarati
 
 : Impact {#tbl-impact}
 
-The figures are the handbook's [@rw-handbook-17-6]. The adversary claimed 300 GB; the retainer established from the file servers' logs and the remote access service's records that about 41 GB left through the remote access session, all of it from the two file servers [@rw-assumptions]. Customer-facing systems, payments and stores' own systems were not affected: store back-office servers sit in their own tier, and the online store runs in the cloud [@rw-assumptions].
+The figures are those of the crisis record [@rw-handbook-17-6]. The adversary claimed 300 GB; the retainer established from the file servers' logs and the remote access service's records that about 41 GB left through the remote access session, all of it from the two file servers [@rw-assumptions]. Customer-facing systems, payments and stores' own systems were not affected: store back-office servers sit in their own tier, and the online store runs in the cloud [@rw-assumptions].
 
 # Timeline {#sec-timeline}
 
@@ -164,4 +164,6 @@ CA-01 to CA-04 come from the handbook [@rw-handbook-17-6]; CA-09 and CA-10 from 
 
 **What went wrong.** A service due for retirement was still the way in, and a path from a jump server undid the isolation of the hypervisor network. The warehouse system's restore, the step the stores depended on, was the one not rehearsed since its upgrade. The holding statement came nine hours late and claimed what the evidence could not show; the correction drew more press coverage than the original incident [@rw-handbook-17-6].
 
-**What the review asks of the board.** The minimum viable company objective was missed by seven hours on its first real test, for a reason an exercise would have found. The board receives this report with the review of the statement and the outline of the revised playbook, and is asked to keep the vault's rehearsal programme funded at its current pace [@rw-sec-21-6].
+**What comes next.** The facilitated review of INC-2026-039 is planned for 28 October, within the five working days after closure that the retailer allows itself. Its findings go into the revised playbook, due on 6 November, and any new action joins the table above [@rw-assumptions].
+
+**What this report asks of the board.** The minimum viable company objective was missed by seven hours on its first real test, for a reason an exercise would have found. The board receives this report with the review of the statement and the outline of the revised playbook, and is asked to keep the vault's rehearsal programme funded at its current pace [@rw-sec-21-6].

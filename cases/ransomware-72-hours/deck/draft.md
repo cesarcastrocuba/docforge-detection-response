@@ -106,7 +106,7 @@ Kicker: Entry
 Source: [@rw-handbook, Section 17.6]
 
 Note:
-The service, the path and the export come from the forensic findings; the exception list is the case's own finding in the incident report. With automatic isolation, the jump server would have been cut off at 22:50, forty minutes before encryption.
+The service, the path and the export come from the forensic findings; the exception list is a finding of the incident report. With automatic isolation, the jump server would have been cut off at 22:50, forty minutes before encryption.
 
 ---
 

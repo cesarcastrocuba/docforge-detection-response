@@ -60,7 +60,7 @@ The review followed the retailer's blameless format and its trained facilitators
 
 : Impact {#tbl-impact}
 
-The claim, the count and the press effect are the handbook's [@rw-handbook-17-6]; the duration follows from the times, and the call volumes are the case's [@rw-assumptions]. The customers' data had left before the statement; the statement did not change what they lost, it changed whether they could believe what the retailer told them next.
+The claim, the count and the press effect are those of the crisis record [@rw-handbook-17-6]; the duration follows from the times, and the call volumes come from customer service [@rw-assumptions]. The customers' data had left before the statement; the statement did not change what they lost, it changed whether they could believe what the retailer told them next.
 
 # Root Causes {#sec-root_causes}
 
