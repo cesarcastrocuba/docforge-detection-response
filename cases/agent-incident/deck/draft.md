@@ -1,5 +1,5 @@
 ---
-title: "In June's tabletop nobody knew who could switch the agent off; in October it took 6 minutes"
+title: "In June's tabletop nobody knew who could switch the agent off; in October it took minutes"
 subtitle: "What the tabletop showed, what changed in the playbook, the behaviour detection and the first agent incident"
 author: "Security operations manager"
 doc_type: "presentation"
@@ -12,7 +12,7 @@ variants: [full, condensed]
 
 <!-- layout: title -->
 Kicker: AI governance board
-# In June's tabletop nobody knew who could switch the agent off; in October it took 6 minutes
+# In June's tabletop nobody knew who could switch the agent off; in October it took minutes
 What the tabletop showed, what changed in the playbook, the behaviour detection and the first agent incident
 
 Note:
@@ -77,8 +77,8 @@ Kicker: July
 
 - The commander decides; the owner is informed
 - The AI platform on-call is paged at declaration
-- An evidence snapshot first when it takes under ten minutes
-- The steering text is searched in case management
+- Evidence snapshot first if under ten minutes
+- Steering text searched in case management
 - Payments operations stops the refund release within the hour
 - Re-enabling only on an authenticated channel
 

@@ -16,7 +16,7 @@ Kicker: Board
 The ransomware crisis of September and what the board is asked to keep funding
 
 Note:
-This is the board's review of the ransomware incident of September, a week after the incident was closed. The click and collect incident of 4 October is a separate case, still open, with its own review in November. The retainer worked on both and found no link between them. The incident report, the review of the public statement and the outline of the revised ransomware playbook are in the papers.
+This is the board's review of the ransomware incident of September, a week after the incident was closed. The incident report, the review of the public statement and the outline of the revised ransomware playbook are in the papers.
 
 ---
 
@@ -43,7 +43,7 @@ events: [{id: alert, time: "Fri 22:50", label: Precursor alerts, phase: attack},
 Source: [@rw-handbook, Section 17.6]
 
 Note:
-The adversary signed in through the legacy remote access service with an IT contractor's account and reached the isolated hypervisor management network through a jump server. The cluster hosted the northern warehouse system, label printing and two file servers. Payments, stores' own systems and the online store were not touched.
+The adversary signed in through the legacy remote access service with an IT contractor's account and reached the isolated hypervisor management network through a jump server. The cluster hosted the northern warehouse system, label printing and two file servers. Payments, stores' own systems and the online store were not touched. The click and collect incident of 4 October is a separate case, still open, with its own review in November. The retainer worked on both and found no link between them.
 
 ---
 
