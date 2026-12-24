@@ -150,7 +150,7 @@ Kicker: Before peak trading 2024
 Source: [@soc-handbook, Section 4.6]
 
 Note:
-The times run from the first alert of the scenario. The plan's criteria were simplified between the two tabletops. In the second, the facilitator took the corporate identity provider away, and nobody could reach the out-of-band tenant, because it used the same sign-in. It now has its own accounts and hardware keys, tested every quarter. The exercises also found that nobody owned the decision to isolate every store at once; the chief operating officer does now.
+The times run from the first alert of the scenario. The 30-minute target counts from the inject that met the criteria, which in September took 65 minutes. The plan's criteria were simplified between the two tabletops. In the second, the facilitator took the corporate identity provider away, and nobody could reach the out-of-band tenant, because it used the same sign-in. It now has its own accounts and hardware keys, tested every quarter. The exercises also found that nobody owned the decision to isolate every store at once; the chief operating officer does now.
 
 ---
 
@@ -252,7 +252,7 @@ Kicker: The lesson
 Source: [@soc-handbook, Section 23.6]
 
 Note:
-When the hunts in the acquired estate found the web shell on the old webshop server, with a dwell time of about seven months, the investigation needed proxy logs from that period to see what the adversary downloaded and from where. Nobody had asked the old provider for an export before it deleted them. The operating model of April 2024 noted that the provider archived these logs for 13 months while our own SIEM kept 30 days. Its exit plan covered the detections and the parallel run but not the archive.
+When the hunts in the acquired estate found the web shell on the old webshop server, with a dwell time of about seven months, the investigation needed proxy logs from that period to see what the adversary downloaded and from where. The server was the acquired chain's and the archive held our own traffic, so it could not have answered everything. It could have shown whether the adversary's addresses and download sites had also appeared in our network. Nobody had asked the old provider for an export before it deleted them. The operating model of April 2024 noted that the provider archived these logs for 13 months while our own SIEM kept 30 days. Its exit plan covered the detections and the parallel run but not the archive.
 
 ---
 

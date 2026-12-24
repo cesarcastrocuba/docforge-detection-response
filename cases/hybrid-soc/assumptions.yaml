@@ -18,7 +18,7 @@ assumptions:
     why: "The two worked examples estimate the in-house option differently; the decision document uses the estimate made at decision time."
     status: proposed
   - id: log-archive
-    value: "the managed security service contract includes a 13-month archive of the retailer's firewall and proxy logs, which the provider stores but does not watch; the retailer's SIEM holds the same logs for 30 days; the operating model of April 2024 records the archive and leaves a longer history to the telemetry evaluation of September 2024, but its exit plan has no step to export the archive"
+    value: "the managed security service contract includes a 13-month archive of the retailer's firewall and proxy logs, which the provider stores but does not watch; the retailer's SIEM holds the same logs for 30 days; the operating model of April 2024 records the archive and leaves a longer history to the telemetry evaluation of September 2024, but its exit plan has no step to export the archive; the archive did not cover the acquired chain's webshop server, and could have shown only whether the adversary's addresses and download sites also appeared in the retailer's own traffic"
     used_in: [operating-model, deck]
     why: "The handbook says the old provider deleted 13 months of logs 30 days after exit, not how it came to hold them."
     status: proposed
