@@ -32,7 +32,7 @@ document_control:
     - version: "1.1.0"
       date: "2026-07-17"
       author: "Incident response lead"
-      changes: "After the tabletop of 25 June: the incident commander switches off without the owner's consent; the AI platform on-call paged at declaration; evidence snapshot before switch-off; release of the agent's refunds stopped within an hour; notification decided within six hours; case text searched in the case management system; payments operations owns refund recovery; re-enabling only on an authenticated channel; verification of pressure requests"
+      changes: "After the tabletop of 25 June: the incident commander switches off without the owner's consent; the AI platform on-call paged at declaration, with deputies and a second escalation after 15 minutes; evidence snapshot before switch-off; release of the agent's refunds stopped within an hour; notification decided within six hours; case text searched in the case management system; payments operations owns refund recovery; re-enabling only on an authenticated channel; verification of pressure requests"
 ---
 
 # Scope and Trigger {#sec-scope_and_trigger}
@@ -48,9 +48,9 @@ The playbook starts when any of these arrives:
 
 <!-- standards -->
 
-Agent incidents are not a new category. They keep the category of their effect, fraud, data exposure or unauthorized access, with the AI attribute that brings in the AI product owner and the machine learning platform team [@agt-handbook-21-3]. A stolen agent identity used outside the agent follows the identity playbook from A-05.
+Agent incidents are not a new category. They keep the category of their effect, fraud, data exposure or unauthorized access, with the AI attribute that brings in the AI product owner and the machine learning platform team [@agt-handbook-21-3]. When an agent's identity is stolen and used outside the agent, A-05 revokes its tokens and the identity playbook takes over.
 
-**Why this playbook changed.** Version 1.0.0 was tested in a tabletop on 25 June 2026. On the scenario clock the refund tool stayed on for 2 hours 40 minutes after declaration: the incident commander and the head of contact centre each thought the other decided, and the playbook did not page the AI platform on-call, who holds the switch. The audit log had every tool call's parameters and decision but not the case text the agent read, so finding the steering emails took the case management search, which the playbook did not mention. A call in the head of contact centre's cloned voice, asking to keep the refund tool on, was acted on before anyone verified it. And while the players looked for the emails, card refunds of the previous morning went on leaving their 24-hour hold; 110 of the 410 refunds were gone before anyone named payments operations [@agt-assumptions]. Version 1.1.0 answers each of these.
+**Why this playbook changed.** Version 1.0.0 was tested in a tabletop on 25 June 2026. On the scenario clock the refund tool stayed on for 2 hours 40 minutes after declaration: the incident commander and the head of contact centre each thought the other decided, and the playbook did not page the AI platform on-call, who holds the switch. The audit log had every tool call's parameters and decision but not the case text the agent read, so finding the steering emails took the case management search, which the playbook did not mention. A call in the head of contact centre's cloned voice, asking to keep the refund tool on, was acted on before anyone verified it. And while the players looked for the emails, card refunds of the previous morning went on leaving their 24-hour hold; 110 of the 410 fraudulent refunds were gone before anyone named payments operations [@agt-assumptions]. Version 1.1.0 answers each of these.
 
 # Severity and Escalation {#sec-severity_and_escalation}
 
@@ -67,18 +67,20 @@ Severity uses the retailer's single four-level scale, assessed on impact [@agt-h
 
 The thresholds of 20 and 100 customers and the escalations are the retailer's choices for this playbook: an agent can repeat a harmful action all day, so the number of customers it has already reached matters more than the amount of any one action [@agt-assumptions]. The incident commander raises a level when in doubt and lowers it as facts arrive [@agt-handbook-4-3].
 
+A page that nobody acknowledges within 15 minutes goes to the security operations manager and to the role's deputy in @tbl-roles. If no commander has answered, the security operations manager takes the command and decides the switch-off. If the AI platform on-call has not answered, the AI platform team lead switches off, and the snapshot is skipped so that the 30 minutes still hold. The owner's silence stops nothing [@agt-assumptions].
+
 # Roles and Contacts {#sec-roles_and_contacts}
 
-| Role | Who | How to reach |
-| :--- | :--- | :--- |
-| Analyst | SOC analyst on shift or the MDR provider's analyst | Case system; provider's phone line |
-| On-call incident commander | From the rota | Paging platform |
-| AI platform on-call | Holds the registry switch, the tool scopes and token revocation | Paging platform |
-| Agent's owner | Head of contact centre for the contact-centre agent; named in the registry for each agent | Paging platform; mobile from the directory |
-| Contact centre duty manager | Moves staff to manual handling | Phone from the rota |
-| Payments operations | Stops the release of refunds; cancels and recovers them | Paging platform for an agent that moves money; manager by phone |
-| Fraud analyst | Staff involvement, customer accounts | Case system |
-| Data protection officer and legal | Notification assessment | Phone from the rota |
+| Role | Who | Deputy | How to reach |
+| :--- | :--- | :--- | :--- |
+| Analyst | SOC analyst on shift or the MDR provider's analyst | The other of the two | Case system; provider's phone line |
+| On-call incident commander | From the rota | Secondary on the rota, then the security operations manager | Paging platform |
+| AI platform on-call | Holds the registry switch, the tool scopes and token revocation | AI platform team lead, with the same rights at the registry | Paging platform |
+| Agent's owner | Head of contact centre for the contact-centre agent; others in the registry | Contact centre duty manager | Paging platform; mobile from the directory |
+| Contact centre duty manager | Moves staff to manual handling | A team lead on the floor | Phone from the rota |
+| Payments operations | On-call; stops, cancels and recovers refunds | Payments operations manager | Paging platform; manager by phone |
+| Fraud analyst | Staff involvement, customer accounts | Payments operations manager | Case system |
+| Data protection officer and legal | Notification assessment | Named on the rota | Phone from the rota |
 
 : Roles and contacts {#tbl-roles}
 
@@ -138,4 +140,4 @@ Payments operations owns the money (A-13). Card refunds are released to the acqu
 
 # Post-Incident Review {#sec-post_incident_review}
 
-Level 1 and 2 incidents are reviewed without blame within five working days [@agt-assumptions]. Each AI incident should leave at least one evaluation test that would have caught it, so that future model or prompt changes are checked against it [@agt-handbook-21-3]. Findings go to the agent's threat model, the evaluation suite, the behaviour detection and this playbook. The playbook is reviewed after every level 1 or 2 use, after each exercise, and at least every six months.
+Level 1 and 2 incidents are reviewed without blame within five working days of closure [@agt-assumptions]. Each AI incident should leave at least one evaluation test that would have caught it, so that future model or prompt changes are checked against it [@agt-handbook-21-3]. Findings go to the agent's threat model, the evaluation suite, the behaviour detection and this playbook. The playbook is reviewed after every level 1 or 2 use, after each exercise, and at least every six months.

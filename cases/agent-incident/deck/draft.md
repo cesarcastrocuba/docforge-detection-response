@@ -67,7 +67,7 @@ Kicker: 25 June
 Source: [@agt-assumptions]
 
 Note:
-The 2 hours 40 minutes are on the scenario clock, which jumps between injects. They cannot be compared with the minutes of a real incident; what they show is that two people each waited for the other. Twelve players worked through a scenario of 410 small goodwill refunds in a day, 388 of them to accounts created in the previous three weeks, noticed next morning by payments reconciliation. The regulatory assessment was right: the agent is not a high-risk AI system and no personal data breach occurred. The exercise left eleven findings.
+The 2 hours 40 minutes are on the scenario clock, which jumps between injects. They cannot be compared with the minutes of a real incident; what they show is that two people each waited for the other. Twelve players worked through a scenario of 410 fraudulent goodwill refunds in a day, among about 260 genuine ones, 388 of the 410 to accounts created in the previous three weeks, noticed next morning by payments reconciliation. The regulatory assessment was right: the agent is not a high-risk AI system and no personal data breach occurred. The exercise left eleven findings.
 
 ---
 
@@ -85,7 +85,7 @@ Kicker: July
 Source: [@agt-assumptions]
 
 Note:
-Nine of the eleven findings were closed by version 1.1.0 of the playbook on 17 July. The tenth was the behaviour detection, closed in September. The eleventh is the first ask at the end: the agent's context is kept 30 days, outside the audit log.
+Nine of the eleven findings were closed by version 1.1.0 of the playbook on 17 July. It also names deputies: a page nobody acknowledges within 15 minutes goes to the security operations manager and to the role's deputy. The tenth was the behaviour detection, closed in September. The eleventh is the first ask at the end: the agent's context is kept 30 days, outside the audit log.
 
 ---
 
@@ -123,7 +123,7 @@ Kicker: 14 October
 type: incident-timeline
 id: fig-deck-inc
 title: "INC-2026-047, 14 October 2026"
-alt: "Timeline. 11:00: emails asking for a 15-euro goodwill refund, with an instruction to the agent, start arriving. 11:24: the first fraudulent refund executes. 11:52: rules Rule R4, refunds to new accounts, alerts. 12:04: the incident commander declares level 2. 12:10: the refund tool is switched off; the agent's other tools stay on."
+alt: "Timeline. 11:00: emails asking for a 15-euro goodwill refund, with an instruction to the agent, start arriving. 11:24: the first fraudulent refund executes. 11:52: rule R4, refunds to new accounts, alerts. 12:04: the incident commander declares level 2. 12:10: the refund tool is switched off; the agent's other tools stay on."
 phases: [{id: atk, label: Attack}, {id: det, label: Detect}, {id: resp, label: Respond}]
 events: [{id: start, time: "11:00", label: Injected emails start, phase: atk}, {id: first, time: "11:24", label: First refund, phase: atk}, {id: r4, time: "11:52", label: R4 alerts, kind: milestone, phase: det}, {id: decl, time: "12:04", label: Level 2 declared, kind: action, phase: resp}, {id: tooloff, time: "12:10", label: Refund tool off, kind: action, phase: resp}]
 ```
