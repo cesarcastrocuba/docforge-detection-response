@@ -37,9 +37,9 @@ document_control:
 
 This plan restores click and collect after its data or its production accounts are destroyed or cannot be trusted, using only what the cyber recovery vault holds. Click and collect lets customers order online and collect in a store; home delivery runs on a separate service, and stores can serve orders already placed by looking them up in the order service [@cnc-handbook-15-6].
 
-Click and collect is not part of the minimum viable company that the vault was built to restore within 24 hours [@cnc-sec-21-6]. In September 2026 the CISO, who owns the vault, approved click and collect as the first service outside it to join the vault's scope, because losing it on a weekend costs sales and store queues even while home delivery trades [@cnc-assumptions]. The exception adds to the vault: a daily pull of the click and collect database at 02:00, the service's images and infrastructure code in the rebuild material, its database key in escrow, and, from this version, an hourly pull of the storefront's order event stream [@cnc-assumptions]. The clean room template, the custodians and the vault's identity provider are those of the vault's own plan for the minimum viable company, in the security architecture cases [@cnc-sec-21-6]; that plan does not yet list the exception, which its next review will add.
+Click and collect is not part of the minimum viable company that the vault was built to restore within 24 hours [@cnc-sec-21-6]. In September 2026 the CISO, who owns the vault, approved click and collect as the first service outside it to join the vault's scope, because losing it on a weekend costs sales and store queues even while home delivery trades [@cnc-assumptions]. The exception adds to the vault: a daily pull of the click and collect database at 02:00, the service's images and infrastructure code in the rebuild material, its database key in escrow, and, from this version, a pull of the storefront's order event stream every five minutes, live by 15 January 2027 (AI-11) [@cnc-assumptions]. The clean room template, the custodians and the vault's identity provider are those of the vault's own plan for the minimum viable company, in the security architecture cases [@cnc-sec-21-6]; that plan does not yet list the exception, which its next review will add.
 
-The scenario is the one of Sunday 4 October 2026: an adversary deleted the service's database clusters, replicas and in-account snapshots in its three production accounts, the central backups survived but the accounts could not be verified for two to three days, and the clean room carried the service for nine days [@cnc-handbook-15-6]. Version 1.1.0 rewrites the plan from what that day measured. The incident was a level 1 incident run by the crisis team, not the destructive attack on central systems that the vault's own plan declares through the crisis committee [@cnc-handbook-17-1].
+The scenario is the one of Sunday 4 October 2026: an adversary deleted the service's database clusters, replicas and in-account snapshots in its three production accounts, the central backups survived but the accounts could not be verified for two to three days, and the clean room carried the service for nine days [@cnc-handbook-15-6]. Version 1.1.0 rewrites the plan from what that day measured. The incident was a level 1 incident run by the crisis team, not the destructive attack on central systems that the vault's own plan declares through the crisis committee [@cnc-handbook-17-1]. Sixteen days earlier the ransomware incident INC-2026-039 had used the vault for the northern warehouse system and label printing; both had left the clean room on 27 September [@cnc-assumptions].
 
 **Where this plan stops.** Its objectives hold only while production identity, PKI and the rest of the minimum viable company are trusted. In a destructive attack on central systems the vault restores the minimum viable company first, in about 22 hours, and click and collect follows; its 24-hour tolerance is then accepted as breached, a choice the chief digital officer signed [@cnc-sec-21-6] [@cnc-assumptions]. A clean room for click and collect is a separate instance of the template, in its own network segment with no route to the minimum viable company's copies or to the HSM partition beyond its own escrowed key, so it never takes the vault away from the minimum viable company [@cnc-assumptions].
 
@@ -47,11 +47,11 @@ The scenario is the one of Sunday 4 October 2026: an adversary deleted the servi
 
 # Business Impact Analysis {#sec-business_impact_analysis}
 
-The chief digital officer set a maximum tolerable period of 24 hours for click and collect in a destructive scenario; beyond it, customers with weekend orders move to competitors and store staff can no longer serve collections from lookups alone [@cnc-assumptions]. Recovery time objectives are cumulative from the declaration of the incident, because each row waits for the one before it. Recovery points differ by row: the database comes back at the 02:00 copy, and reconciliation brings the orders placed after it back from the order event stream and the payment provider's records, so the service's own recovery point for orders is the deletion [@cnc-handbook-15-4] [@cnc-handbook-15-6]. Click and collect is tier 2 in the vault's tiering, after the minimum viable company's tier 1 [@cnc-assumptions].
+The chief digital officer set a maximum tolerable period of 24 hours for click and collect in a destructive scenario; beyond it, customers with weekend orders move to competitors and store staff can no longer serve collections from lookups alone [@cnc-assumptions]. Recovery time objectives are cumulative from the declaration of the incident, because each row waits for the one before it. Recovery points differ by row: the database comes back at the 02:00 copy, and reconciliation rebuilds the orders placed after it from the order events the vault has pulled, up to five minutes before the loss [@cnc-handbook-15-4] [@cnc-handbook-15-6]. Every click and collect order is paid online, so an order in those last five minutes still leaves a payment record. The record gives the amount and the customer's reference but not the items: customer service confirms those orders with the customer or refunds them, and the plan claims a recovery point of five minutes rather than zero [@cnc-assumptions]. An hourly pull was considered and rejected, because at the Sunday morning rate of 4 October it would leave about 300 orders to confirm by phone, against about 25 [@cnc-assumptions]. Click and collect is tier 2 in the vault's tiering, after the minimum viable company's tier 1 [@cnc-assumptions].
 
 <!-- bcdr-bia -->
 
-The last test of every row is the real incident. Its results are judged against version 1.0.0's objectives, which ended at 16 hours for the national reopening; the service reopened 13 hours 10 minutes after declaration. The integrations failed on their side effects, not on time, and the event stream row failed because reconciliation had to read the production stream through a temporary route; version 1.1.0 replaces it with the hourly export. The measured times against version 1.1.0's targets are in @tbl-sequence [@cnc-handbook-15-6] [@cnc-assumptions].
+The last test of every row is the real incident, judged here against the objectives in the table, which are version 1.1.0's. "Partial" means that the step worked and took longer than the new objective allows; every one of them met version 1.0.0's, and @tbl-sequence shows both. The integrations failed on their side effects, not on time. The event stream row failed because the vault held no copy of the events and reconciliation read the production stream through a temporary route [@cnc-handbook-15-6] [@cnc-assumptions]. Until the pull goes live that route remains the fallback: read only, opened by the cloud platform lead for the reconciliation and closed after it, with the events checked against payment records because their source is not trusted [@cnc-assumptions].
 
 # Risk Assessment {#sec-risk_assessment}
 
@@ -59,7 +59,7 @@ The last test of every row is the real incident. Its results are judged against 
 | :--- | :--- | :--- |
 | Restored queues replay old messages | Customers told to collect orders they already have, as on 4 October | Queues drained and checked against order status before any integration; dry-run count signed by the service owner [@cnc-handbook-15-6] |
 | The decision to use the clean room waits for a meeting | An hour lost before the build starts | Clean room pre-approved when the accounts cannot be verified within the objective |
-| Reconciliation depends on production | The clean room reads an untrusted environment | Hourly pull of the event stream into the vault, kept 35 days like the copies (AI-11) [@cnc-assumptions] |
+| Reconciliation depends on production | The clean room reads an untrusted environment | Event stream pulled into the vault every five minutes and kept 35 days like the copies (AI-11); an alert when no events arrive for 15 minutes in trading hours [@cnc-assumptions] |
 | The last clean copy is older than expected | A longer gap to rebuild | Daily check that the latest clean copy is at most 24 hours plus the two-hour collection window old; older restore points fall back on the 35-day export and payment records [@cnc-assumptions] |
 | Secrets the adversary could read are reused | The restored service is reachable with stolen credentials | Secrets and certificates for the clean room issued from the vault's material and rotated before use [@cnc-handbook-15-4] [@cnc-assumptions] |
 | Restoring the adversary's foothold | The service is compromised again | Data from the copy after a malware scan and record count; code and images only from the vault [@cnc-handbook-15-4] |
@@ -71,14 +71,14 @@ The last test of every row is the real incident. Its results are judged against 
 
 Click and collect uses one strategy, backup and restore into an isolated recovery environment, because the scenario assumes the production accounts and their warm replicas are the adversary's [@cnc-handbook-15-4]. Restoring in the primary cloud from the central backups stays the choice when the accounts can be verified within the objective; manual operation in stores covers only orders already placed [@cnc-handbook-15-6].
 
-@fig-cnc-clean-room shows click and collect running from the clean room as version 1.1.0 designs it: the storefront edge is re-pointed to the service in the vault organization, reconciliation reads only what the vault pulled, the database copy daily and the storefront's order events hourly, and the outbound dispatcher sends through the outbound queues only after they are drained and counted. The dispatcher also carries payment capture and the store picking feed, and the service runs with secrets and certificates issued in the clean room; the figure leaves these out.
+@fig-cnc-clean-room shows click and collect running from the clean room as version 1.1.0 designs it: the storefront edge is re-pointed to the service in the vault organization, reconciliation reads only what the vault pulled, the database copy daily and the storefront's order events every five minutes, and the outbound dispatcher sends through the outbound queues only after they are drained and counted. The dispatcher also carries payment capture and the store picking feed, and the service runs with secrets and certificates issued in the clean room; the figure leaves these out.
 
 ```diagram
 type: dataflow
 id: fig-cnc-clean-room
 orientation: landscape
 title: Click and collect running from the clean room
-alt: "Data flow. Customers place orders through the storefront edge. The edge is re-pointed to the click and collect service in the vault's clean room, which writes orders to the restored order database. A restore and reconciliation process loads the database from the vault's copies: the 02:00 database copy and the order events the vault pulls hourly from the storefront. It rebuilds the orders placed after the copy and checks them against the payment provider's records. The service writes outbound messages to the outbound queues; the dispatcher sends them only after the queues are drained and checked against order status."
+alt: "Data flow. Customers place orders through the storefront edge. The edge is re-pointed to the click and collect service in the vault's clean room, which writes orders to the restored order database. A restore and reconciliation process loads the database from the vault's copies: the 02:00 database copy and the order events the vault pulls from the storefront every five minutes. It rebuilds the orders placed after the copy and checks them against the payment provider's records. The service writes outbound messages to the outbound queues; the dispatcher sends them only after the queues are drained and checked against order status."
 elements:
   - {id: sms, kind: external, label: Messaging provider, at: [0, 0]}
   - {id: dispatch, kind: process, label: 3. Outbound dispatcher, at: [0, 1]}
@@ -110,19 +110,21 @@ The storefront was re-pointed through the edge configuration on 4 October [@cnc-
 
 **Declaration and decision.** The incident commander declares under playbook PB-11. When the cloud platform lead cannot commit to verifying the affected accounts within six hours, the head of infrastructure starts this plan without waiting for the crisis team, which confirms it at its first meeting. On 4 October the 90 minutes between declaration and the custodians' approval went on the comparison of options [@cnc-handbook-15-6] [@cnc-assumptions].
 
-**Sequence.** The times measured on 4 October and the targets of this version, cumulative from the declaration at 06:20:
+**Sequence.** The objective of version 1.0.0, the time measured on 4 October and the objective of this version, all cumulative from the declaration at 06:20:
 
-| Step | Restores | Measured on 4 October | Target |
-| :--- | :--- | :--- | :--- |
-| 1 | Two of four custodians approve; clean room built from the template | 3 h 35 min | 3 h |
-| 2 | Database from the last clean copy after malware scan and record-count check | 6 h 15 min | 5 h |
-| 3 | Service from vault images and infrastructure code, with secrets issued in the clean room | 7 h 10 min | 6 h |
-| 4 | Orders after the copy rebuilt from the order events and checked against payment records | 10 h | 9 h |
-| 5 | Internal users test | 10 h 40 min | 9 h 30 min |
-| 6 | Queues drained and counted; picking feed, payment capture, then notifications | 11 h 55 min, with the failure | 11 h |
-| 7 | One store region, then national | 13 h 10 min | 12 h |
+| Step | Restores | 1.0.0 | Measured | 1.1.0 |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Two of four custodians approve; clean room built from the template | 4 h | 3 h 35 min | 3 h |
+| 2 | Database from the last clean copy after malware scan and record-count check | 8 h | 6 h 15 min | 5 h |
+| 3 | Service from vault images and infrastructure code, with secrets issued in the clean room | 9 h | 7 h 10 min | 6 h |
+| 4 | Orders after the copy rebuilt from the order events and checked against payment records | 12 h | 10 h | 9 h |
+| 5 | Internal users test | 13 h | 10 h 40 min | 9 h 30 min |
+| 6 | Queues drained and counted; picking feed, payment capture, then notifications | 14 h | 11 h 55 min, with the failure | 11 h |
+| 7 | One store region, then national | 16 h | 13 h 10 min | 12 h |
 
 : Recovery sequence {#tbl-sequence}
+
+The 70 minutes saved come from the first two steps. With the clean room pre-approved, the custodians are asked as soon as the accounts cannot be verified, not after a comparison of options, and the malware scan of the database copy starts while the rest of the clean room is still being built. Reconciliation is still the longest step, about three hours, because every rebuilt order is checked against its payment [@cnc-assumptions].
 
 The custodians approved at 07:50, the clean room was ready at 09:55, internal users tested at 17:00, one region opened at 18:30 and the country at 19:30 [@cnc-handbook-15-6]; the other times are the runbook record's [@cnc-assumptions]. Click and collect copies are scanned at ingest like the others [@cnc-sec-21-6]; on 4 October the 02:00 copy was scanned again because it was taken inside the compromise window, and the step 2 target keeps that second scan.
 
@@ -177,7 +179,7 @@ Customers see a message on the storefront that click and collect is paused and t
 
 <!-- bcdr-tests -->
 
-Version 1.0.0 was tested once before the incident: on 24 September 2026 the database and the service were restored in the clean room in about four hours, without integrations [@cnc-assumptions]. That test could not have found the queue failure, which needs an integration to show. From this version the restore is rehearsed every quarter with all three integrations pointed at the providers' test endpoints, and the dry-run count is part of the pass criterion. The first rehearsal is due by 29 January 2027 [@cnc-assumptions]. The vault runs two full exercises a year for the minimum viable company [@cnc-sec-21-6]; they do not include click and collect, which this rehearsal covers [@cnc-assumptions].
+Version 1.0.0 was tested once before the incident: on Thursday 17 September 2026 the database and the service were restored in the clean room in about four hours, without integrations [@cnc-assumptions]. That test could not have found the queue failure, which needs an integration to show. From this version the restore is rehearsed every quarter with all three integrations pointed at the providers' test endpoints, and the dry-run count is part of the pass criterion. The first rehearsal is due by 29 January 2027 [@cnc-assumptions]. The vault runs two full exercises a year for the minimum viable company [@cnc-sec-21-6]; they do not include click and collect, which this rehearsal covers [@cnc-assumptions].
 
 # Maintenance and Review {#sec-maintenance_and_review}
 

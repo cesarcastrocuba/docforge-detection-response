@@ -29,8 +29,10 @@ time,event,source
 2026-10-04T18:15:00+02:00,Payment capture is enabled; notifications are re-enabled from the drained outbox,Recovery runbook record
 2026-10-04T18:30:00+02:00,Click and collect opens in one store region; an apology message goes to the customers who received the wrong text,Storefront change log
 2026-10-04T19:30:00+02:00,Click and collect reopens nationally from the clean room,Storefront change log
+2026-10-06T16:00:00+02:00,"The NIS2 notification is sent, with the initial assessment and the restored state",Notification register
 2026-10-11T10:00:00+02:00,The one-week hunt across the order domain and the organization finds no further adversary activity,Hunt report
 2026-10-12T18:00:00+02:00,The retainer's compromise assessment of the organization finds no further persistence,Retainer's report
 2026-10-13T23:00:00+02:00,Click and collect moves back to the primary cloud in a low-traffic window,Change record
 2026-11-04T10:00:00+01:00,The one-month hunt finds no adversary activity,Hunt report
+2026-11-05T11:00:00+01:00,The NIS2 final report is sent with the root cause and the measures,Notification register
 2026-11-05T16:00:00+01:00,"The incident commander closes the incident: 30 days of heightened monitoring since 5 October, covering the clean room and, from 13 October, the primary accounts, with no adversary activity; business sign-off",Case INC-2026-044

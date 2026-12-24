@@ -64,7 +64,7 @@ Severity uses the retailer's single four-level scale [@cnc-handbook-4-3].
 
 : Severity in this playbook {#tbl-severity}
 
-The MDR provider triages a critical alert within 15 minutes and aims at five for this one; when a person is acting, it disables their identity provider account and isolates their laptop at once, actions pre-authorized for employee accounts and laptops at any hour [@cnc-handbook-2-5] [@cnc-handbook-2-6] [@cnc-assumptions]. The automation pages the on-call commander with the approval request for the cloud identity, which the provider may not touch alone; a page not acknowledged within 15 minutes goes to the security operations manager, as in every playbook since August 2024 [@cnc-assumptions].
+The MDR provider triages a critical alert within 15 minutes and aims at five for this one; when a person is acting, it disables their identity provider account and isolates their laptop at once, actions pre-authorized for employee accounts and laptops at any hour [@cnc-handbook-2-5] [@cnc-handbook-2-6] [@cnc-assumptions]. The automation pages the on-call commander and the secondary together with the approval request for the cloud identity, which the provider may not touch alone. Either can approve, and the first answer closes the request. If neither has acknowledged after five minutes, the page goes to the security operations manager. In the retailer's other playbooks a page waits 15 minutes for an acknowledgement; here that wait would use up the whole 15 minutes allowed from alert to suspension [@cnc-assumptions].
 
 # Roles and Contacts {#sec-roles_and_contacts}
 
@@ -72,7 +72,7 @@ The MDR provider triages a critical alert within 15 minutes and aims at five for
 | :--- | :--- | :--- |
 | MDR analyst | The provider's analyst on shift | Retailer's case system; provider's phone line |
 | On-call incident commander | From the rota of six | Paging platform |
-| Secondary on-call | Same pool; decision log and back-up approver | Paging platform |
+| Secondary on-call | Same pool; paged with the commander; either approves the suspension; keeps the decision log | Paging platform |
 | Cloud responder | On-call engineer with the containment role | Paging platform |
 | Head of infrastructure | Owns backups and the recovery plans; runs recovery from the vault | Paging platform |
 | Security operations manager | Second escalation; can approve the suspension | Paging platform |
@@ -86,6 +86,8 @@ Responders act through the read-only investigation role and the narrow containme
 
 # Response Steps {#sec-response_steps}
 
+The steps are numbered in the order they start, and the table groups them by phase. D-01 to D-03 are one path of 15 minutes from the alert: five to triage, ten to approve, and the suspension itself is automatic. Scoping (D-04) starts while the suspension waits for approval, and D-06 runs beside it, so that nobody chooses a restore before knowing what the adversary touched and what is left to restore from. Restores wait for D-05. A step with a dash under decision has none: its owner does it and records the evidence.
+
 <!-- playbook-steps -->
 
 <!-- playbook-owners -->
@@ -96,12 +98,12 @@ Responders act through the read-only investigation role and the narrow containme
 type: sequence
 id: fig-suspend
 title: "From a mass deletion alert to a suspended identity"
-alt: "The cloud organization's mass deletion detection alerts the MDR analyst, who confirms that no pipeline change explains it and asks the automation to propose a suspension. The automation pages the on-call incident commander with the identity, its actions and the accounts. The commander approves. The automation attaches a deny policy and revokes the identity's sessions in the cloud organization, then tells the analyst, who starts scoping from the start of the session."
+alt: "The cloud organization's mass deletion detection alerts the MDR analyst, who confirms that no pipeline change explains it and asks the automation to propose a suspension. The automation pages the on-call incident commander and the secondary together with the identity, its actions and the accounts. The first of them to answer approves. The automation attaches a deny policy and revokes the identity's sessions in the cloud organization, then tells the analyst, who starts scoping from the start of the session."
 participants:
   - {id: cloud, kind: container, label: Cloud organization}
   - {id: mdr, kind: person, label: MDR analyst}
   - {id: soar, kind: container, label: Automation}
-  - {id: ic, kind: person, label: On-call commander}
+  - {id: ic, kind: person, label: Commander or secondary}
 messages:
   - {from: cloud, to: mdr, label: Mass deletion alert}
   - {from: mdr, to: soar, label: "No change explains it; propose"}

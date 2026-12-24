@@ -63,7 +63,9 @@ This review follows the retailer's template for level 1 and level 2 incidents: t
 
 The figures are the handbook's [@cnc-handbook-15-6]. Home delivery runs on a separate service and kept trading. Sunday collections already booked, about 14,000 [@cnc-assumptions], were served by staff who looked orders up in the order service, which the adversary had not touched [@cnc-handbook-15-6].
 
-The incident was declared at level 1 because an adversary held a role that could assign roles across the order domain, which threatened online ordering, an important business service, beyond its tolerance [@cnc-handbook-4-3]. Under the retailer's NIS2 interpretation an incident that stops online orders for more than two hours is significant, and level 1 incidents almost always are [@cnc-handbook-18-2]; the decision was recorded at 11:40, within six hours of declaration, and the early warning went to the national CSIRT at 15:00, followed by the notification and the final report [@cnc-assumptions].
+**Relation to INC-2026-039.** The ransomware incident of 18 September was still open, under heightened monitoring, when this one began. Two level 1 incidents in sixteen days made a link the first question for the retainer, which had worked on both. It found none: the ransomware operators came in with a contractor's reused password through the legacy remote access service, which had been offline since that night; this adversary came in with a session copied from an engineer's laptop on 3 October. The addresses, tools and accounts do not overlap, and the engineer held no role in the remaining data centre. The assessment was repeated before each case closed, and a shared indicator would reopen both [@cnc-assumptions]. The two incidents did share people. The crisis team met for the second time in a month, and the commander of September's incident was kept off the 4 October rota. The clean room was free because the warehouse system and label printing had moved back to their rebuilt cluster on 27 September [@cnc-assumptions].
+
+The incident was declared at level 1 because an adversary held a role that could assign roles across the order domain, which threatened online ordering, an important business service, beyond its tolerance [@cnc-handbook-4-3]. Under the retailer's NIS2 interpretation an incident that stops online orders for more than two hours is significant, and level 1 incidents almost always are [@cnc-handbook-18-2]; the decision was recorded at 11:40, within six hours of declaration, and the early warning went to the national CSIRT at 15:00, followed by the notification on 6 October and the final report on 5 November [@cnc-assumptions].
 
 The deletion was a personal data breach, a loss of availability of customer records [@cnc-gdpr]. The data protection officer did not notify the supervisory authority, on a stated assumption: the database audit logs, streamed to the central log platform and so not deleted with the clusters, show no queries between 04:58 and 05:40 from any identity other than the service's own, the secrets manager's audit log shows no read of the database credentials during the session, and no snapshot was shared or copied out. If customer data from the service appears anywhere, the assessment is reopened [@cnc-handbook-18-2] [@cnc-assumptions].
 
@@ -103,7 +105,7 @@ The 4,000 messages trace back to the runbook, not to the engineer who enabled th
 
 # Trigger {#sec-trigger}
 
-The trigger was the use of the stolen session at 04:58 to act in the order domain accounts, ending with the deletion at 05:40 [@cnc-handbook-15-6]. Techniques are listed with what prevented, detected and answered each [@cnc-attack].
+The trigger was the use of the stolen session at 04:58 to act in the order domain accounts, ending with the deletion at 05:40 [@cnc-handbook-15-6]. Techniques are listed with what prevented, detected and answered each, with the identifiers of ATT&CK v20 [@cnc-attack].
 
 | Technique | Prevention | Detection | Response |
 | :--- | :--- | :--- | :--- |
@@ -165,6 +167,7 @@ Actions live in the owning teams' backlogs with the common label, and level 1 ac
 - The vault turned a recovery estimated in days into one of hours; the clean room's two-hour build matched its design [@cnc-handbook-15-4].
 - Integrations were enabled one at a time, so the wrong messages came from one integration and stopped within 25 minutes, before any customer could order [@cnc-handbook-15-6].
 - Reconciliation from the event stream and payment records recovered every order in the gap.
+- The forensic lead checked the storefront notice and the apology against the fact sheet before they went out, the rule proposed after September's incorrect statement; neither had to be corrected [@cnc-assumptions].
 
 ## What went wrong {#sec-went_wrong}
 
@@ -178,6 +181,7 @@ Actions live in the owning teams' backlogs with the common label, and level 1 ac
 
 - The adversary deleted rather than encrypted with its own keys, and did not reach the order service that stores used for lookups.
 - Click and collect had joined the vault's scope three weeks before; a month earlier the only way back was the two to three days of verification [@cnc-assumptions].
+- The clean room and its custodians were free. Eight days earlier the northern warehouse system was still running there, and a second service would have competed for the same people [@cnc-assumptions].
 - The keys of the two users were not used; a role trusting an external account would have survived every rotation [@cnc-handbook-9-2].
 
 # Timeline {#sec-timeline}

@@ -38,6 +38,11 @@ accounts were revoked by 06:20, and the incident was declared at level 1. Click 
 suspended at 06:30 and reopened nationally at 19:30 from the vault's clean room, 13 hours
 50 minutes after the deletion *(handbook 15.6)*.
 
+It was the second level 1 incident in sixteen days. The ransomware incident INC-2026-039 of
+18 September was contained and restored but still open, under heightened monitoring. The retainer
+compared the two and found different ways in, different infrastructure and no shared indicators,
+so they were run as separate cases *(assumed)*.
+
 ## 3. The problem
 
 *How should the retailer learn from an incident it recovered from in under fourteen hours, make
@@ -102,7 +107,8 @@ orders to reconcile, integrations to re-point and a move back to plan nine days 
 
 This section is written after the fact. The service moved back to the primary cloud nine days
 later, after a compromise assessment found no further persistence; no data was lost
-permanently. Lost click and collect sales were estimated at about 0.3 million euros
+permanently. Nothing found before either case closed linked the incident to September's ransomware
+*(assumed)*. Lost click and collect sales were estimated at about 0.3 million euros
 *(handbook 15.6)*.
 
 ## Provenance
