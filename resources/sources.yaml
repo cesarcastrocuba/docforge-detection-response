@@ -349,6 +349,11 @@ sources:
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
     date: "2026-12-16"
     url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch02-security-operations-operating-model.qmd"
+  - id: rw-handbook-2-6
+    title: "Detection and Incident Response Handbook, Section 2.6: Worked Example — Choosing a Hybrid SOC"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-16"
+    url: "https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch02-security-operations-operating-model.qmd"
   - id: rw-handbook-4-3
     title: "Detection and Incident Response Handbook, Section 4.3: Severity and Classification"
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"

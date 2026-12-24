@@ -16,7 +16,7 @@ Kicker: Board
 The ransomware crisis of September and what the board is asked to keep funding
 
 Note:
-This is the board's review of the ransomware incident of September, a week after the incident was closed. The incident report, the review of the public statement and the outline of the revised ransomware playbook are in the papers.
+This is the board's review of the ransomware incident of September, a week after the incident was closed. The click and collect incident of 4 October is a separate case, still open, with its own review in November. The retainer worked on both and found no link between them. The incident report, the review of the public statement and the outline of the revised ransomware playbook are in the papers.
 
 ---
 
@@ -152,7 +152,7 @@ Kicker: Done
 Source: [@rw-handbook, Section 17.6]
 
 Note:
-Jump servers came off the automatic isolation exception list on 16 October. Still open: the search of every file server for customer exports, due in December, and the review of remaining remote access paths in November.
+Jump servers came off the automatic isolation exception list on 16 October. Three actions are still open; they have their own slide.
 
 ---
 
@@ -168,23 +168,23 @@ Kicker: Playbook
 Source: [@rw-assumptions]
 
 Note:
-The revised playbook goes to the chief operating officer and the general counsel for approval in the first week of November. It keeps the four-page shape the executive committee exercised.
+The revised playbook goes to the chief operating officer and the general counsel for approval in the first week of November. It keeps the short shape the executive committee exercised.
 
 ---
 
 <!-- layout: content -->
 Kicker: Still open
-# Two actions are open and the authority may still ask questions
+# Three actions are open and the authority may still ask questions
 
-- File servers searched for customer exports by December
-- Remaining remote access paths reviewed in November
-- The authority has not closed its file
-- The insurance claim is still being assessed
+- Revised ransomware playbook, due 6 November
+- Remote access paths reviewed by 27 November
+- File servers searched for customer exports by 18 December
+- Authority's file and insurance claim still open
 
 Source: [@rw-assumptions]
 
 Note:
-Neither open action leaves a known path for the same adversary: the legacy service is gone and the jump server path removed. The authority's questions, if any, will focus on the hour-10 statement, which the notification explained.
+The first is close to done: the playbook goes for approval next week. None of the three leaves a known path for the same adversary: the legacy service is gone and the jump server path removed. The authority's questions, if any, will focus on the hour-10 statement, which the notification explained.
 
 ---
 

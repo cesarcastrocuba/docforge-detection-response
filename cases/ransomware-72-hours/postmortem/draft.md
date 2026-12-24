@@ -109,11 +109,11 @@ flows:
   - {from: check, to: approve, label: "yes"}
 ```
 
-@fig-statement-gate shows the chain since 9 October: the forensic lead checks every factual claim against the current fact sheet before the crisis lead approves, and a departure from the template needs the communications lead's and the forensic lead's agreement [@rw-handbook-17-6].
+@fig-statement-gate shows the chain in force since the review: the forensic lead checks every factual claim against the current fact sheet before the crisis lead approves, and a departure from the template needs the communications lead's and the forensic lead's agreement [@rw-handbook-17-6]. The rule was already agreed at the review of 2 October and had its first use two days later, when click and collect was suspended after a separate incident, INC-2026-044. The storefront notice went out within ten minutes of the decision with the forensic lead's check, and the apology for the wrong text messages the same evening; neither had to be corrected [@rw-assumptions].
 
 # Resolution {#sec-resolution}
 
-The forensic lead told the incident commander and the communications lead within 45 minutes of the finding. At 06:00 the crisis team decided to correct the statement before the notification to the supervisory authority, rather than let the authority read the contradiction first [@rw-assumptions]. The correction at 09:30 said what was taken, whose data it was, what the retailer was doing and when customers would hear from it; the forensic lead approved it for accuracy, anticipating the rule adopted on 9 October. The notification at hour 60 explained the earlier statement; the customers were notified on Wednesday with plain-language notices and customer service scripts [@rw-handbook-18-5] [@rw-handbook-17-6].
+The forensic lead told the incident commander and the communications lead within 45 minutes of the finding. At 06:00 the crisis team decided to correct the statement before the notification to the supervisory authority, rather than let the authority read the contradiction first [@rw-assumptions]. The correction at 09:30 said what was taken, whose data it was, what the retailer was doing and when customers would hear from it; the forensic lead approved it for accuracy, anticipating the rule the review adopted. The notification at hour 60 explained the earlier statement; the customers were notified on Wednesday with plain-language notices and customer service scripts [@rw-handbook-18-5] [@rw-handbook-17-6].
 
 # Detection {#sec-detection}
 

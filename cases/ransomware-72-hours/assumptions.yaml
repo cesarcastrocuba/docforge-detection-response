@@ -22,6 +22,11 @@ assumptions:
     used_in: [incident-report, postmortem, deck]
     why: "The handbook gives the phrase, its origin in late legal review, the discovery at hour 50 and the new approval rule, not the review."
     status: proposed
+  - id: relation-inc-2026-044
+    value: "the northern warehouse system and label printing moved from the clean room back to the rebuilt hypervisor cluster on Sunday 27 September 2026; heightened monitoring from 21 September and hunts on 28 September and 21 October before the closure of 22 October; no link found between this incident and the click and collect incident INC-2026-044 of 4 October 2026, open until 5 November: different ways in, no shared addresses, tools or accounts, the retainer working on both; the statement rule agreed at the review of 2 October and first used on 4 October for the storefront notice, ten minutes after the decision to suspend, and the apology"
+    used_in: [case, incident-report, postmortem, ir-playbook, deck]
+    why: "The handbook tells the two incidents in separate chapters without dates; the cases place them sixteen days apart and must say how they relate."
+    status: proposed
   - id: playbook
     value: "playbook number PB-01, its versions and its 20 steps, owners, decisions and target times; the jump server removed from the isolation exception list; the statement gate with an internal senior forensic analyst as forensic lead until the retainer arrives; the escalation of an unacknowledged page to the security operations manager; the notification decision recorded within six hours; the yearly executive exercise and six-monthly review; the breadth table adapted so that encryption confined to one isolated segment stays a segment decision; the shift plan within six hours"
     used_in: [ir-playbook]
