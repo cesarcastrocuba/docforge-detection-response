@@ -84,6 +84,8 @@ The rota of incident commanders draws on security operations, site reliability e
 
 # Response Steps {#sec-response_steps}
 
+The steps are numbered in the order they start, and the table groups them by phase. Until S-04 the provider works alone and may only look, because the supplier gateway is a call-first asset; from S-04 the on-call commander owns the decisions and the provider's analyst carries out what the commander approves. On a night without adversary activity, the commander's work ends with S-08 and the message to the business owner (S-11). S-09 and S-10 wait for the day shift, which knows the supplier's normal work better than the provider does.
+
 <!-- playbook-steps -->
 
 <!-- playbook-owners -->
