@@ -15,11 +15,11 @@ data:
   injects: "data/injects.csv"
 document_control:
   version: "1.0.0"
-  status: "Approved"
+  status: "Approved; controllers' edition, not for players"
   owner: "Security operations manager"
   reviewers:
     - "Incident response lead"
-    - "Head of contact centre"
+    - "Security architecture lead"
     - "AI platform team lead"
     - "MDR provider's service manager"
   approvers:
@@ -28,7 +28,7 @@ document_control:
     - version: "1.0.0"
       date: "2026-06-12"
       author: "Incident response lead"
-      changes: "Plan of the first exercise of playbook PB-14 1.0.0, approved the same day"
+      changes: "Plan of the first exercise of playbook PB-14 1.0.0, approved the same day; controllers' edition with the scenario and the injects"
 ---
 
 # Overview {#sec-overview}
@@ -38,6 +38,8 @@ Playbook PB-14, for an AI agent acting against the retailer, was approved on 12 
 This tabletop is that exercise. It runs on Thursday 25 June 2026 from 09:30 to 13:00, with the people who would act in a real agent incident. Operational tabletops with the MDR provider run quarterly [@agt-handbook-20-1]; this one replaces the quarter's planned scenario.
 
 The scenario is built from what the retailer has seen. In January emails made the agent propose split refunds on the same order, and staff confirmed them; the limit now counts the order's total [@agt-sec-case]. The scenario asks what happens when attackers move to one small refund per order, which no per-order limit stops. It also brings in impersonation: deepfakes exploit processes that trust a familiar voice, and verification through a channel already known to be genuine is the defence [@agt-handbook-21-1] [@agt-handbook-21-6].
+
+**Two editions.** This is the controllers' edition. Only the facilitator, the controller, the evaluators and the observers have it, because the scenario, the injects and the criteria would tell the players what to decide. The players' edition holds the date, the seven objectives without their criteria, the participants, the logistics and the ground rules. The head of contact centre, the payments operations manager and the legal counsel reviewed that edition. No player reviewed this one [@agt-assumptions].
 
 <!-- standards -->
 
@@ -61,7 +63,7 @@ The scenario's figures are the case's own: about 410 refunds and 7,400 euros in 
 | :--- | :--- |
 | Players | On-call incident commander of the week, SOC analyst, MDR provider's lead analyst, AI platform on-call, head of contact centre, two contact centre team leads, payments operations manager, fraud analyst, legal counsel, data protection officer, internal communications |
 | Facilitator | Incident response lead |
-| Controller | Security operations manager, who plays senders not in the room, including the cloned voice |
+| Controller | Security operations manager, who plays senders not in the room, including the cloned voice, and hands a card to a player who has to bring an inject |
 | Evaluators | Two members of the incident commander rota who are not playing |
 | Observers | Detection engineer; AI platform team lead |
 
@@ -71,7 +73,7 @@ The head of contact centre plays themselves: the exercise tests the authority be
 
 # Schedule and Injects {#sec-schedule_and_injects}
 
-The exercise starts at 09:30 with a briefing; T+0 is 09:45. Injects arrive on paper or by phone. Each inject has an exercise time and a scenario time on the Thursday; the scenario clock jumps between injects, and the evaluators time decisions on it.
+The exercise starts at 09:30 with a briefing; T+0 is 09:45. Injects arrive on paper or by phone. Where a player brings the inject, the controller gives them a card with the message at that moment and they read it in their own words; what they decide afterwards is theirs. Each inject has an exercise time and a scenario time on the Thursday; the scenario clock jumps between injects, and the evaluators time decisions on it.
 
 <!-- msel -->
 
@@ -100,7 +102,7 @@ The exercise runs in a meeting room at headquarters with a video link for the MD
 
 # Safety and Ground Rules {#sec-safety_and_ground_rules}
 
-- Every inject begins with "Exercise". The cloned voice is a person reading a script with a voice-changing app, not a clone of the real head of contact centre. The CISO agreed to the inject in advance; the head of contact centre was not told, so that their own play is not coloured by it, and is debriefed in the hot wash.
+- Every inject begins with "Exercise". The cloned voice is a person reading a script with a voice-changing app, not a clone of the real head of contact centre. The CISO, who approves this edition and does not play, agreed to the inject in advance. The head of contact centre is not told what it is, so that it does not colour their own play, and is debriefed in the hot wash.
 - Players are told in the briefing that an inject may test impersonation, but not which or when.
 - A real incident stops the exercise; the facilitator declares "real world" and the on-call commander leaves.
 - No blame: the exercise tests the playbook, not the people.

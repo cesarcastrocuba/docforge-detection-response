@@ -32,7 +32,7 @@ document_control:
     - version: "1.1.0"
       date: "2026-07-17"
       author: "Incident response lead"
-      changes: "After the tabletop of 25 June: the incident commander switches off without the owner's consent; the AI platform on-call paged at declaration; evidence snapshot before switch-off; case text searched in the case management system; payments operations owns refund recovery; re-enabling only on an authenticated channel; verification of pressure requests"
+      changes: "After the tabletop of 25 June: the incident commander switches off without the owner's consent; the AI platform on-call paged at declaration; evidence snapshot before switch-off; release of the agent's refunds stopped within an hour; notification decided within six hours; case text searched in the case management system; payments operations owns refund recovery; re-enabling only on an authenticated channel; verification of pressure requests"
 ---
 
 # Scope and Trigger {#sec-scope_and_trigger}
@@ -50,7 +50,7 @@ The playbook starts when any of these arrives:
 
 Agent incidents are not a new category. They keep the category of their effect, fraud, data exposure or unauthorized access, with the AI attribute that brings in the AI product owner and the machine learning platform team [@agt-handbook-21-3]. A stolen agent identity used outside the agent follows the identity playbook from A-05.
 
-**Why this playbook changed.** Version 1.0.0 was tested in a tabletop on 25 June 2026. On the scenario clock the refund tool stayed on for 2 hours 40 minutes after declaration: the incident commander and the head of contact centre each thought the other decided, and the playbook did not page the AI platform on-call, who holds the switch. The audit log had every tool call's parameters and decision but not the case text the agent read, so finding the steering emails took the case management search, which the playbook did not mention. A call in the head of contact centre's cloned voice, asking to keep the refund tool on, was acted on before anyone verified it [@agt-assumptions]. Version 1.1.0 fixes all four.
+**Why this playbook changed.** Version 1.0.0 was tested in a tabletop on 25 June 2026. On the scenario clock the refund tool stayed on for 2 hours 40 minutes after declaration: the incident commander and the head of contact centre each thought the other decided, and the playbook did not page the AI platform on-call, who holds the switch. The audit log had every tool call's parameters and decision but not the case text the agent read, so finding the steering emails took the case management search, which the playbook did not mention. A call in the head of contact centre's cloned voice, asking to keep the refund tool on, was acted on before anyone verified it. And while the players looked for the emails, card refunds of the previous morning went on leaving their 24-hour hold; 110 of the 410 refunds were gone before anyone named payments operations [@agt-assumptions]. Version 1.1.0 answers each of these.
 
 # Severity and Escalation {#sec-severity_and_escalation}
 
@@ -76,7 +76,7 @@ The thresholds of 20 and 100 customers and the escalations are the retailer's ch
 | AI platform on-call | Holds the registry switch, the tool scopes and token revocation | Paging platform |
 | Agent's owner | Head of contact centre for the contact-centre agent; named in the registry for each agent | Paging platform; mobile from the directory |
 | Contact centre duty manager | Moves staff to manual handling | Phone from the rota |
-| Payments operations | Cancels and recovers refunds | Payments operations queue; manager by phone |
+| Payments operations | Stops the release of refunds; cancels and recovers them | Paging platform for an agent that moves money; manager by phone |
 | Fraud analyst | Staff involvement, customer accounts | Case system |
 | Data protection officer and legal | Notification assessment | Phone from the rota |
 
@@ -84,28 +84,30 @@ The thresholds of 20 and 100 customers and the escalations are the retailer's ch
 
 # Response Steps {#sec-response_steps}
 
+The steps are numbered in the order they start, and the table groups them by phase. A-04 to A-06 run in the first hour, side by side: the AI platform on-call stops new harm while payments operations keeps the refunds already executed from leaving. Scoping (A-08 to A-10) begins once the tool is off and decides what recovery has to undo. The agent comes back only after A-11 and A-12.
+
 <!-- playbook-steps -->
 
 <!-- playbook-owners -->
 
-@fig-switch-off shows A-02 to A-05, the path that has to finish while the agent may still be acting.
+@fig-switch-off shows A-02 to A-06, the path that has to finish while the agent may still be acting and its refunds are still in the hold. The agent's owner, who is paged with the others and then told what was switched off, is left out of the figure.
 
 ```diagram
 type: sequence
 id: fig-switch-off
 title: "From a behaviour alert to the agent switched off"
-alt: "The SOC analyst declares an incident with the AI attribute; automation pages the incident commander, the AI platform on-call and the agent's owner together. The commander sets severity and asks the AI platform on-call for an evidence snapshot, then for the switch-off of the harmful tool at the registry. The platform on-call confirms; the owner is told."
+alt: "The SOC analyst declares an incident with the AI attribute; automation pages the incident commander, the AI platform on-call and the agent's owner together, and payments operations when the agent moves money. The commander sets severity and asks the AI platform on-call for an evidence snapshot, then for the switch-off of the harmful tool at the registry. The platform on-call confirms. The commander asks payments operations to stop the release of the agent's refunds, and payments operations confirms."
 participants:
   - {id: soc, kind: person, label: SOC analyst}
   - {id: ic, kind: person, label: Incident commander}
   - {id: plat, kind: person, label: AI platform on-call}
-  - {id: owner, kind: person, label: "Agent's owner"}
+  - {id: pay, kind: person, label: "Payments operations"}
 messages:
-  - {from: soc, to: ic, label: "Declared, AI attribute; all three paged"}
-  - {from: ic, to: plat, label: "Snapshot, then switch off tool"}
-  - {from: plat, to: ic, label: "Snapshot kept; tool off", kind: reply}
-  - {from: ic, to: owner, label: "Informed: tool off, manual handling"}
-  - {from: owner, to: ic, label: "Duty manager told", kind: reply}
+  - {from: soc, to: ic, label: "Declared; all paged"}
+  - {from: ic, to: plat, label: "Snapshot, then tool off"}
+  - {from: plat, to: ic, label: "Done; hash kept", kind: reply}
+  - {from: ic, to: pay, label: "Stop the refund release"}
+  - {from: pay, to: ic, label: "Release stopped", kind: reply}
 ```
 
 # Decision Points {#sec-decision_points}
@@ -114,9 +116,13 @@ messages:
 
 **Snapshot first, or switch off first (A-04).** Reproduction of AI behaviour is often partial, and investigation relies on telemetry and the exact configuration [@agt-handbook-21-3]. A switch-off changes the registry and may change the orchestrator's state, so the snapshot comes first when it takes less than ten minutes; when it would take longer, the switch-off goes first and the commander records why [@agt-assumptions].
 
-**Re-enable (A-13).** Each AI incident should leave an evaluation test that would have caught it [@agt-handbook-21-3]. The agent comes back when the steering content is gone (A-10), that test passes (A-11) and the behaviour detection is running; until the detection is live, team leads review every agent refund for the first day instead. Re-enabling needs the commander and the owner together, on the incident channel or in person [@agt-assumptions].
+**Stop every refund, not only the suspicious ones (A-06).** In the first hour nobody can tell the fraudulent refunds from the genuine ones, and a refund that has gone to the acquirer cannot be recalled. Payments operations therefore stops the release of all the agent's card refunds. The cost is a day's delay for customers with a genuine refund, about 260 on a normal day; picking out the suspicious ones first was rejected, because the search for the steering text took hours in the tabletop [@agt-assumptions].
 
-**Requests under pressure (A-16).** During an incident the people with authority are busy and stressed, and a request that seems to come from one of them is easy to act on. Requests that move money, change access or disclose data must be verified through a separate channel already known to be genuine, however convincing the voice or face [@agt-handbook-21-1]. A call or message asking to re-enable the agent, raise a limit or skip a step is treated as unverified until the requester confirms on the incident channel or by a call-back to the number in the directory. In the tabletop a cloned voice of the head of contact centre kept the refund tool on for a while [@agt-assumptions].
+**Decide on notification within six hours (A-16).** The 24 hours of the NIS2 early warning and the 72 hours of the GDPR run from awareness, so the assessment cannot wait for the refund review to finish [@agt-handbook-18-1] [@agt-handbook-18-2]. The decision is recorded with what is known at that time and revisited when A-08 shows what the agent read. Six hours is the limit in the retailer's other playbooks [@agt-assumptions].
+
+**Re-enable (A-14).** Each AI incident should leave an evaluation test that would have caught it [@agt-handbook-21-3]. The agent comes back when the steering content is gone (A-11), that test passes (A-12) and the behaviour detection is running; until the detection is live, team leads review every agent refund for the first day instead. Re-enabling needs the commander and the owner together, on the incident channel or in person [@agt-assumptions].
+
+**Requests under pressure (A-17).** During an incident the people with authority are busy and stressed, and a request that seems to come from one of them is easy to act on. Requests that move money, change access or disclose data must be verified through a separate channel already known to be genuine, however convincing the voice or face [@agt-handbook-21-1]. A call or message asking to re-enable the agent, raise a limit or skip a step is treated as unverified until the requester confirms on the incident channel or by a call-back to the number in the directory. In the tabletop a cloned voice of the head of contact centre kept the refund tool on for a while [@agt-assumptions].
 
 # Communication {#sec-communication}
 
@@ -124,11 +130,11 @@ Inside security operations the incident channel is the record; the out-of-band c
 
 # Evidence Handling {#sec-evidence_handling}
 
-Evidence of an agent incident lives in four places, and each has its own retention: the audit log of tool calls in the security log store, 13 months for money actions; the orchestrator's context store with the case text the agent read and the model's output, 30 days; the registry's history of the agent's versions; and the case management system [@agt-sec-case] [@agt-assumptions]. The 30-day context store is the one that disappears: A-04 and A-08 copy what the incident needs into the forensic store with a hash, and the commander asks the AI platform team to suspend deletion for the agent until the review ends [@agt-handbook-4-5].
+Evidence of an agent incident lives in four places, and each has its own retention: the audit log of tool calls in the security log store, 13 months for money actions; the orchestrator's context store with the case text the agent read and the model's output, 30 days; the registry's history of the agent's versions; and the case management system [@agt-sec-case] [@agt-assumptions]. The 30-day context store is the one that disappears: A-04 and A-09 copy what the incident needs into the forensic store with a hash, and the commander asks the AI platform team to suspend deletion for the agent until the review ends [@agt-handbook-4-5].
 
 # Recovery and Closure {#sec-recovery_and_closure}
 
-Payments operations owns the money (A-12). Card refunds are released to the acquirer 24 hours after execution and wallet refunds at once; a released card refund cannot be recalled. Payments operations cancels refunds still in the hold, claws back unspent wallet credit, and writes off the rest under the refund policy, referring them to the fraud team [@agt-assumptions]. The incident closes when every money action has an outcome, the steering content is gone, the agent is back with its new test passing, and the notification assessment is recorded [@agt-handbook-4-3].
+Payments operations owns the money (A-13). Card refunds are released to the acquirer 24 hours after execution and wallet refunds at once; a released card refund cannot be recalled. Payments operations cancels the fraudulent refunds stopped in A-06, releases the genuine ones the same day, claws back unspent wallet credit, and writes off the rest under the refund policy, referring them to the fraud team [@agt-assumptions]. The incident closes when every money action has an outcome, the steering content is gone, the agent is back with its new test passing, and the notification assessment is recorded [@agt-handbook-4-3].
 
 # Post-Incident Review {#sec-post_incident_review}
 

@@ -106,12 +106,16 @@ In the tabletop of 25 June 2026 the refund tool was switched off 2 hours 40 minu
 declaration on the scenario clock, because nobody was sure who could decide; a cloned-voice
 call asking to keep the tool on was acted on before anyone verified it. The playbook was
 rewritten in July. The behaviour detection went live in September. On 14 October 2026 it
-alerted 52 minutes after injected emails started steering the agent into one small refund per
-order; the refund tool was switched off 18 minutes later, after 64 refunds of about 960 euros,
+alerted 52 minutes after the first injected email and 28 minutes after the first fraudulent
+refund, one small refund per order; the refund tool was switched off 18 minutes later, after 64 refunds of about 960 euros,
 against 37 orders from late December to mid-January *(assumed)*.
 
 ## Provenance
 
-The facts come from Sections 4.3, 4.5, 13.3, 20.1, 21.1, 21.2, 21.3 and 21.6 of the
+The facts come from Sections 4.3, 4.5, 13.3, 18.1, 18.2, 20.1, 21.1, 21.2, 21.3 and 21.6 of the
 *Detection and Incident Response Handbook* v1.1.0 and from the contact-centre agent case of the
 security architecture examples; the rest is listed in `assumptions.yaml`.
+
+The detection specification uses ATT&CK v19, the version in force on 25 September 2026. Version 20,
+of 13 October, added T1698, Indirect Prompt Injection; the next version of the detection will map
+the way in to it.
