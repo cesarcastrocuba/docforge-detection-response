@@ -11,3 +11,4 @@ C-09,Routing change in the lab that filters DNS queries out of the lake: the pip
 C-10,A beacon that starts two hours before the end of a 24-hour window and continues into the next run,alert,pass,2025-03-03
 C-11,DNS beacon every 120 seconds with A and AAAA queries for each contact and one retry in ten,alert,pass,2025-03-04
 C-12,DNS beacon every 60 seconds from a laptop that sleeps for eight hours in the window,alert,pass,2025-03-04
+C-13,"DNS beacon at the threshold: 24 contacts, of whose 23 gaps 19 lie within 10 percent of the median",alert,pass,2025-03-04

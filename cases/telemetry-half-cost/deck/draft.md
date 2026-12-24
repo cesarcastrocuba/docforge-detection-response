@@ -152,7 +152,7 @@ Kicker: Fixed
 Source: [@tel-handbook, Section 5.6]
 
 Note:
-The rebuilt detection runs every hour and alerts up to about 75 minutes later than the old SIEM rule could; it passed twelve validation cases in the lab. Daily test events and silence alerts come from the telemetry requirements work. We accepted that delay to keep every DNS query out of the expensive tier.
+The rebuilt detection runs every hour and alerts up to about 75 minutes later than the old SIEM rule could; it passed thirteen validation cases in the lab. Daily test events and silence alerts come from the telemetry requirements work. We accepted that delay to keep every DNS query out of the expensive tier.
 
 ---
 

@@ -114,7 +114,7 @@ The pipeline leads because it is the only option that raises coverage and histor
 
 : Scores under other weightings {#tbl-sensitivity}
 
-Dropping sources would win only if coverage and history counted for nothing, which would mean choosing a cheaper SIEM over the investigations it exists for. Changing vendor never leads under any tested weighting, because it is slowest to deliver and riskiest for existing detections; it stays the fallback if volume growth outruns the pipeline's savings, because its price does not follow volume [@tel-handbook-5-3].
+Dropping sources wins under none of the tested weightings. It would lead if coverage and history both counted for nothing, or if effort weighed more than about 75 against today's 10; either would mean choosing a cheaper SIEM over the investigations it exists for. Changing vendor never leads under any tested weighting, because it is slowest to deliver and riskiest for existing detections; it stays the fallback if volume growth outruns the pipeline's savings, because its price does not follow volume [@tel-handbook-5-3].
 
 # Recommendation {#sec-recommendation}
 

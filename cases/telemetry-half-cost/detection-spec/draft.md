@@ -40,7 +40,7 @@ document_control:
     - version: "3.0.0"
       date: "2025-03-07"
       author: "Detection engineering"
-      changes: "After the purple team exercise of 27 January 2025, which found the detection silent since 6 January because the detection-to-data map had not been updated for 2.0.0: rewritten as a scheduled query against the lake over every DNS query and proxy request; data sources declared in the metadata and checked by the pipeline; twelve validation cases; seven days of monitoring mode; status stable"
+      changes: "After the purple team exercise of 27 January 2025, which found the detection silent since 6 January because the detection-to-data map had not been updated for 2.0.0: rewritten as a scheduled query against the lake over every DNS query and proxy request; data sources declared in the metadata and checked by the pipeline; thirteen validation cases; seven days of monitoring mode; status stable"
 ---
 
 # Goal {#sec-goal}
@@ -126,7 +126,7 @@ stats AS (
 regular AS (                             -- at least 80 % of gaps within 10 % of the median
   SELECT s.device_id, s.domain, s.src, s.n, s.median_gap
   FROM stats s JOIN gaps g USING (device_id, domain, src)
-  WHERE s.n >= 24
+  WHERE s.n >= 24 AND g.gap IS NOT NULL  -- a series' first contact has no gap
   GROUP BY s.device_id, s.domain, s.src, s.n, s.median_gap
   HAVING AVG(CASE WHEN ABS(g.gap - s.median_gap) <= 0.10 * s.median_gap
                   THEN 1.0 ELSE 0.0 END) >= 0.80
@@ -166,7 +166,7 @@ Each case was run in the detection lab, with the replica store, corporate endpoi
 
 <!-- validation-cases -->
 
-Cases C-04 and C-07 pass by staying silent: they document blind spots rather than capabilities. Case C-09 tests the control that would have prevented the January failure, not the query. Cases C-11 and C-12 test the regularity measure against the realities of DNS logs. Before the change, DET-0042 was not among the detections tested end to end every day, because it was not mapped to a priority technique; after validation, C-01 and C-03 joined the daily synthetic tests, so a routing change or a schema change that breaks the rule shows as a failed test rather than a silent rule [@tel-handbook-6-3].
+Cases C-04 and C-07 pass by staying silent: they document blind spots rather than capabilities. Case C-09 tests the control that would have prevented the January failure, not the query. Cases C-11 and C-12 test the regularity measure against the realities of DNS logs. Case C-13 sits just above both thresholds: 24 contacts have 23 gaps, and 19 regular ones are 82.6 percent. Counting the first contact as a 24th, irregular gap would give 79.2 percent and miss it. Before the change, DET-0042 was not among the detections tested end to end every day, because it was not mapped to a priority technique; after validation, C-01 and C-03 joined the daily synthetic tests, so a routing change or a schema change that breaks the rule shows as a failed test rather than a silent rule [@tel-handbook-6-3].
 
 Access to the query's results follows the lake's role-based access, and the per-device history it reads is covered by the data protection impact assessment for security telemetry [@tel-handbook-5-5].
 
