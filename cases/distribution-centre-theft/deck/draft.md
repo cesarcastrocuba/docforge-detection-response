@@ -1,6 +1,6 @@
 ---
 title: "The distribution centre theft: three and a half hours, five clocks"
-subtitle: "What happened in one June night, what it cost, and the four conditions behind it"
+subtitle: "What happened in one June night, what it cost, and the five conditions behind it"
 author: "Chief information security officer"
 doc_type: "presentation"
 language: "en"
@@ -13,7 +13,7 @@ variants: [full, condensed]
 <!-- layout: title -->
 Kicker: Executive committee
 # The distribution centre theft: three and a half hours, five clocks
-What happened in one June night, what it cost, and the four conditions behind it
+What happened in one June night, what it cost, and the five conditions behind it
 
 Note:
 This is the review of the incident for the executive committee, a week after the final report to the national CSIRT. The register of the risks it exposed goes to the logistics board next week.
@@ -146,27 +146,27 @@ Kicker: What went wrong
 Source: [@dc-handbook, Section 12.6]
 
 Note:
-The tenth host had a different remote access tool, installed with the same administrator account before it was disabled. A search for tools would never have found it; a search for what the account did, everywhere, did. Every compromised account is now traced across the estate, and the service account's step is a daily detection.
+The tenth host had a different remote access tool, installed with the same administrator account before it was disabled. A search for tools would never have found it; a search for what the account did, everywhere, did. Every compromised account is now traced across the estate, and both of the incident's movement steps, the service account's and the administrator's, become one detection that runs at every site from August.
 
 ---
 
 <!-- layout: section -->
 # Why it was possible
-Three conditions behind the theft, one behind the delay
+Four conditions behind the theft, one behind the delay
 
 ---
 
 <!-- layout: cards -->
 Kicker: Root cause
-# An exposed server, a roaming account and an unseen upload; then a narrow scope
+# An exposed server, a roaming account, old files and an unseen upload; then a narrow scope
 
 ## Entry and movement
 - File transfer server exploited
 - Service account reused
 
 ## Theft
-- 1.2 GB left unseen
-- No upload alert
+- No alert on 1.2 GB leaving
+- Manifests kept after delivery
 
 ## Response
 - Scope stopped at one site
@@ -196,5 +196,5 @@ A risk in the register closes only when its measure is met once: a replayed uplo
 ---
 
 <!-- layout: closing -->
-# Hours, not days; and the whole estate next time
+# Contained in hours; next time across every site
 Next: the distribution centre risk register at the logistics board

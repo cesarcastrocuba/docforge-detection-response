@@ -76,7 +76,7 @@ themselves.
 | --- | --- |
 | Incident report INC-2025-018 | Request 1 |
 | Detection specification DET-0112 | Request 2 |
-| Risk register | Request 3 |
+| Risk register, distribution centres | Request 3 |
 | Presentation | Request 4 |
 
 ## Trade-offs accepted
@@ -88,7 +88,8 @@ blocking the adversary's known infrastructure *(handbook 12.6)*.
 
 ## Epilogue: what happened
 
-This section is written after the fact. All statutory deadlines were met; the supervisory
+This section is written after the fact. DET-0112 went live on 22 August 2025 with one rule for each of
+the incident's two movement steps *(assumed)*. All statutory deadlines were met; the supervisory
 authority asked two follow-up questions and closed its file after four months without further
 action *(handbook 18.6)*. The ten affected hosts were rebuilt from golden images, and the file
 transfer server was rebuilt behind the supplier access gateway *(handbook 15.2)*.

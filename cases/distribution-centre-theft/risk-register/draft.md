@@ -32,7 +32,7 @@ document_control:
 
 # Context and Scope {#sec-context_and_scope}
 
-Between 8 and 12 June 2025 an adversary entered a distribution centre through the carrier file transfer server, moved across nine hosts with a stolen service account and an administrator account, and sent 1.2 GB of shipping manifests with the names and delivery addresses of about 85,000 customers to a hosting provider before the first alert. Coordinated containment took 3 hours 30 minutes, and a hunt two days later found a tenth host at a second distribution centre [@dc-handbook-12-6]. The incident report, INC-2025-018 of 11 July, names the root cause and eight corrective actions.
+Between 8 and 12 June 2025 an adversary entered a distribution centre through the carrier file transfer server, moved across nine hosts with a stolen service account and an administrator account, and sent 1.2 GB of shipping manifests with the names and delivery addresses of about 85,000 customers to a hosting provider before the first alert. Coordinated containment took 3 hours 30 minutes, and a hunt two days later found a tenth host at a second distribution centre [@dc-handbook-12-6]. The incident report, INC-2025-018 of 11 July, names the root cause, with five conditions, and nine corrective actions.
 
 This register turns them into risks the logistics board owns. It covers the four distribution centres, the servers that exchange files with carriers and suppliers, the service accounts of warehouse systems, and the notification process for incidents that touch them. Its objective is that the conditions behind the incident are treated, not only its corrective actions closed. Warehouse automation and store systems are covered by their own registers.
 
@@ -94,16 +94,33 @@ R-06, inconsistent figures in notifications, has its treatment in place: the fac
 | Item | Treatment | Effectiveness measure |
 | :--- | :--- | :--- |
 | R-01, D-01 | Every carrier and supplier exchange server behind the supplier access gateway; internet-facing exchange servers in the shortest fix tier of vulnerability management | No exchange server reachable from the internet except through the gateway; every critical fix on them within the tier's target |
-| R-02, D-02 | Remove interactive and remote logon rights from service accounts that do not need them, starting with logistics | Share of logistics service accounts with only the rights their owner declared |
-| R-02, R-04 | DET-0112 in production at every site, with baselines declared by owners | Daily synthetic test of the incident's service-account step passes at every site |
+| R-02, D-02 | Remove interactive and remote logon rights from service accounts that do not need them, starting with logistics | Every logistics service account holds only the rights its owner declared |
+| R-02, R-04 | DET-0112 in production at every site: service accounts against baselines their owners declare, administrators against open changes | Daily replay of both of the incident's movement steps alerts at every site |
 | R-03 | A detection for large uploads from servers to hosting and file transfer services | A replayed 1 GB upload from a warehouse server alerts within 15 minutes |
-| R-04 | Scoping checklist: every compromised account traced across the whole estate; techniques searched as well as indicators | Checked in each level 1 and 2 review |
-| R-05, T-01 | Retention job deleting manifests 30 days after delivery confirmation; the backlog on all four distribution centres removed | Oldest manifest on any warehouse server under 30 days old |
+| R-04 | Scoping checklist: every compromised account traced across the whole estate; techniques searched as well as indicators | No host found after containment that the checklist would have named, checked in each level 1 and 2 review |
+| R-05, T-01 | Retention job deleting manifests 30 days after delivery confirmation; the backlog on all four distribution centres removed | No manifest on a warehouse server more than 30 days after its delivery |
 | R-06 | Fact sheet of record, versioned, cited by every notification | No figure corrected after submission in the next notifiable incident |
 | R-07, A-01 | Backup exchange route tested at peak volume for a full day, and carriers' acceptance of a week confirmed in writing | Peak-day test passed; written confirmation from the three largest carriers |
 | R-08 | Equivalent rule for systemd units on Linux warehouse servers | Lab replay alerts |
 
 : Treatment plan {#tbl-treatment}
+
+@tbl-target gives the score each risk should reach once its measure is met.
+
+| Risk | Score now | Target | What moves |
+| :--- | ---: | ---: | :--- |
+| R-01 Exchange servers | 4 × 5 = 20 | 2 × 5 = 10 | Likelihood |
+| R-02 Service accounts | 4 × 4 = 16 | 2 × 4 = 8 | Likelihood |
+| R-03 Unseen uploads | 4 × 5 = 20 | 2 × 5 = 10 | Likelihood |
+| R-04 Missed foothold | 3 × 4 = 12 | 2 × 4 = 8 | Likelihood |
+| R-05 Manifests kept | 3 × 5 = 15 | 3 × 3 = 9 | Impact: fewer people in any one theft |
+| R-06 Inconsistent figures | 3 × 3 = 9 | 1 × 3 = 3 | Likelihood |
+| R-07 Backup route at peak | 3 × 5 = 15 | 2 × 5 = 10 | Likelihood |
+| R-08 Linux servers | 3 × 4 = 12 | 2 × 4 = 8 | Likelihood |
+
+: Scores now and after treatment {#tbl-target}
+
+R-01, R-03 and R-07 stay medium at best, because no treatment changes what a successful attack or a day without shipping would cost; the logistics board accepts that when it approves the plan. Taking the exchange servers off the internet altogether was considered and rejected: carriers would need the retailer's client software on their side, which the smaller ones cannot run [@dc-assumptions].
 
 The scoping and fact sheet treatments for R-04 and R-06 come from the incident [@dc-handbook-12-6] [@dc-handbook-18-6] and the gateway for R-01 from the rebuild [@dc-handbook-15-2]; the other treatments, the retention period and the measures are the retailer's own [@dc-assumptions].
 
