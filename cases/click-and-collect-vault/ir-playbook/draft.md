@@ -31,17 +31,17 @@ document_control:
     - version: "2.0.0"
       date: "2026-11-20"
       author: "Incident response lead"
-      changes: "After INC-2026-044: suspension by automation once the on-call commander approves; scoping of everything the identity created before any restore; recovery copies checked at once; the clean-room decision; queues drained before integrations; monthly drill"
+      changes: "After INC-2026-044: suspension by automation once the on-call commander approves; scoping of everything the identity created before any restore; recovery copies checked at once; the clean-room decision; denied or pending calls against the central backups added as a trigger; queues drained before integrations; monthly drill"
 ---
 
 # Scope and Trigger {#sec-scope_and_trigger}
 
-Destruction in the cloud is fast and often complete: deletion of backups and snapshots is one of the actions on objectives the retailer's cloud detections look for, and some, such as snapshot sharing, are instant [@cnc-handbook-9-2]. In October an adversary deleted click and collect's clusters, replicas and snapshots and then tried the central backups [@cnc-handbook-15-6]. Several of these actions have no legitimate use in production and are blocked by organization policies, such as deleting the central backups' recovery points and, since November, deleting clusters and snapshots outside the pipeline identity [@cnc-assumptions]; for the rest, the retailer detects at high severity and links the most damaging to automated containment [@cnc-handbook-9-2].
+Destruction in the cloud is fast and often complete: deletion of backups and snapshots is one of the actions on objectives the retailer's cloud detections look for, and some, such as snapshot sharing, are instant [@cnc-handbook-9-2]. In October an adversary tried the central backups, was blocked, and then deleted click and collect's clusters, replicas and snapshots [@cnc-handbook-15-6] [@cnc-assumptions]. Several of these actions have no legitimate use in production and are blocked by organization policies, such as deleting the central backups' recovery points and, since November, deleting clusters and snapshots outside the pipeline identity [@cnc-assumptions]; for the rest, the retailer detects at high severity and links the most damaging to automated containment [@cnc-handbook-9-2].
 
 The playbook starts when any of these arrives, at any hour:
 
 - the mass deletion detection: database clusters, replicas or snapshots deleted in bulk, or any deletion on a resource tagged as holding an important service's data;
-- a denied or pending call against the central backups: a deletion, a retention change waiting for the second administrator, or a lock removal;
+- a denied or pending call against the central backups: a deletion, a retention change waiting for the second administrator, or a lock removal. The detection is new since November (action AI-14 of INC-2026-044) and critical, because in October two such calls came 19 and 13 minutes before the deletion and alerted nobody [@cnc-assumptions];
 - a key in the production key service scheduled for deletion outside the pipeline identity;
 - a service owner's report that data or snapshots have disappeared.
 
@@ -115,13 +115,15 @@ messages:
 
 # Decision Points {#sec-decision_points}
 
-**Approve the suspension (D-02).** Suspending a platform identity by mistake can stop a deployment or an on-call fix, so the cloud action waits for a person; a deletion that carries on while the approval waits is the price [@cnc-handbook-13-3]. The person behind it is not waited for: their account and laptop are contained in D-01. The commander approves unless the identity is the pipeline identity running an approved change. A human identity acting outside the pipeline is not a reason to wait, even when it belongs to a senior engineer: the stolen session in October looked exactly like one. Automation pauses and pages if it would act on more than 20 identities in an hour and never acts on break-glass accounts [@cnc-handbook-8-4].
+**Approve the suspension (D-02).** Approve, unless the identity is the pipeline identity running an approved change. A human identity acting outside the pipeline is not a reason to wait, even a senior engineer's. The person's account and laptop are already contained in D-01.
 
-**Contain everything the identity holds (D-03, D-05).** A deny policy takes effect at once whatever credentials the adversary used [@cnc-handbook-9-5]. It is not enough on its own: disabling a user but not the keys it created leaves the door open [@cnc-handbook-15-1]. Every user, key, role and trust relationship the identity created since its session began is contained before any restore starts, because a role that trusts an external account survives every rotation inside the organization [@cnc-handbook-9-2].
+Automation pauses and pages if it would act on more than 20 identities in an hour, and never acts on break-glass accounts [@cnc-handbook-8-4]. The cloud action waits for a person because suspending a platform identity by mistake can stop a deployment or an on-call fix; a deletion that carries on while the approval waits is the price [@cnc-handbook-13-3]. In October the stolen session looked exactly like a senior engineer at work.
 
-**Where to restore (D-10).** Waiting until the primary accounts are verified keeps one environment but can take days; the clean room restores within hours while responders keep verifying, at the cost of integrations to re-point and a move back to plan [@cnc-handbook-15-4]. The crisis team chooses the clean room when verification cannot finish within the service's recovery objective. The threshold is six hours of verification. Where a service's recovery plan pre-approves the clean room, as the click and collect plan's next version proposes, the head of infrastructure starts it and the crisis team confirms [@cnc-assumptions].
+**Contain everything the identity holds (D-03, D-05).** Contain every user, key, role and trust relationship the identity created since its session began, before any restore starts. The deny policy of D-03 takes effect at once whatever credentials the adversary used [@cnc-handbook-9-5], but disabling a user and not the keys it created leaves the door open [@cnc-handbook-15-1], and a role that trusts an external account survives every rotation inside the organization [@cnc-handbook-9-2].
 
-**Which restore point (D-11).** Data can come from inside the compromise window once scanned for malware and checked against record counts; executables and configuration come only from the vault's rebuild material. The incident commander records the choice [@cnc-handbook-15-4].
+**Where to restore (D-10).** Choose the clean room when the affected accounts cannot be verified within six hours [@cnc-assumptions]. Waiting for the primary accounts keeps one environment but can take days; the clean room restores within hours while responders keep verifying, at the cost of integrations to re-point and a move back to plan [@cnc-handbook-15-4]. Where a service's recovery plan pre-approves the clean room, as the click and collect plan's next version proposes, the head of infrastructure starts it and the crisis team confirms [@cnc-assumptions].
+
+**Which restore point (D-11).** Take data from the latest copy that passes a malware scan and a record-count check, even one from inside the compromise window; take executables and configuration only from the vault's rebuild material. The incident commander records the choice [@cnc-handbook-15-4].
 
 # Communication {#sec-communication}
 

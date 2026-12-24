@@ -31,8 +31,7 @@ the hybrid model, with an MDR provider at night and an on-call incident commande
 
 At 05:40 on Sunday 4 October 2026 *(assumed)* an adversary using a stolen browser session of a
 platform engineer deleted the database clusters, replicas and in-account snapshots of click and
-collect in its three production accounts. Organization policies and the two-administrator rule
-blocked the adversary's attempts to delete the central backups and shorten their retention. A
+collect in its three production accounts. Organization policies and the two-administrator rule had blocked the adversary's earlier attempts to delete the central backups and shorten their retention, but nobody was alerted to them *(assumed)*. A
 detection for mass deletion of databases alerted at 05:52, the session and the engineer's
 accounts were revoked by 06:20, and the incident was declared at level 1. Click and collect was
 suspended at 06:30 and reopened nationally at 19:30 from the vault's clean room, 13 hours

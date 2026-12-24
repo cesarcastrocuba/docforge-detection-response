@@ -71,7 +71,7 @@ The deletion was a personal data breach, a loss of availability of customer reco
 
 # Root Causes {#sec-root_causes}
 
-No single cause explains the incident [@cnc-handbook-19-2]. Three conditions in prevention made the deletion possible, three in detection and response let it run and stay unseen longer, and one in recovery made the recovery worse. @fig-pm-paths shows the paths the adversary needed and where the defences stood that morning.
+No single cause explains the incident [@cnc-handbook-19-2]. Three conditions in prevention made the deletion possible, four in detection and response let it run and stay unseen longer, and one in recovery made the recovery worse. @fig-pm-paths shows the paths the adversary needed and where the defences stood that morning.
 
 ```diagram
 type: attack-tree
@@ -95,6 +95,7 @@ nodes:
 | Prevention | Platform engineers in the order domain kept a standing elevated role, including the right to assign roles, as an exception to just-in-time access [@cnc-handbook-15-6] [@cnc-assumptions] | Role inventory of 1 October |
 | Prevention | Nothing made the deletion itself fail: the clusters had no deletion protection, no final snapshot was kept, and no organization policy limited cluster and snapshot deletion to the pipeline identity, as it already did for the central backups [@cnc-handbook-9-2] [@cnc-assumptions] | Cluster configuration; organization policies |
 | Detection | Users created outside the pipeline identity raised medium-severity alerts queued for morning triage, although such creations are rare in production and deserve a page [@cnc-handbook-9-2] [@cnc-assumptions] | Alert queue: alerts at 05:06 and 05:14 |
+| Detection | No rule watched for blocked calls against the central backups. The policy and the two-administrator rule stopped the denied deletion and the pending retention change, both were logged, and nobody was alerted, although neither call has a legitimate use [@cnc-assumptions] | Cloud audit log at 05:21; backup service log at 05:27 |
 | Detection | The EDR agent recorded the read of the browser's cookie store but no rule raised it to an alert [@cnc-handbook-7-2] [@cnc-assumptions] | EDR event of 3 October |
 | Response | Scoping started from the deletion, not from the start of the session, so the two users the adversary created stayed live for 2 hours 20 minutes after the identity was contained [@cnc-assumptions] | Case INC-2026-044 at 08:40 |
 | Recovery | The recovery runbook disabled outbound integrations at the start, but restored the notification outbox with the database and did not drain it before the integration was enabled [@cnc-handbook-15-6] [@cnc-assumptions] | Messaging provider log at 17:20 |
@@ -112,7 +113,7 @@ The trigger was the use of the stolen session at 04:58 to act in the order domai
 | T1539 Steal Web Session Cookie | None on the laptop | Low-severity EDR event only | Laptop isolated, memory captured, reimaged |
 | T1550.004 Web Session Cookie | Session not bound to device | None | Session revoked at 06:20 |
 | T1136.003 Create Account: Cloud Account | Role allowed it | Medium alerts, queued | Users found and blocked at 08:40 |
-| T1490 Inhibit System Recovery | Organization policy; two-administrator rule | Denied calls logged | Held |
+| T1490 Inhibit System Recovery | Organization policy; two-administrator rule | None: a denied deletion and a pending retention change, logged without an alert | Held by the controls; found in the scoping |
 | T1485 Data Destruction | None in the three accounts | Mass deletion detection, 12 minutes | Clean-room recovery |
 
 : Techniques {#tbl-techniques}
@@ -137,7 +138,7 @@ The service moved back nine days later, after the retainer's compromise assessme
 
 # Detection {#sec-detection}
 
-The mass deletion detection worked as designed: it alerted 12 minutes after the deletion, and the role was contained 28 minutes later [@cnc-handbook-15-6]. Twelve minutes was too late for the data; most of it is the detection's ten-minute evaluation batch [@cnc-assumptions]. The 42 minutes before the deletion produced two medium-severity alerts that nobody was paged for. The detection now suspends the acting identity automatically once the on-call commander approves, a human-in-the-loop action because suspending a platform identity by mistake can stop a deployment [@cnc-handbook-13-3] [@cnc-handbook-15-6].
+The mass deletion detection worked as designed: it alerted 12 minutes after the deletion, and the role was contained 28 minutes later [@cnc-handbook-15-6]. Twelve minutes was too late for the data; most of it is the detection's ten-minute evaluation batch [@cnc-assumptions]. The 42 minutes before the deletion produced two medium-severity alerts that nobody was paged for, and two calls against the central backups that raised no alert at all. The denied call at 05:21 was the clearest sign of destructive intent, 19 minutes before the deletion. Had it paged at once, a suspension within 15 minutes, the limit this review proposes for PB-11, would have ended the session by 05:36 [@cnc-assumptions]. AI-14 makes both calls page. The detection now suspends the acting identity automatically once the on-call commander approves, a human-in-the-loop action because suspending a platform identity by mistake can stop a deployment [@cnc-handbook-13-3] [@cnc-handbook-15-6].
 
 | Measure | Target | Achieved |
 | :--- | :--- | :--- |
@@ -172,6 +173,7 @@ Actions live in the owning teams' backlogs with the common label, and level 1 ac
 ## What went wrong {#sec-went_wrong}
 
 - Two warnings in the 42 minutes before the deletion waited in a queue.
+- The clearest warning, an attempt on the central backups 19 minutes before the deletion, was blocked and logged but alerted nobody.
 - The two users the adversary created stayed usable for 2 hours 20 minutes after the identity was contained.
 - Reconciliation read the production event stream from the clean room through a temporary route, a dependency on the environment the plan treats as untrusted [@cnc-assumptions].
 - The decision between the three options took 90 minutes between declaration and the custodians' approval, because the plan had no pre-approved answer.
@@ -194,4 +196,4 @@ Actions live in the owning teams' backlogs with the common label, and level 1 ac
 - The retainer's forensic report on the laptop and the compromise assessment, held under legal privilege; this summary is the open part of the two-part format [@cnc-handbook-19-1].
 - Cloud audit logs of the three accounts and the organization, exported with hashes to the forensic account by the collection scripts [@cnc-handbook-14-3].
 - The recovery runbook record, the reconciliation report and the notification register.
-- Actions AI-04, AI-06, AI-07, AI-09 and AI-11 change playbook PB-11 and the click and collect cyber recovery plan; their next versions carry them.
+- Actions AI-04, AI-06, AI-07, AI-09, AI-11 and AI-14 change playbook PB-11 and the click and collect cyber recovery plan; their next versions carry them.

@@ -3,8 +3,8 @@ time,event,source
 2026-10-04T04:58:00+02:00,The adversary uses the engineer's stolen cloud console session from a hosting provider's address; the session carries a standing elevated role in the order domain accounts that includes the right to assign roles,Cloud audit log
 2026-10-04T05:06:00+02:00,The adversary creates a user with an access key in another order domain account; a medium-severity rule queues an alert for morning triage,Cloud audit log; alert queue
 2026-10-04T05:14:00+02:00,The adversary creates a second user with an access key in a further order domain account; a second medium-severity alert is queued,Cloud audit log; alert queue
-2026-10-04T05:21:00+02:00,An attempt to delete recovery points in the central backups is denied by an organization policy,Cloud audit log
-2026-10-04T05:27:00+02:00,An attempt to shorten the central backups' retention waits for a second administrator and is never approved,Backup service log
+2026-10-04T05:21:00+02:00,An attempt to delete recovery points in the central backups is denied by an organization policy; the denied call raises no alert,Cloud audit log
+2026-10-04T05:27:00+02:00,An attempt to shorten the central backups' retention waits for a second administrator and is never approved; it raises no alert,Backup service log
 2026-10-04T05:40:00+02:00,"The database clusters, replicas and in-account snapshots of click and collect are deleted in its three production accounts",Cloud audit log
 2026-10-04T05:52:00+02:00,The mass deletion detection alerts,Alert
 2026-10-04T06:00:00+02:00,"The MDR analyst confirms the alert and pages the on-call incident commander, who acknowledges at 06:04",Paging platform
