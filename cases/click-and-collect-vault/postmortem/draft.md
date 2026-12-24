@@ -61,7 +61,7 @@ This review follows the retailer's template for level 1 and level 2 incidents: t
 
 : Impact {#tbl-impact}
 
-The figures are the handbook's [@cnc-handbook-15-6]. Home delivery runs on a separate service and kept trading. Sunday collections already booked, about 14,000 [@cnc-assumptions], were served by staff who looked orders up in the order service, which the adversary had not touched [@cnc-handbook-15-6].
+The figures are those of the incident record [@cnc-handbook-15-6]. Home delivery runs on a separate service and kept trading. Sunday collections already booked, about 14,000 [@cnc-assumptions], were served by staff who looked orders up in the order service, which the adversary had not touched [@cnc-handbook-15-6].
 
 **Relation to INC-2026-039.** The ransomware incident of 18 September was still open, under heightened monitoring, when this one began. Two level 1 incidents in sixteen days made a link the first question for the retainer, which had worked on both. It found none: the ransomware operators came in with a contractor's reused password through the legacy remote access service, which had been offline since that night; this adversary came in with a session copied from an engineer's laptop on 3 October. The addresses, tools and accounts do not overlap, and the engineer held no role in the remaining data centre. The assessment was repeated before each case closed, and a shared indicator would reopen both [@cnc-assumptions]. The two incidents did share people. The crisis team met for the second time in a month, and the commander of September's incident was kept off the 4 October rota. The clean room was free because the warehouse system and label printing had moved back to their rebuilt cluster on 27 September [@cnc-assumptions].
 
@@ -151,7 +151,7 @@ The mass deletion detection worked as designed: it alerted 12 minutes after the 
 
 : Performance against service levels {#tbl-performance}
 
-The service levels are the hybrid service's and the crisis structure's [@cnc-handbook-2-5] [@cnc-handbook-17-1]; the acknowledgement and notification targets come from the retailer's playbooks, and the times are the case's [@cnc-assumptions]. Every target was met; none of them covered the minutes that mattered, which is why PB-11 2.0.0 adds one for containment.
+The service levels are the hybrid service's and the crisis structure's [@cnc-handbook-2-5] [@cnc-handbook-17-1]; the acknowledgement and notification targets come from the retailer's playbooks, and the times are those of the paging and case records [@cnc-assumptions]. Every target was met; none of them covered the minutes that mattered, which is why PB-11 2.0.0 adds one for containment.
 
 # Action Items {#sec-action_items}
 

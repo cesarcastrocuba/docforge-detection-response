@@ -124,7 +124,7 @@ The storefront was re-pointed through the edge configuration on 4 October [@cnc-
 
 : Recovery sequence {#tbl-sequence}
 
-The 70 minutes saved come from the first two steps. With the clean room pre-approved, the custodians are asked as soon as the accounts cannot be verified, not after a comparison of options, and the malware scan of the database copy starts while the rest of the clean room is still being built. Reconciliation is still the longest step, about three hours, because every rebuilt order is checked against its payment [@cnc-assumptions].
+The 70 minutes saved come from the first two steps. With the clean room pre-approved, the custodians are asked as soon as the accounts cannot be verified, not after a comparison of options, and the malware scan of the database copy starts while the rest of the clean room is still being built. Reconciliation stays at about three hours, which makes it one of the two longest steps with step 1, because every rebuilt order is checked against its payment [@cnc-assumptions].
 
 The custodians approved at 07:50, the clean room was ready at 09:55, internal users tested at 17:00, one region opened at 18:30 and the country at 19:30 [@cnc-handbook-15-6]; the other times are the runbook record's [@cnc-assumptions]. Click and collect copies are scanned at ingest like the others [@cnc-sec-21-6]; on 4 October the 02:00 copy was scanned again because it was taken inside the compromise window, and the step 2 target keeps that second scan.
 
