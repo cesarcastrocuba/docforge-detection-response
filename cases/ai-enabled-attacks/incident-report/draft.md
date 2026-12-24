@@ -57,7 +57,7 @@ All times in the text are local (CEST, UTC+2); the generated timeline and notifi
 
 : Impact {#tbl-impact}
 
-The counts are the handbook's [@ai-handbook-19-6]; what the accounts exposed, the redemptions and the assistant's tools are the case's [@ai-assumptions]. The assistant itself never saw a customer's password: the credentials were typed into the attacker's page, outside the app.
+The counts come from the review of the incident [@ai-handbook-19-6]; what the accounts exposed, the redemptions and the assistant's tools come from the investigation's records [@ai-assumptions]. The assistant itself never saw a customer's password: the credentials were typed into the attacker's page, outside the app.
 
 # Timeline {#sec-timeline}
 
@@ -108,7 +108,7 @@ The data protection officer assessed the four takeovers as a personal data breac
 
 : Corrective actions {#tbl-actions}
 
-CA-01 to CA-05 are the five actions the review agreed [@ai-handbook-19-6]; CA-06 follows its fifth factor. Owners, dates and statuses are the case's own [@ai-assumptions]. Overdue actions of a level 2 incident go to the executive committee after a month [@ai-handbook-19-3].
+CA-01 to CA-05 are the five actions the review agreed [@ai-handbook-19-6]; CA-06 follows its fifth factor. Owners, dates and statuses are those of the action register [@ai-assumptions]. Overdue actions of a level 2 incident go to the executive committee after a month [@ai-handbook-19-3].
 
 # Lessons Learned {#sec-lessons_learned}
 

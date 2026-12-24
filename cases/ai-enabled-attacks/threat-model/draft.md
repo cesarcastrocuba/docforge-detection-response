@@ -51,7 +51,7 @@ Version 1.0 modelled the assistant at launch, when everything it retrieved was t
 
 : Assets {#tbl-assets}
 
-The facts about the incident are the handbook's [@ai-handbook-19-6]; the asset list is the model's own.
+The facts about the incident come from its review [@ai-handbook-19-6]; the asset list was drawn up for this model.
 
 # Data-Flow Diagram {#sec-data_flow_diagram}
 
@@ -203,7 +203,7 @@ The statuses are those of 28 August. T-03 stays open until hidden text is render
 - Reviews come only from verified purchases, and promotions only from the promotions service.
 - The model provider does not retain prompts or train on them, as contracted.
 
-The ratings, the threat list and these assumptions are the case's own [@ai-assumptions].
+The ratings, the threat list and these assumptions are the team's [@ai-assumptions].
 
 # Validation {#sec-validation}
 
