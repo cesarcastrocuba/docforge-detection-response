@@ -194,14 +194,14 @@ Kicker: What we ask
 # Fund the vault's scope review for the services beyond the minimum viable company
 
 - Click and collect proved a service outside the core can return
-- Each new service needs copies, images, a plan and a rehearsal
-- Choose the next services by weekend sales at risk
+- The review: 40 person-days, about 26,000 euros, led by the CISO
+- Result by 26 March: next services, ranked by weekend sales at risk
 - Keep the vault's own exercises for the core
 
 Source: [@cnc-assumptions]
 
 Note:
-The vault was built for the minimum viable company. Adding services outside it costs storage, plans and rehearsals; the committee should decide which, rather than add them one incident at a time.
+The vault was built for the minimum viable company. Each service added outside it needs copies, images, a plan and a rehearsal. The money asked for today pays for the review only; its result will put a cost on each service, and the committee should decide which, rather than add them one incident at a time.
 
 ---
 
