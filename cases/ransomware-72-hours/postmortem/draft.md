@@ -46,7 +46,7 @@ The time to detect runs from publication to the forensic finding. The phrase was
 
 <!-- standards -->
 
-The review followed the retailer's blameless format and its trained facilitators, the same as site reliability engineering uses, and names roles, not people [@rw-handbook-19-1]. Legal counsel agreed that this open summary carries the lessons and the actions, while the detailed analysis stays privileged [@rw-handbook-19-1].
+The review followed the retailer's blameless format and its trained facilitators, the same as site reliability engineering uses, and names roles, not people [@rw-handbook-19-1]. It was held on 2 October, seven working days after customers were told and two later than the retailer's rule allows, because people it needed were resting after the crisis week [@rw-assumptions]. Legal counsel agreed that this open summary carries the lessons and the actions, while the detailed analysis stays privileged [@rw-handbook-19-1].
 
 # Impact {#sec-impact}
 
