@@ -16,7 +16,7 @@ Kicker: Board
 The ransomware crisis of September and what the board is asked to keep funding
 
 Note:
-This is the board's review of the ransomware incident of September, a week after the incident was closed. The incident report, the review of the public statement and the outline of the revised ransomware playbook are in the papers.
+This is the board's review of the ransomware incident of September, a week after the incident was closed. The incident report, the review of the public statement and the outline of the revised ransomware playbook are in the papers. The facilitated review of the incident itself took place on 28 October, after the report was written: it confirmed the report's causes and added no action [@rw-assumptions].
 
 ---
 

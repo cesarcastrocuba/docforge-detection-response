@@ -90,7 +90,7 @@ type: swimlane
 orientation: landscape
 id: fig-statement-gate
 title: "How an external statement is approved now"
-alt: "Swimlane with four lanes. The communications lead drafts from the approved template. Legal counsel reviews it. The forensic lead checks every factual claim against the current fact sheet. If a claim does not match, the communications lead rewrites it. If every claim matches, the crisis lead approves the statement."
+alt: "Swimlane with four lanes. The communications lead drafts from the approved template. Legal counsel reviews it. The forensic lead checks every factual claim against the current fact sheet. If a claim does not match, the communications lead rewrites it and it goes back to the forensic lead's check. If every claim matches, the crisis lead approves the statement."
 lanes:
   - {id: comms, label: Communications lead}
   - {id: legal, label: Legal counsel}
@@ -107,6 +107,7 @@ flows:
   - {from: review, to: check}
   - {from: check, to: rewrite, label: "no"}
   - {from: check, to: approve, label: "yes"}
+  - {from: rewrite, to: check}
 ```
 
 @fig-statement-gate shows the chain in force since the review: the forensic lead checks every factual claim against the current fact sheet before the crisis lead approves, and a departure from the template needs the communications lead's and the forensic lead's agreement [@rw-handbook-17-6]. The rule was already agreed at the review of 2 October and had its first use two days later, when click and collect was suspended after a separate incident, INC-2026-044. The storefront notice went out within ten minutes of the decision with the forensic lead's check, and the apology for the wrong text messages the same evening; neither had to be corrected [@rw-assumptions].
