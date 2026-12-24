@@ -16,7 +16,7 @@ Kicker: Executive committee review
 Night containment in about 40 minutes, most incidents found by us, and one lesson about whose logs they are
 
 Note:
-In April 2024 this committee approved a hybrid model: our own team by day, an MDR provider at night with authority set by asset class. The provider's contract comes up for renewal, and the committee asked for a review before it does [@soc-handbook, Section 23.6].
+In April 2024 this committee approved a hybrid model: our own team by day, an MDR provider at night with authority set by asset class. The provider's three-year contract ends on 30 June 2027, and the committee asked for a review before deciding what follows it [@soc-assumptions].
 
 ---
 
@@ -235,7 +235,7 @@ Kicker: This autumn
 Source: [@soc-assumptions]
 
 Note:
-Both incidents were found by our own detections, and both calls met the service levels. On 18 September the jump server was excepted from automatic isolation, so the provider had to phone. On 4 October the provider contained the engineer's account and laptop alone in 18 minutes, but the cloud role waited for our commander until minute 28. The board has the incident report on the first, and the risk committee receives the postmortem on the second next week; what they mean for this committee is the authority table.
+Both incidents were found by our own detections, and both calls met the service levels. On 18 September the jump server was excepted from automatic isolation, so the provider had to phone. On 4 October the provider contained the engineer's account and laptop alone in 18 minutes, but the cloud role waited for our commander until minute 28. The October postmortem also found an earlier warning that alerted nobody, two blocked calls against our central backups; that was a gap in our own detections, now closed. The board has the incident report on the first, and the risk committee receives the postmortem on the second next week; what they mean for this committee is the authority table.
 
 ---
 
@@ -273,6 +273,24 @@ This committee approves every change to the authority table. The two new rows ar
 
 ---
 
+<!-- layout: comparison -->
+<!-- condensed: keep -->
+Kicker: The renewal
+# Three more years cost 0.43 million euros a year; a tender or a one-year extension gives us less
+
+| Option | Terms | Main drawback |
+| :--- | :--- | :--- |
+| Renew to June 2030 {.highlight} | 0.43 M euros a year; scorecard terms, data export | Same provider for six years |
+| New tender | Same terms, price unknown | 60 person-days; a new parallel run |
+| Extend by one year | 0.40 M euros; today's terms | No scorecard terms, no export |
+
+Source: [@soc-assumptions]
+
+Note:
+The contract ends on 30 June 2027. The renewal would run from 1 July 2027 to 30 June 2030, about 1.29 million euros in all, 0.03 million a year more than today. For that the provider returns a tenth of a quarter's fee when night containment or justified escalations miss their target, and exports our data on request and before any deletion. We rejected a tender because the service meets its measures and a change would repeat about 60 person-days of work and eight weeks of parallel running. We rejected the extension because it keeps the terms this review found wanting and brings the same decision back in a year. The quote is valid until 31 January 2027. If the committee declines it, a tender started then still fits before the contract ends, because the last change took about four months.
+
+---
+
 <!-- layout: closing -->
 # Keep the hybrid model, and keep our data
-Decisions asked: renew the MDR service on scorecard terms; add two rows to the authority table
+Decisions asked: renew the MDR service to June 2030 at 0.43 million euros a year; add two rows to the authority table

@@ -73,7 +73,7 @@ cases cover, and site reliability operations beyond the shared severity scale an
 1. An **operating model** for 24-hour security operations.
 2. An **incident response playbook** for the night path the provider and the on-call share.
 3. An **exercise plan** for the first executive tabletop of the incident response plan.
-4. A **presentation** of the model's review before the MDR renewal.
+4. A **presentation** of the model's review before the MDR renewal, with the renewal's price and its alternatives.
 
 ## How the documents answer the brief
 
