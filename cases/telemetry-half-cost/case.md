@@ -56,7 +56,8 @@ itself, which runs in parallel *(handbook 6.6)*, and the choice of products.
 ## 6. What is asked of the team
 
 1. A **technology evaluation** of the three ways to control cost.
-2. A **total cost of ownership** of the options over three years.
+2. A **total cost of ownership** over three years of the options that pass the evaluation, against
+   renewing as is.
 3. A **detection specification** for the beaconing detection rebuilt after the routing change.
 4. A **presentation** to the risk forum.
 
@@ -82,8 +83,8 @@ licence cost about 0.5 million euros a year, crown jewel coverage rose from 54 t
 investigation history grew from 30 days to 13 months. Three weeks after DNS logs moved to the lake,
 a purple team exercise found a DNS beaconing detection silent *(handbook 5.6)*. The next routing change
 tested the lesson. In June 2025 the pipeline's check refused the first draft of the proxy change,
-because three detections declared the proxy table as a source. Detection engineering moved them to the
-lake first, and the change went live on 30 June with about 50 GB a day less in the SIEM, which gave
+because three web detections still read the SIEM's proxy table. DET-0042 was not among them: it has read
+the lake since March. Detection engineering moved the three to the lake first, and the change went live on 30 June with about 50 GB a day less in the SIEM, which gave
 the 300 GB tier the headroom it had lacked since the renewal *(assumed)*.
 
 ## Provenance

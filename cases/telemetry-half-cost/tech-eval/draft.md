@@ -77,7 +77,7 @@ The weights reflect the plan's two targets on the board scorecard, parsed teleme
 
 ## Evidence {#sec-evidence}
 
-**Cost per source.** Allocating ingest to source types showed the imbalance the handbook warns of: firewall traffic logs are about 210 GB of the 600 GB a day and support three detections, while identity provider and cloud audit logs together are under 20 GB and support over a third of all detections [@tel-handbook-5-3]. The full breakdown, with the reduction each class allows, is the basis of the pipeline option's volume target [@tel-assumptions]:
+**Cost per source.** Allocating ingest to source types showed a common imbalance: firewall traffic logs are about 210 GB of the 600 GB a day and support three detections, while identity provider and cloud audit logs together are under 20 GB and support over a third of all detections [@tel-handbook-5-3]. The full breakdown, with the reduction each class allows, is the basis of the pipeline option's volume target [@tel-assumptions]:
 
 | Source class | Today (GB a day) | After routing (GB a day) | Treatment |
 | :--- | ---: | ---: | :--- |
@@ -93,11 +93,11 @@ The weights reflect the plan's two targets on the board scorecard, parsed teleme
 
 : Ingest by source class, today and after routing {#tbl-volumes}
 
-The treatments follow the handbook's reduction techniques: summaries for repetitive high-volume events, filtering of events with no security value, and no sampling, because the rare event is often the one that matters [@tel-handbook-5-3].
+The treatments use three rules of reduction: summaries for repetitive high-volume events, filtering of events with no security value, and no sampling, because the rare event is often the one that matters [@tel-handbook-5-3].
 
 **Routing review.** The detection engineers mapped each of the 212 active detections to the fields and sources it uses [@tel-handbook-5-6] [@tel-assumptions]. Under the first routing draft, seven lost a data source. The three firewall detections were moved to the summarised fields, two that match answers against known-bad domains read the filtered DNS events instead, and two that need every DNS query are planned as scheduled queries against the lake [@tel-assumptions]. The map is only as good as the detections' own documentation: a detection whose source list is out of date will pass this review and still break.
 
-**Vendor change.** The two vendors approached informally estimated a migration of about 12 months for a rule set of this size, consistent with the handbook's year of migration [@tel-assumptions] [@tel-handbook-5-6].
+**Vendor change.** The two vendors approached informally estimated a migration of about 12 months for a rule set of this size, consistent with the year of migration assumed for this option [@tel-assumptions] [@tel-handbook-5-6].
 
 # Sensitivity Analysis {#sec-sensitivity_analysis}
 
@@ -114,7 +114,7 @@ The pipeline leads because it is the only option that raises coverage and histor
 
 : Scores under other weightings {#tbl-sensitivity}
 
-Dropping sources would win only if coverage and history counted for nothing, which would mean choosing a cheaper SIEM over the investigations it exists for. Changing vendor never leads under any tested weighting, because it is slowest to deliver and riskiest for existing detections; it stays the fallback if volume growth outruns the pipeline's savings, as the handbook's licensing trade-off suggests [@tel-handbook-5-3].
+Dropping sources would win only if coverage and history counted for nothing, which would mean choosing a cheaper SIEM over the investigations it exists for. Changing vendor never leads under any tested weighting, because it is slowest to deliver and riskiest for existing detections; it stays the fallback if volume growth outruns the pipeline's savings, because its price does not follow volume [@tel-handbook-5-3].
 
 # Recommendation {#sec-recommendation}
 
@@ -175,8 +175,8 @@ Three conditions come with the recommendation:
 
 # Decision and Next Steps {#sec-decision}
 
-The CISO is asked to approve pipeline and tiering. Next: the TCO prices the three options over three years from the renewal; the telemetry platform team builds the pipeline and the lake from October and moves sources in order of volume, firewall first; detection engineering keeps the detection-to-data map current and reviews each routing change. The evaluation is reopened if the vendor will not price the lower tier, or if the lake's query costs make the investigation tier dearer than the SIEM.
+The CISO is asked to approve pipeline and tiering. Next: the TCO prices the pipeline and the vendor change over three years from the renewal, against renewing as is, and says what dropping sources would have cost; the telemetry platform team builds the pipeline and the lake from October and moves sources in order of volume, firewall first; detection engineering keeps the detection-to-data map current and reviews each routing change. The evaluation is reopened if the vendor will not price the lower tier, or if the lake's query costs make the investigation tier dearer than the SIEM.
 
 # References {#sec-references}
 
-The handbook passages cited above. The TCO prices the three options over three years.
+The sources cited above, and the total cost of ownership of 27 September 2024, which compares the pipeline and the vendor change with renewing as is.

@@ -45,7 +45,7 @@ document_control:
 
 # Goal {#sec-goal}
 
-Detect a device that contacts one rare domain at regular intervals, through DNS queries or web proxy requests: the pattern of malware checking in with its command-and-control server. Command-and-control is a stage almost every intrusion needs, and regular query intervals to a rarely seen domain are among the signals the handbook names for it [@tel-handbook-10-2].
+Detect a device that contacts one rare domain at regular intervals, through DNS queries or web proxy requests: the pattern of malware checking in with its command-and-control server. Command-and-control is a stage almost every intrusion needs, and regular query intervals to a rarely seen domain are among its best-known signals [@tel-handbook-10-2].
 
 In January 2025, three weeks after DNS query logs were routed to the security data lake, a purple team exercise found that this detection no longer fired [@tel-handbook-5-6]. The detection had been mapped to the proxy logs it originally used; a later revision, 2.0.0 in November, added DNS as a second source, and the mapping was not updated [@tel-handbook-5-6] [@tel-assumptions]. The DNS filter sent only threat intelligence matches and the first daily query to each domain new to the organization to the SIEM, not the regular query intervals the rule looked for [@tel-handbook-5-6] [@tel-assumptions]. From 28 January until this version went live, a detection engineer ran the beaconing search by hand against the lake twice a day; nothing was found for the three weeks before [@tel-assumptions]. Version 3.0.0 runs where every query is kept, and declares its sources so that the next routing change cannot remove them unnoticed.
 
