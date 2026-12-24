@@ -173,5 +173,5 @@ The purple team found the broken detection because it tested end to end. The det
 ---
 
 <!-- layout: closing -->
-# Half the ingest, more of what matters, and every detection tied to its data
+# Half the ingest, 96 percent of crown jewel sources, every detection tied to its data
 Next: the proxy routing change in June, checked by the pipeline before it goes live

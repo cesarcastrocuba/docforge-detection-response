@@ -80,7 +80,11 @@ detection to its data *(handbook 5.6)*.
 This section is written after the fact. Ingest fell to about 290 GB a day, the renegotiated
 licence cost about 0.5 million euros a year, crown jewel coverage rose from 54 to 96 percent and
 investigation history grew from 30 days to 13 months. Three weeks after DNS logs moved to the lake,
-a purple team exercise found a DNS beaconing detection silent *(handbook 5.6)*.
+a purple team exercise found a DNS beaconing detection silent *(handbook 5.6)*. The next routing change
+tested the lesson. In June 2025 the pipeline's check refused the first draft of the proxy change,
+because three detections declared the proxy table as a source. Detection engineering moved them to the
+lake first, and the change went live on 30 June with about 50 GB a day less in the SIEM, which gave
+the 300 GB tier the headroom it had lacked since the renewal *(assumed)*.
 
 ## Provenance
 

@@ -101,7 +101,7 @@ The benefits that matter most to security are not priced. Investigation history 
 | The 300 GB tier priced at 0.65 million euros | 2,504,000 | 1,276,300 | Pipeline cheapest |
 | Lake storage and query costs double | 2,354,000 | 1,426,300 | Pipeline cheapest |
 | Build effort doubles to 140 person-days | 2,099,500 | 1,680,800 | Pipeline cheapest |
-| SIEM and lake volume grow 10 percent a year from year 2 | 2,211,000 | 1,933,116 | Pipeline cheapest; the tier is exceeded from year 2 |
+| SIEM and lake volume grow 10 percent a year from year 2 | 2,210,820 | 1,933,296 | Pipeline cheapest; the tier is exceeded from year 2 |
 
 : Sensitivity of the pipeline's cost {#tbl-sensitivity}
 

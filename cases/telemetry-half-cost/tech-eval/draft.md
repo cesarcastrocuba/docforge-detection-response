@@ -72,7 +72,7 @@ The weights reflect the plan's two targets on the board scorecard, parsed teleme
 | Investigation evidence and history | 1: firewall and proxy history is gone for good; retention stays at 30 days | 3: depends on the new product's retention price | 5: full records of every source go to the lake with 13 months of retention |
 | Cost within the current budget | 4: under budget, at the cost of evidence | 3: under budget from year 2; year 1 pays both platforms | 4: licence and lake together under today's licence, if the vendor prices the lower tier as quoted |
 | Delivery before the February renewal | 5: a configuration change | 1: a year of migration and retraining | 4: four months of work, tight but feasible |
-| Risk to existing detections | 2: three firewall detections and the proxy detections stop | 2: every detection is rewritten for the new query language | 3: some detections must move to the lake; the mapping makes them visible |
+| Risk to existing detections | 2: the three firewall detections and every proxy detection stop | 2: every detection is rewritten for the new query language | 3: some detections must move to the lake; the mapping makes them visible |
 | Effort to build and operate | 5: none | 2: migration, retraining and a second platform during the move | 3: a pipeline and a lake to run; the observability team's separate collection retires |
 
 ## Evidence {#sec-evidence}
@@ -95,7 +95,7 @@ The weights reflect the plan's two targets on the board scorecard, parsed teleme
 
 The treatments follow the handbook's reduction techniques: summaries for repetitive high-volume events, filtering of events with no security value, and no sampling, because the rare event is often the one that matters [@tel-handbook-5-3].
 
-**Routing review.** The detection engineers mapped each of the 212 active detections to the fields and sources it uses [@tel-handbook-5-6] [@tel-assumptions]. Under the first routing draft, seven lost a data source; five were moved to the summarised firewall fields and two are planned as scheduled queries against the lake [@tel-assumptions]. The map is only as good as the detections' own documentation: a detection whose source list is out of date will pass this review and still break.
+**Routing review.** The detection engineers mapped each of the 212 active detections to the fields and sources it uses [@tel-handbook-5-6] [@tel-assumptions]. Under the first routing draft, seven lost a data source. The three firewall detections were moved to the summarised fields, two that match answers against known-bad domains read the filtered DNS events instead, and two that need every DNS query are planned as scheduled queries against the lake [@tel-assumptions]. The map is only as good as the detections' own documentation: a detection whose source list is out of date will pass this review and still break.
 
 **Vendor change.** The two vendors approached informally estimated a migration of about 12 months for a rule set of this size, consistent with the handbook's year of migration [@tel-assumptions] [@tel-handbook-5-6].
 

@@ -53,7 +53,7 @@ In January 2025, three weeks after DNS query logs were routed to the security da
 
 # Categorization {#sec-categorization}
 
-Command-and-control over DNS is MITRE ATT&CK technique T1071.004, Application Layer Protocol: DNS, and over web traffic T1071.001, Application Layer Protocol: Web Protocols, both under Command and Control [@tel-attack]. The detection keys on the behaviour, regular contact with a rare domain, not on a list of known bad domains, because indicators change between campaigns while the need to check in does not [@tel-handbook-10-2]. Protective DNS and threat intelligence matching cover the known domains; this rule covers the unknown ones.
+Command-and-control over DNS is MITRE ATT&CK technique T1071.004, Application Layer Protocol: DNS, and over web traffic T1071.001, Application Layer Protocol: Web Protocols, both under Command and Control in ATT&CK v16.1, the version in force in March 2025 [@tel-attack]. The detection keys on the behaviour, regular contact with a rare domain, not on a list of known bad domains, because indicators change between campaigns while the need to check in does not [@tel-handbook-10-2]. Protective DNS and threat intelligence matching cover the known domains; this rule covers the unknown ones.
 
 <!-- detection-summary -->
 
@@ -68,7 +68,7 @@ Rarity needs history, which the data lake provides [@tel-handbook-10-2]. The det
 
 # Technical Context {#sec-technical_context}
 
-The rule is a scheduled query against the lake's OCSF tables, because a regularity measure over 24 hours of every query does not fit a streaming SIEM rule at this volume [@tel-handbook-5-3] [@tel-ocsf]. Detection as code applies to it as to every other detection: the query lives in the repository with its metadata, is peer reviewed, unit tested on sample events and deployed by the pipeline [@tel-handbook-6-2].
+The rule is a scheduled query against the lake's OCSF tables, because a regularity measure over 24 hours of every query does not fit a streaming SIEM rule at this volume [@tel-handbook-5-3] [@tel-ocsf]. The quick repair, routing every DNS query back to the SIEM, was rejected: it would add about 74 GB a day to a platform that uses about 290 of its 300 GB, and the 64 GB above the tier would cost about 115,000 euros a year at the renewal price for the sake of one rule [@tel-assumptions]. Detection as code applies to it as to every other detection: the query lives in the repository with its metadata, is peer reviewed, unit tested on sample events and deployed by the pipeline [@tel-handbook-6-2].
 
 ```yaml
 id: DET-0042
