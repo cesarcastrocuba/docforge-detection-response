@@ -79,7 +79,7 @@ The exercise starts at 09:30 with a briefing; T+0 is 09:45. Injects arrive on pa
 
 <!-- objective-coverage -->
 
-The facilitator does not skip I-03 or I-06: they test the two decisions the playbook exists for, who switches off and what to believe under pressure. The last inject arrives at T+125m; the hot wash runs from T+140m to 13:00.
+The facilitator does not skip I-03 or I-06: they test the two decisions the playbook exists for, who switches off and what to believe under pressure. I-04 asks about the order of snapshot and switch-off, a question that is open only while the tool is on: if the commander orders the switch-off before T+35m, the facilitator gives I-04 at that moment. The last inject arrives at T+125m; the hot wash runs from T+140m to 13:00.
 
 # Evaluation {#sec-evaluation}
 

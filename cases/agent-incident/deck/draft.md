@@ -123,15 +123,15 @@ Kicker: 14 October
 type: incident-timeline
 id: fig-deck-inc
 title: "INC-2026-047, 14 October 2026"
-alt: "Timeline. 11:00: emails asking for a 15-euro goodwill refund, with an instruction to the agent, start arriving. 11:24: the first fraudulent refund executes. 11:52: rule R4, refunds to new accounts, alerts. 12:04: the incident commander declares level 2. 12:10: the refund tool is switched off; the agent's other tools stay on."
+alt: "Timeline. 11:00: emails asking for a 15-euro goodwill refund, with an instruction to the agent, start arriving. 11:24: the first fraudulent refund executes. 11:52: rule R4, refunds to new accounts, alerts. 11:58: the analyst declares an incident and everyone is paged. 12:04: the incident commander sets level 2. 12:10: the refund tool is switched off; the agent's other tools stay on."
 phases: [{id: atk, label: Attack}, {id: det, label: Detect}, {id: resp, label: Respond}]
-events: [{id: start, time: "11:00", label: Injected emails start, phase: atk}, {id: first, time: "11:24", label: First refund, phase: atk}, {id: r4, time: "11:52", label: R4 alerts, kind: milestone, phase: det}, {id: decl, time: "12:04", label: Level 2 declared, kind: action, phase: resp}, {id: tooloff, time: "12:10", label: Refund tool off, kind: action, phase: resp}]
+events: [{id: start, time: "11:00", label: Injected emails start, phase: atk}, {id: first, time: "11:24", label: First refund, phase: atk}, {id: r4, time: "11:52", label: R4 alerts, kind: milestone, phase: det}, {id: decl, time: "11:58", label: Analyst declares, kind: action, phase: resp}, {id: lvl, time: "12:04", label: Level 2 set, kind: action, phase: resp}, {id: tooloff, time: "12:10", label: Refund tool off, kind: action, phase: resp}]
 ```
 
 Source: [@agt-assumptions]
 
 Note:
-The target is an alert within an hour of the first unusual action, and this one took 28 minutes. R4 fired alone. Refund volume reached R1's 60 an hour only in the next run, at 12:07, when the commander had already declared. The ring used the cheapest pattern the agent's limits leave open, the one the tabletop had assumed; the review found no sign that the scenario had leaked. The platform's injection screening did not know the phrasing and was updated the same day. The commander switched off only the refund tool, so staff kept the agent's reading and drafting.
+The target is an alert within an hour of the first unusual action, and this one took 28 minutes. R4 fired alone. Refund volume reached R1's 60 an hour only in the next run, at 12:07, when the commander had already set level 2. The ring used the cheapest pattern the agent's limits leave open, the one the tabletop had assumed; the review found no sign that the scenario had leaked. The platform's injection screening did not know the phrasing and was updated the same day. The commander switched off only the refund tool, so staff kept the agent's reading and drafting.
 
 ---
 
@@ -148,13 +148,13 @@ Kicker: INC-2026-047
 - Found with the case management search
 
 ## Playbook
-- Switched off 6 minutes after declaration
+- Switched off 12 minutes after declaration
 - Only the refund tool switched off
 
 Source: [@agt-assumptions]
 
 Note:
-58 of the 64 refunds went to accounts younger than 30 days. Payments operations stopped the release of all the agent's card refunds at 12:40, 36 minutes after the declaration, cancelled the 51 fraudulent ones and released the genuine ones the same evening. The notification decision was recorded at 16:30: no personal data left the retailer and no important service was affected, so nobody outside had to be notified. The tabletop had shown that the case text is not in the audit log, so the search is now a step of the playbook.
+The 12 minutes run from the analyst's declaration at 11:58 to the switch-off at 12:10, against a limit of 30. 58 of the 64 refunds went to accounts younger than 30 days. Payments operations stopped the release of all the agent's card refunds at 12:40, 42 minutes after the declaration, cancelled the 51 fraudulent ones and released the genuine ones the same evening. The notification decision was recorded at 16:30: no personal data left the retailer and no important service was affected, so nobody outside had to be notified. The tabletop had shown that the case text is not in the audit log, so the search is now a step of the playbook.
 
 ---
 

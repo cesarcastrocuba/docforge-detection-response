@@ -44,7 +44,7 @@ Some rules are the same in every case:
 
 | Rule | Value |
 | --- | --- |
-| Severity | One scale of four levels, declared by the on-call incident commander |
+| Severity | One scale of four levels, set by the on-call incident commander; in the agent playbook the analyst declares first, which pages the commander |
 | Page not acknowledged | To the security operations manager after 15 minutes; after five in the playbook for destructive cloud actions |
 | Notification decision | Recorded within six hours of declaration |
 | Stores trading offline | About four hours is the technical limit; the board tolerates two |
