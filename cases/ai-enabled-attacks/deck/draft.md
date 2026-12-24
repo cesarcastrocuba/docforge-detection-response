@@ -36,7 +36,7 @@ events: [{id: cfo, time: "16 Apr", label: Fake CFO call stopped, kind: milestone
 Source: [@ai-assumptions]
 
 Note:
-The dates are ours. The second approval stopped the first attack. In the second the service desk's video check failed, and conditional access and an analyst stopped it. A customer service report ended the third after two days. The customer who steered the contact centre's agent into small refunds on 14 October is a separate case: the AI governance board reviewed it on 30 October, and our request at the end applies to that agent too.
+The dates are ours. The second approval stopped the first attack. In the second the service desk's video check failed, and conditional access and an analyst stopped it. A customer service report ended the third after two days. The fraud ring that steered the contact centre's agent into small refunds on 14 October is a separate case: the AI governance board reviewed it on 30 October, and our request at the end applies to that agent too.
 
 ---
 
