@@ -7,7 +7,7 @@ scenario: "Ransomware operators use a supplier's remote access to reach store se
 exercise_date: "2024-09-19"
 version: "1.0.0"
 status: "Approved"
-owner: "Chief information security officer"
+owner: "Security operations manager"
 language: "en"
 date: "2024-08-30"
 data:
@@ -15,20 +15,20 @@ data:
   injects: "data/injects.csv"
 document_control:
   version: "1.0.0"
-  status: "Approved"
-  owner: "Chief information security officer"
+  status: "Approved; controllers' edition, not for players"
+  owner: "Security operations manager"
   reviewers:
-    - "Security operations manager"
-    - "General counsel"
-    - "Head of stores"
     - "Retainer firm's exercise lead"
+    - "Head of IT operations"
+    - "Head of stores' deputy"
+    - "Data protection deputy"
   approvers:
-    - "Chief executive officer"
+    - "Head of internal audit"
   history:
     - version: "1.0.0"
       date: "2024-08-30"
       author: "Security operations manager"
-      changes: "Plan of the first executive tabletop of the incident response plan published on 23 August 2024"
+      changes: "Plan of the first executive tabletop of the incident response plan published on 23 August 2024; controllers' edition with the scenario and the injects"
 ---
 
 # Overview {#sec-overview}
@@ -36,6 +36,8 @@ document_control:
 The retailer's incident response plan of 2019 ran to 48 pages and had never been exercised [@soc-handbook-4-1]. Its replacement, published on 23 August 2024, is built from the priority scenarios: a two-page policy approved by the executive committee that delegates containment authority to the incident commanders by asset class, a plan of 14 pages with a declaration checklist, the engagement sequence for retainer, insurer and counsel, a notification decision table and six playbooks, and a one-page card for each role [@soc-handbook-4-6]. The CISO wants it exercised before peak trading [@soc-handbook-4-6].
 
 This tabletop is that exercise. It runs on Thursday 19 September 2024 from 09:30 to 12:30, at headquarters, with the executive committee and the incident commander on the rota that week, who plays the day-shift commander taking over the scenario's incident. It is the first of the two executive tabletops a year in the retailer's exercise programme [@soc-handbook-20-1]. It tests decisions, not tools: nobody touches a system.
+
+**Two editions.** This is the controllers' edition. Only the facilitator, the controllers, the evaluators and the observers have it, because the scenario, the injects and the criteria in it would tell the players what to decide. The players' edition holds the date, the seven objectives without their criteria, the participants, the logistics and the ground rules. The chief executive officer approved that edition on 30 August and the CISO sponsors the exercise; both play, so neither has seen this one. Internal audit, which observes and reports to the board's audit committee, approved the full plan in their place [@soc-assumptions].
 
 The scenario joins three things the retailer has just changed. The supplier gateway is a must-call asset for the MDR provider, and its playbook was rewritten after an alert waited five hours in an old mailbox in August [@soc-handbook-2-6]. Store servers may be isolated by an incident commander but not by the provider. And the plan's severity criteria, retainer sequence and notification table have never been used.
 
@@ -49,9 +51,9 @@ Each objective names a capability of the plan and the criteria the evaluators ju
 
 # Scenario {#sec-scenario}
 
-**At the start.** It is Saturday morning of the autumn weekend sale. Online orders are 40 percent above a normal Saturday and the stores are full. The night was handled under playbook PB-04 by the commander on call overnight, who is not playing. A supplier session through the gateway at 03:10 reached two store servers; the provider paged the commander, who had the session ended and the supplier's accounts suspended and reset at 04:05, took EDR snapshots of the two servers and set level 3: the snapshots showed only the remote support tool the supplier always uses, and the supplier's security contact could not be reached until its office opened. The business owner was told at 06:40. The players receive the hand-over at 09:40.
+**At the start.** It is Saturday morning of the autumn weekend sale. Online orders are 40 percent above a normal Saturday and the stores are full. The night was handled under playbook PB-04 by the commander on call overnight, who is not playing. A supplier session through the gateway at 03:10 reached two store servers; the provider paged the commander, who had the session ended and the supplier's accounts suspended and reset at 04:05, took EDR snapshots of the two servers and set level 3: the snapshots showed only the remote support tool the supplier always uses, and the supplier's security contact could not be reached until its office opened. The business owner was told at 06:40. The night commander handed over at 09:00, and the players take the case at 09:40.
 
-**What the players do not know.** The supplier's engineer reused a password that was taken in a breach at another customer of the supplier; the operators used it from a device that the gateway had never seen. In the 55 minutes before suspension they installed their own copy of the supplier's usual remote support tool, under the same name, on two store servers, and created a local administrator account on each, which the snapshots did not list because local account changes on store servers were not yet collected. Through the tool they reached six more store servers over the store network and started encrypting files on all eight at 09:55, after the stores opened. Online ordering and the warehouses are not affected, and the card data on the store servers is encrypted at the terminal and tokenized [@soc-assumptions].
+**What the players do not know.** The supplier's engineer reused a password that was taken in a breach at another customer of the supplier; the operators used it from a device that the gateway had never seen. In the 55 minutes before suspension they installed their own copy of the supplier's usual remote support tool, under the same name, on two store servers, and created a local administrator account on each, which the snapshots did not list because local account changes on store servers were not yet collected. Through the tool they reached six more store servers over the store network and started encrypting files on all eight at 09:55, after the stores opened. Tills can sell offline for about four hours before their local limits stop them, which is a technical ceiling; the board tolerates two, because beyond that the refused cards, the queues and the unreconciled sales cost more than closing a store [@soc-handbook-2-6] [@soc-assumptions]. Online ordering and the warehouses are not affected, and the card data on the store servers is encrypted at the terminal and tokenized [@soc-assumptions].
 
 The scenario is the one the plan names for its first tabletop, ransomware spreading from a supplier's remote access to store servers during a weekend sale [@soc-handbook-4-6], and it joins two threat classes of the retailer's profile: ransomware and supplier compromise [@soc-handbook-16-5]. Information arrives incomplete and late on purpose: store managers report slow tills before anyone links them to the gateway, and the ransom note makes a claim about customer data that nobody can check in the time available. The night's level 3 was a reasonable reading of what was known at 04:30; the exercise tests whether the players revisit it when the facts change.
 
@@ -85,17 +87,18 @@ Each evaluator holds the criteria of their objectives and records, for each inje
 
 | Rating | Meaning |
 | :--- | :--- |
-| Performed | The criteria were met using the plan as written |
-| Performed with gaps | The criteria were met, but the plan was unclear, missing or worked around |
-| Not performed | The criteria were not met |
+| P, performed without challenges | The criteria were met using the plan as written |
+| S, performed with some challenges | The criteria were met, with a gap in the plan that did not hurt the outcome |
+| M, performed with major challenges | The criteria were met late or only by working around the plan |
+| U, unable to be performed | The criteria were not met |
 
-: Ratings, after HSEEP {#tbl-ratings}
+: Ratings, the four HSEEP ratings {#tbl-ratings}
 
-The ratings follow the exercise evaluation guides of HSEEP [@soc-hseep]. The evaluators also note every point where a player asks "what does the plan say" and the answer takes more than a minute to find: those are the plan's usability findings.
+The ratings are those of the HSEEP exercise evaluation guides [@soc-hseep], and every exercise in the retailer's programme uses the same four so that results compare from one year to the next [@soc-assumptions]. The evaluators also note every point where a player asks "what does the plan say" and the answer takes more than a minute to find: those are the plan's usability findings.
 
 # Logistics {#sec-logistics}
 
-The executive meeting room at headquarters, with printed copies of the policy, the plan and the role cards, and a screen for the timeline. Players bring the role cards they would use; phones stay on for the I-10 inject, which uses the real out-of-band tenant to test that every player can sign in. Lunch follows the after-action discussion.
+The executive meeting room at headquarters, with printed copies of the policy, the plan and the role cards, and a screen for the timeline. Controllers' copies are numbered and collected at the end. Players bring the role cards they would use; phones stay on for the I-10 inject, which uses the real out-of-band tenant to test that every player can sign in. Lunch follows the after-action discussion.
 
 # Safety and Ground Rules {#sec-safety_and_ground_rules}
 
