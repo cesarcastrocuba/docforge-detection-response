@@ -91,3 +91,9 @@ the 300 GB tier the headroom it had lacked since the renewal *(assumed)*.
 
 The figures come from Sections 1.6, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 6.2, 6.3, 6.6 and 10.2 of the *Detection and Incident Response Handbook* v1.0.0; the rest is listed in
 `assumptions.yaml`.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Solutions architecture cases*: [Streaming telemetry platform](https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/telemetry/index.html)

@@ -119,3 +119,11 @@ security architecture examples; the rest is listed in `assumptions.yaml`.
 The detection specification uses ATT&CK v19, the version in force on 25 September 2026. Version 20,
 of 13 October, added T1698, Indirect Prompt Injection; the next version of the detection will map
 the way in to it.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Security architecture cases*: [Security of the customer service assistant](https://cesarcastrocuba.github.io/docforge-security-architecture/site/customer-assistant/index.html)
+- *Security architecture cases*: [Delegated authority for the contact-centre agent](https://cesarcastrocuba.github.io/docforge-security-architecture/site/contact-centre-agent/index.html)
+- *Enterprise AI governance cases*: [The first store agents](https://cesarcastrocuba.github.io/docforge-enterprise-ai-governance/site/first-store-agents/index.html)
