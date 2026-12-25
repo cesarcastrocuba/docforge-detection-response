@@ -127,3 +127,4 @@ These cases of other handbooks take up a related subject.
 - *Security architecture cases*: [Security of the customer service assistant](https://cesarcastrocuba.github.io/docforge-security-architecture/site/customer-assistant/index.html)
 - *Security architecture cases*: [Delegated authority for the contact-centre agent](https://cesarcastrocuba.github.io/docforge-security-architecture/site/contact-centre-agent/index.html)
 - *Enterprise AI governance cases*: [The first store agents](https://cesarcastrocuba.github.io/docforge-enterprise-ai-governance/site/first-store-agents/index.html)
+- *Security architecture cases*: [AI agents on employee laptops](https://cesarcastrocuba.github.io/docforge-security-architecture/site/agents-on-laptops/index.html)
