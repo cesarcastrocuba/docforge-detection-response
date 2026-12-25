@@ -99,3 +99,9 @@ transfer server was rebuilt behind the supplier access gateway *(handbook 15.2)*
 The figures come from Sections 2.6, 5.6, 6.3, 8.5, 10.2, 12.1, 12.4, 12.6, 14.5, 15.1, 15.2,
 18.3, 18.4, 18.6 and 22.4 of the *Detection and Incident Response Handbook* v1.0.0; the rest is
 listed in `assumptions.yaml`.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Security architecture cases*: [Zero trust access for store and warehouse staff](https://cesarcastrocuba.github.io/docforge-security-architecture/site/store-zero-trust/index.html)

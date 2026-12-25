@@ -105,3 +105,10 @@ The figures come from Sections 2.5, 2.6, 4.3, 4.4, 4.5, 7.2, 14.5, 15.1, 15.4, 1
 17.4, 17.5, 17.6, 18.1, 18.2, 18.3, 18.5, 19.1, 19.2 and 19.3 of the *Detection and Incident
 Response Handbook* v1.0.0 and Section 21.6 of the *Security Architecture Handbook* v1.0.0; the
 rest is listed in `assumptions.yaml`.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Enterprise architecture cases*: [Keeping important business services within tolerance](https://cesarcastrocuba.github.io/docforge-enterprise-architecture/site/operational-resilience/index.html)
+- *Security architecture cases*: [Cyber recovery vault for important business services](https://cesarcastrocuba.github.io/docforge-security-architecture/site/cyber-recovery-vault/index.html)
