@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794.0 328.0" width="794.0pt" height="328.0pt" role="img">
+<title>Diagram</title>
+<desc>Swimlane with three lanes. The MDR provider triages the alert in the retailer's case system and decides by asset class. For employee laptops, employee accounts and email or web gateway blocks it contains at once. For the supplier gateway, store servers, warehouse systems and service accounts it phones the internal on-call incident commander, who decides. For payment systems the payment provider's procedure applies. Both the provider's containment and the on-call's decision go to the morning hand-over.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="20.0" y="20.0" width="754.0" height="96.0" fill="#F5F7FA" stroke="#444444" stroke-width="1"/>
+<line x1="110.0" y1="20.0" x2="110.0" y2="116.0" stroke="#444444" stroke-width="1"/>
+<rect x="20.0" y="116.0" width="754.0" height="96.0" fill="#FFFFFF" stroke="#444444" stroke-width="1"/>
+<line x1="110.0" y1="116.0" x2="110.0" y2="212.0" stroke="#444444" stroke-width="1"/>
+<rect x="20.0" y="212.0" width="754.0" height="96.0" fill="#F5F7FA" stroke="#444444" stroke-width="1"/>
+<line x1="110.0" y1="212.0" x2="110.0" y2="308.0" stroke="#444444" stroke-width="1"/>
+<line x1="242.0" y1="164.0" x2="297.0" y2="164.0" stroke="#707070" stroke-width="1"/>
+<polygon points="297.0,164.0 289.0,168.0 289.0,160.0" fill="#707070"/>
+<line x1="387.0" y1="164.0" x2="442.0" y2="164.0" stroke="#707070" stroke-width="1"/>
+<polygon points="442.0,164.0 434.0,168.0 434.0,160.0" fill="#707070"/>
+<polyline points="322.0,146.2 342.0,146.2 342.0,96.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="342.0,96.0 346.0,104.0 338.0,104.0" fill="#707070"/>
+<polyline points="322.0,181.8 342.0,181.8 342.0,232.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="342.0,232.0 338.0,224.0 346.0,224.0" fill="#707070"/>
+<polyline points="562.0,164.0 662.0,164.0 662.0,96.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="662.0,96.0 666.0,104.0 658.0,104.0" fill="#707070"/>
+<line x1="402.0" y1="68.0" x2="602.0" y2="68.0" stroke="#707070" stroke-width="1"/>
+<polygon points="602.0,68.0 594.0,72.0 594.0,64.0" fill="#707070"/>
+<rect x="122.0" y="136.0" width="120.0" height="56.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="182.0" y="161.5" font-size="10.0" text-anchor="middle" fill="#FFFFFF">Triage in the case</text>
+<text x="182.0" y="174.0" font-size="10.0" text-anchor="middle" fill="#FFFFFF">system</text>
+<polygon points="342.0,132.0 387.0,164.0 342.0,196.0 297.0,164.0" fill="#FFFFFF" stroke="#1168BD" stroke-width="1.5"/>
+<text x="342.0" y="161.8" font-size="9.0" text-anchor="middle" fill="#1168BD">Asset</text>
+<text x="342.0" y="173.0" font-size="9.0" text-anchor="middle" fill="#1168BD">class?</text>
+<rect x="442.0" y="136.0" width="120.0" height="56.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="502.0" y="155.2" font-size="10.0" text-anchor="middle" fill="#FFFFFF">Contain: laptop,</text>
+<text x="502.0" y="167.8" font-size="10.0" text-anchor="middle" fill="#FFFFFF">account, mail or web</text>
+<text x="502.0" y="180.2" font-size="10.0" text-anchor="middle" fill="#FFFFFF">block</text>
+<rect x="282.0" y="40.0" width="120.0" height="56.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="342.0" y="65.5" font-size="10.0" text-anchor="middle" fill="#FFFFFF">Phone call;</text>
+<text x="342.0" y="78.0" font-size="10.0" text-anchor="middle" fill="#FFFFFF">commander decides</text>
+<rect x="282.0" y="232.0" width="120.0" height="56.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="342.0" y="257.5" font-size="10.0" text-anchor="middle" fill="#FFFFFF">Payment provider's</text>
+<text x="342.0" y="270.0" font-size="10.0" text-anchor="middle" fill="#FFFFFF">procedure</text>
+<rect x="602.0" y="40.0" width="120.0" height="56.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="662.0" y="71.8" font-size="10.0" text-anchor="middle" fill="#FFFFFF">Morning hand-over</text>
+<rect x="397.0" y="149.0" width="34.8" height="12.0" fill="#FFFFFF"/>
+<text x="414.4" y="158.0" font-size="8.0" text-anchor="middle" fill="#444444">allowed</text>
+<rect x="332.0" y="121.2" width="83.2" height="22.0" fill="#FFFFFF"/>
+<text x="373.6" y="130.2" font-size="8.0" text-anchor="middle" fill="#444444">supplier, store,</text>
+<text x="373.6" y="140.2" font-size="8.0" text-anchor="middle" fill="#444444">warehouse, service</text>
+<rect x="332.0" y="184.8" width="34.8" height="12.0" fill="#FFFFFF"/>
+<text x="349.4" y="193.8" font-size="8.0" text-anchor="middle" fill="#444444">payment</text>
+<rect x="22.0" y="61.4" width="83.2" height="13.2" fill="#F5F7FA"/>
+<text x="24.0" y="71.4" font-size="9.0" text-anchor="start" fill="#444444">Internal on-call</text>
+<rect x="22.0" y="157.4" width="63.4" height="13.2" fill="#FFFFFF"/>
+<text x="24.0" y="167.4" font-size="9.0" text-anchor="start" fill="#444444">MDR provider</text>
+<rect x="22.0" y="253.4" width="83.2" height="13.2" fill="#F5F7FA"/>
+<text x="24.0" y="263.4" font-size="9.0" text-anchor="start" fill="#444444">Payment provider</text>
+</g>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890.0 476.0" width="890.0pt" height="476.0pt" role="img">
+<title>Diagram</title>
+<desc>Data flow. Network sources (firewalls, DNS resolvers and proxies) and endpoint, identity, cloud and application sources send their logs to the shared pipeline run by the telemetry platform team. The pipeline sends detection-relevant data and hourly firewall summaries to the SIEM, which keeps 90 days; full records in OCSF to the security data lake, which keeps 13 months; audit logs with longer legal requirements to archive storage; and application and cloud logs to the observability platform. Real-time detections read the SIEM and scheduled queries and hunts read the lake; both send alerts and results to the analysts.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="232.0" y="20.0" width="426.0" height="436.0" fill="none" stroke="#C0392B" stroke-width="1" stroke-dasharray="5 3"/>
+<line x1="126.1" y1="105.0" x2="282.7" y2="207.2" stroke="#707070" stroke-width="1"/>
+<polygon points="282.7,207.2 273.9,206.2 278.2,199.5" fill="#707070"/>
+<line x1="180.0" y1="238.0" x2="270.0" y2="238.0" stroke="#707070" stroke-width="1"/>
+<polygon points="270.0,238.0 262.0,242.0 262.0,234.0" fill="#707070"/>
+<line x1="377.3" y1="207.2" x2="533.9" y2="105.0" stroke="#707070" stroke-width="1"/>
+<polygon points="533.9,105.0 529.4,112.7 525.0,106.0" fill="#707070"/>
+<line x1="377.3" y1="268.8" x2="533.9" y2="371.0" stroke="#707070" stroke-width="1"/>
+<polygon points="533.9,371.0 525.0,370.0 529.4,363.3" fill="#707070"/>
+<line x1="390.0" y1="238.0" x2="480.0" y2="238.0" stroke="#707070" stroke-width="1"/>
+<polygon points="480.0,238.0 472.0,242.0 472.0,234.0" fill="#707070"/>
+<line x1="282.7" y1="268.8" x2="126.1" y2="371.0" stroke="#707070" stroke-width="1"/>
+<polygon points="126.1,371.0 130.6,363.3 135.0,370.0" fill="#707070"/>
+<line x1="640.0" y1="88.0" x2="730.0" y2="88.0" stroke="#707070" stroke-width="1"/>
+<polygon points="730.0,88.0 722.0,92.0 722.0,84.0" fill="#707070"/>
+<line x1="640.0" y1="388.0" x2="730.0" y2="388.0" stroke="#707070" stroke-width="1"/>
+<polygon points="730.0,388.0 722.0,392.0 722.0,384.0" fill="#707070"/>
+<line x1="790.0" y1="138.0" x2="790.0" y2="221.0" stroke="#707070" stroke-width="1"/>
+<polygon points="790.0,221.0 786.0,213.0 794.0,213.0" fill="#707070"/>
+<line x1="790.0" y1="338.0" x2="790.0" y2="255.0" stroke="#707070" stroke-width="1"/>
+<polygon points="790.0,255.0 794.0,263.0 786.0,263.0" fill="#707070"/>
+<rect x="20.0" y="71.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="100.0" y="92.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Network sources</text>
+<path d="M 640.0,71.0 L 480.0,71.0 L 480.0,105.0 L 640.0,105.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="560.0" y="92.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">D1 SIEM</text>
+<ellipse cx="790.0" cy="88.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="790.0" y="92.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">2. Detections</text>
+<rect x="20.0" y="221.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="100.0" y="242.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Host and cloud sources</text>
+<ellipse cx="330.0" cy="238.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="330.0" y="235.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">1. Shared</text>
+<text x="330.0" y="249.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">pipeline</text>
+<path d="M 640.0,371.0 L 480.0,371.0 L 480.0,405.0 L 640.0,405.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="560.0" y="392.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">D2 Data lake</text>
+<ellipse cx="790.0" cy="388.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="790.0" y="385.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">3. Lake</text>
+<text x="790.0" y="399.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">queries</text>
+<rect x="20.0" y="371.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="100.0" y="392.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Observability</text>
+<path d="M 640.0,221.0 L 480.0,221.0 L 480.0,255.0 L 640.0,255.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="560.0" y="242.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">D3 Archive</text>
+<rect x="710.0" y="221.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="790.0" y="242.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Analysts</text>
+<rect x="168.2" y="133.5" width="21.6" height="12.0" fill="#FFFFFF"/>
+<text x="179.0" y="142.5" font-size="8.0" text-anchor="middle" fill="#444444">logs</text>
+<rect x="190.8" y="232.0" width="30.4" height="12.0" fill="#FFFFFF"/>
+<text x="206.0" y="241.0" font-size="8.0" text-anchor="middle" fill="#444444">events</text>
+<rect x="433.8" y="145.1" width="43.6" height="22.0" fill="#FFFFFF"/>
+<text x="455.6" y="154.1" font-size="8.0" text-anchor="middle" fill="#444444">detection</text>
+<text x="455.6" y="164.1" font-size="8.0" text-anchor="middle" fill="#444444">data</text>
+<rect x="427.2" y="313.9" width="56.8" height="12.0" fill="#FFFFFF"/>
+<text x="455.6" y="322.9" font-size="8.0" text-anchor="middle" fill="#444444">full records</text>
+<rect x="411.0" y="232.0" width="48.0" height="12.0" fill="#FFFFFF"/>
+<text x="435.0" y="241.0" font-size="8.0" text-anchor="middle" fill="#444444">audit logs</text>
+<rect x="159.4" y="330.5" width="39.2" height="12.0" fill="#FFFFFF"/>
+<text x="179.0" y="339.5" font-size="8.0" text-anchor="middle" fill="#444444">app logs</text>
+<rect x="678.8" y="82.0" width="30.4" height="12.0" fill="#FFFFFF"/>
+<text x="694.0" y="91.0" font-size="8.0" text-anchor="middle" fill="#444444">events</text>
+<rect x="676.6" y="382.0" width="34.8" height="12.0" fill="#FFFFFF"/>
+<text x="694.0" y="391.0" font-size="8.0" text-anchor="middle" fill="#444444">records</text>
+<rect x="774.8" y="173.5" width="30.4" height="12.0" fill="#FFFFFF"/>
+<text x="790.0" y="182.5" font-size="8.0" text-anchor="middle" fill="#444444">alerts</text>
+<rect x="770.4" y="290.5" width="39.2" height="12.0" fill="#FFFFFF"/>
+<text x="790.0" y="299.5" font-size="8.0" text-anchor="middle" fill="#444444">findings</text>
+<rect x="236.0" y="437.8" width="117.9" height="13.2" fill="#FFFFFF"/>
+<text x="238.0" y="450.0" font-size="9.0" text-anchor="start" fill="#C0392B">Telemetry platform team</text>
+</g>
+</svg>

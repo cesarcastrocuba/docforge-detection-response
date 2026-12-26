@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794.0 328.0" width="794.0pt" height="328.0pt" role="img">
+<title>Diagram</title>
+<desc>Swimlane with three lanes. The head of infrastructure restores data and service in the clean room. The service owner reconciles the orders in the gap. The head of infrastructure then drains every restored queue and runs the dry-run count of the messages each integration would send. The service owner signs the count and the incident commander checks it against order status. If they match, the head of infrastructure enables one integration at a time; if not, the service owner fixes the queue and the count runs again.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="20.0" y="20.0" width="754.0" height="96.0" fill="#F5F7FA" stroke="#444444" stroke-width="1"/>
+<line x1="110.0" y1="20.0" x2="110.0" y2="116.0" stroke="#444444" stroke-width="1"/>
+<rect x="20.0" y="116.0" width="754.0" height="96.0" fill="#FFFFFF" stroke="#444444" stroke-width="1"/>
+<line x1="110.0" y1="116.0" x2="110.0" y2="212.0" stroke="#444444" stroke-width="1"/>
+<rect x="20.0" y="212.0" width="754.0" height="96.0" fill="#F5F7FA" stroke="#444444" stroke-width="1"/>
+<line x1="110.0" y1="212.0" x2="110.0" y2="308.0" stroke="#444444" stroke-width="1"/>
+<polyline points="242.0,68.0 182.0,68.0 182.0,232.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="182.0,232.0 178.0,224.0 186.0,224.0" fill="#707070"/>
+<polyline points="242.0,260.0 342.0,260.0 342.0,96.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="342.0,96.0 346.0,104.0 338.0,104.0" fill="#707070"/>
+<polyline points="402.0,68.0 502.0,68.0 502.0,132.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="502.0,132.0 498.0,124.0 506.0,124.0" fill="#707070"/>
+<polyline points="522.0,146.2 662.0,146.2 662.0,96.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="662.0,96.0 666.0,104.0 658.0,104.0" fill="#707070"/>
+<polyline points="482.0,181.8 502.0,181.8 502.0,232.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="502.0,232.0 498.0,224.0 506.0,224.0" fill="#707070"/>
+<rect x="122.0" y="40.0" width="120.0" height="56.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="182.0" y="65.5" font-size="10.0" text-anchor="middle" fill="#FFFFFF">Restore data and</text>
+<text x="182.0" y="78.0" font-size="10.0" text-anchor="middle" fill="#FFFFFF">service</text>
+<rect x="122.0" y="232.0" width="120.0" height="56.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="182.0" y="263.8" font-size="10.0" text-anchor="middle" fill="#FFFFFF">Reconcile gap orders</text>
+<rect x="282.0" y="40.0" width="120.0" height="56.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="342.0" y="65.5" font-size="10.0" text-anchor="middle" fill="#FFFFFF">Drain queues;</text>
+<text x="342.0" y="78.0" font-size="10.0" text-anchor="middle" fill="#FFFFFF">dry-run count</text>
+<polygon points="502.0,132.0 547.0,164.0 502.0,196.0 457.0,164.0" fill="#FFFFFF" stroke="#1168BD" stroke-width="1.5"/>
+<text x="502.0" y="161.8" font-size="9.0" text-anchor="middle" fill="#1168BD">Count</text>
+<text x="502.0" y="173.0" font-size="9.0" text-anchor="middle" fill="#1168BD">signed?</text>
+<rect x="602.0" y="40.0" width="120.0" height="56.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="662.0" y="65.5" font-size="10.0" text-anchor="middle" fill="#FFFFFF">Enable one</text>
+<text x="662.0" y="78.0" font-size="10.0" text-anchor="middle" fill="#FFFFFF">integration</text>
+<rect x="442.0" y="232.0" width="120.0" height="56.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="502.0" y="257.5" font-size="10.0" text-anchor="middle" fill="#FFFFFF">Fix the queue;</text>
+<text x="502.0" y="270.0" font-size="10.0" text-anchor="middle" fill="#FFFFFF">recount</text>
+<rect x="532.0" y="131.2" width="17.2" height="12.0" fill="#FFFFFF"/>
+<text x="540.6" y="140.2" font-size="8.0" text-anchor="middle" fill="#444444">yes</text>
+<rect x="492.0" y="184.8" width="12.8" height="12.0" fill="#FFFFFF"/>
+<text x="498.4" y="193.8" font-size="8.0" text-anchor="middle" fill="#444444">no</text>
+<rect x="22.0" y="55.8" width="73.3" height="24.5" fill="#F5F7FA"/>
+<text x="24.0" y="65.8" font-size="9.0" text-anchor="start" fill="#444444">Head of</text>
+<text x="24.0" y="77.0" font-size="9.0" text-anchor="start" fill="#444444">infrastructure</text>
+<rect x="22.0" y="151.8" width="48.6" height="24.5" fill="#FFFFFF"/>
+<text x="24.0" y="161.8" font-size="9.0" text-anchor="start" fill="#444444">Incident</text>
+<text x="24.0" y="173.0" font-size="9.0" text-anchor="start" fill="#444444">commander</text>
+<rect x="22.0" y="253.4" width="68.4" height="13.2" fill="#F5F7FA"/>
+<text x="24.0" y="263.4" font-size="9.0" text-anchor="start" fill="#444444">Service owner</text>
+</g>
+</svg>
