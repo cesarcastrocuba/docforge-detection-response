@@ -105,3 +105,4 @@ listed in `assumptions.yaml`.
 These cases of other handbooks take up a related subject.
 
 - *Security architecture cases*: [Zero trust access for store and warehouse staff](https://cesarcastrocuba.github.io/docforge-security-architecture/site/store-zero-trust/index.html)
+- *Data governance cases*: [Twelve million files and one retention schedule](https://cesarcastrocuba.github.io/docforge-data-governance/site/files-and-retention/index.html)
