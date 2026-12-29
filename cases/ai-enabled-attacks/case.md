@@ -2,8 +2,8 @@
 title: When AI is the attack
 summary: A synthesized chief financial officer asks the treasury team for 1.4 million euros, a cloned voice talks the service desk into an authenticator reset, and a hidden instruction in a customer review turns the loyalty app's shopping assistant into a phishing channel for two days; the retailer contains all three, reviews the last without blame and closes the gaps they exposed.
 source:
-  title: Detection and Incident Response Handbook (release v1.0.0)
-  url: https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch21-detection-response-ai.qmd
+  title: Detection and Incident Response Handbook (release v1.14.0)
+  url: https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.14.0/manuscript/chapters/ch21-detection-response-ai.qmd
   section: "21.6"
 ---
 # When AI is the attack
@@ -106,5 +106,5 @@ all stopped by call-back *(handbook 19.6, 21.6)*.
 ## Provenance
 
 The figures come from Sections 4.3, 5.6, 6.3, 8.1, 8.3, 8.4, 10.5, 18.1, 18.2, 19.1, 19.3, 19.6,
-21.1, 21.2, 21.3 and 21.6 of the *Detection and Incident Response Handbook* v1.0.0; the rest is listed
+21.1, 21.2, 21.3 and 21.6 of the *Detection and Incident Response Handbook* v1.14.0; the rest is listed
 in `assumptions.yaml`.

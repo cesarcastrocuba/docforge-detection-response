@@ -2,8 +2,8 @@
 title: Halving SIEM ingest without losing coverage
 summary: Facing a SIEM renewal 20 percent dearer and 23 required log sources still missing, the retailer routes telemetry by value through a shared pipeline into the SIEM and a security data lake, halves ingest, raises crown jewel coverage from 54 to 96 percent, and rebuilds the one detection that went silent on the way.
 source:
-  title: Detection and Incident Response Handbook (release v1.0.0)
-  url: https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch05-security-telemetry-architecture.qmd
+  title: Detection and Incident Response Handbook (release v1.14.0)
+  url: https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.14.0/manuscript/chapters/ch05-security-telemetry-architecture.qmd
   section: "5.6"
 ---
 # Halving SIEM ingest without losing coverage
@@ -89,7 +89,7 @@ the 300 GB tier the headroom it had lacked since the renewal *(assumed)*.
 
 ## Provenance
 
-The figures come from Sections 1.6, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 6.2, 6.3, 6.6 and 10.2 of the *Detection and Incident Response Handbook* v1.0.0; the rest is listed in
+The figures come from Sections 1.6, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 6.2, 6.3, 6.6 and 10.2 of the *Detection and Incident Response Handbook* v1.14.0; the rest is listed in
 `assumptions.yaml`.
 
 ## Related cases in the library

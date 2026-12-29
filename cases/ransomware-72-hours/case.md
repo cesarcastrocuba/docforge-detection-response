@@ -2,8 +2,8 @@
 title: Seventy-two hours of a ransomware crisis
 summary: Ransomware encrypts the hypervisor cluster behind the northern distribution centre on a Friday night; the retailer keeps a third of its stores supplied by hand, restores from the recovery vault without paying, meets every notification clock, and corrects a public statement that said no customer data was affected.
 source:
-  title: Detection and Incident Response Handbook (release v1.0.0)
-  url: https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch17-crisis-management-communication.qmd
+  title: Detection and Incident Response Handbook (release v1.14.0)
+  url: https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.14.0/manuscript/chapters/ch17-crisis-management-communication.qmd
   section: "17.6"
 ---
 # Seventy-two hours of a ransomware crisis
@@ -18,7 +18,7 @@ listed in `assumptions.yaml`.
 Quillmere Retail Group still runs one on-premises data centre while its exit continues, and its
 hypervisor management network is isolated from the rest *(handbook 17.6; assumed)*. The cyber
 recovery vault has been in service since July 2026; its first full exercise in August did not
-prove the 24-hour objective for the minimum viable company *(assumed)*. Crises run under one
+prove the 24-hour objective for the minimum viable company *(assumed)*. The operational resilience plan's fix for offline replenishment was due by 30 September, with the ERP order and stock cutover. Until then, replenishment fell back on manual lists *(assumed)*. Crises run under one
 structure led by the chief operating officer, with the business continuity manager as crisis
 coordinator *(handbook 17.1)*. The board's position is that no ransom is paid unless the crisis
 committee, with legal counsel, decides otherwise *(handbook 16.1)*.
@@ -95,7 +95,7 @@ a reduced range and heavy manual effort in the north for the thirty-one hours un
 This section is written after the fact. Response costs were about 0.9 million euros and lost
 sales in the northern region about 2.1 million euros. The legacy remote access service was shut
 down two months ahead of plan *(handbook 17.6)*. The warehouse system and label printing moved from the
-clean room back to the rebuilt cluster on 27 September. A week later, on 4 October, with this
+clean room back to the rebuilt cluster on 27 September. The vault's recovery plan records the restores of 19 and 20 September as its first real use. The ERP order and stock cutover of 26–27 September went ahead after the crisis team confirmed it did not depend on the northern cluster *(assumed)*. A week later, on 4 October, with this
 incident still open, an adversary deleted the click and collect databases. The retainer found no
 link between the two, and the second incident, INC-2026-044, has its own case *(assumed)*.
 
@@ -103,7 +103,7 @@ link between the two, and the second incident, INC-2026-044, has its own case *(
 
 The figures come from Sections 2.5, 2.6, 4.3, 4.4, 4.5, 7.2, 14.5, 15.1, 15.4, 15.5, 16.1, 17.1, 17.2, 17.3,
 17.4, 17.5, 17.6, 18.1, 18.2, 18.3, 18.5, 19.1, 19.2 and 19.3 of the *Detection and Incident
-Response Handbook* v1.0.0 and Section 21.6 of the *Security Architecture Handbook* v1.0.0; the
+Response Handbook* v1.14.0 and Section 21.6 of the *Security Architecture Handbook* v1.14.0; the
 rest is listed in `assumptions.yaml`.
 
 ## Related cases in the library
@@ -111,6 +111,7 @@ rest is listed in `assumptions.yaml`.
 These cases of other handbooks take up a related subject.
 
 - *Enterprise architecture cases*: [Keeping important business services within tolerance](https://cesarcastrocuba.github.io/docforge-enterprise-architecture/site/operational-resilience/index.html)
+- *Enterprise architecture cases*: [Retiring the ERP and leaving the data centre](https://cesarcastrocuba.github.io/docforge-enterprise-architecture/site/erp-datacentre-exit/index.html)
 - *Security architecture cases*: [Cyber recovery vault for important business services](https://cesarcastrocuba.github.io/docforge-security-architecture/site/cyber-recovery-vault/index.html)
 - *Secure software delivery cases*: [19 of 19: an emergency patch that was not running](https://cesarcastrocuba.github.io/docforge-secure-software-delivery/site/emergency-patch/index.html)
 - *Data governance cases*: [Which data can we recover, and with which keys?](https://cesarcastrocuba.github.io/docforge-data-governance/site/recovery-and-keys/index.html)

@@ -2,8 +2,8 @@
 title: When the agent is the incident
 summary: Security operations writes the playbook for an AI agent that acts against the retailer, tests it in a tabletop where a fraud ring steers the contact-centre agent and a cloned voice asks to switch it back on, and builds the detection the exercise showed was missing.
 source:
-  title: Detection and Incident Response Handbook (release v1.1.0)
-  url: https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.1.0/manuscript/chapters/ch21-detection-response-ai.qmd
+  title: Detection and Incident Response Handbook (release v1.14.0)
+  url: https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.14.0/manuscript/chapters/ch21-detection-response-ai.qmd
   section: "21.3"
 ---
 # When the agent is the incident
@@ -113,7 +113,7 @@ against 37 orders from late December to mid-January *(assumed)*.
 ## Provenance
 
 The facts come from Sections 4.3, 4.5, 13.3, 18.1, 18.2, 20.1, 21.1, 21.2, 21.3 and 21.6 of the
-*Detection and Incident Response Handbook* v1.1.0 and from the contact-centre agent case of the
+*Detection and Incident Response Handbook* v1.14.0 and from the contact-centre agent case of the
 security architecture examples; the rest is listed in `assumptions.yaml`.
 
 The detection specification uses ATT&CK v19, the version in force on 25 September 2026. Version 20,

@@ -38,7 +38,7 @@ document_control:
 
 # Summary {#sec-summary}
 
-At hour 10 of the ransomware crisis, the retailer's public holding statement said that no customer data had been affected. At hour 50 forensic review of the stolen files found an export of about 18,000 loyalty customers' names and email addresses on one of the encrypted file servers. The retailer corrected its statement, notified the supervisory authority with an explanation and notified the customers; the correction drew more press coverage than the original incident [@rw-handbook-17-6]. This review covers the statement, not the intrusion, which the incident report of INC-2026-039 will cover. Dates and times the handbook does not give are illustrative, and the template's SEV-2 is level 2 on the retailer's single scale [@rw-assumptions].
+At hour 10 of the ransomware crisis, the retailer's public holding statement said that no customer data had been affected. At hour 50 forensic review of the stolen files found an export of about 18,000 loyalty customers' names and email addresses on one of the encrypted file servers. The retailer corrected its statement, notified the supervisory authority with an explanation and notified the customers; the correction drew more press coverage than the original incident [@rw-handbook-17-6]. This review covers the statement, not the intrusion, which the incident report of INC-2026-039 will cover. Dates and times the handbook does not give are illustrative. The template's SEV-2 means only that this review follows the level 2 review rules, as part of level 1 incident INC-2026-039 [@rw-assumptions]. It carries no severity of its own.
 
 <!-- postmortem-metrics -->
 
@@ -124,7 +124,7 @@ The wrong claim was found by the process that should have been asked before it w
 
 <!-- postmortem-actions -->
 
-CO-01, CO-02 and CO-04 are also on the corrective action list kept in the INC-2026-039 case, as it stood on 9 October, as CA-04 and CA-09, CO-06 as CA-10 and CO-07 as CA-06 [@rw-assumptions]. Actions from level 1 incidents overdue by more than a month go to the executive committee [@rw-handbook-19-3].
+CO-01, CO-02 and CO-04 are also on the corrective action list kept in the INC-2026-039 case, as it stood on 9 October, as CA-04 and CA-09, CO-06 as CA-10 and CO-07 as CA-06 [@rw-assumptions]. Actions from level 1 incidents overdue by more than a month go to the executive committee [@rw-handbook-19-3]. CO-01, CO-02 and CO-04 are marked done because they are in force; their verification waits for the executive exercise of March 2027 [@rw-assumptions].
 
 # Lessons Learned {#sec-lessons_learned}
 
