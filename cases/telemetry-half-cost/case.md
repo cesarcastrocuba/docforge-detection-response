@@ -97,3 +97,4 @@ The figures come from Sections 1.6, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 6.2, 6.3, 6.6 
 These cases of other handbooks take up a related subject.
 
 - *Solutions architecture cases*: [Streaming telemetry platform](https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/telemetry/index.html)
+- *Cloud and network architecture cases*: [Halving the transfer bill and getting through Black Friday, where the network hides its costs and limits](https://cesarcastrocuba.github.io/docforge-cloud-network-architecture/site/peak-and-transfer/index.html)
