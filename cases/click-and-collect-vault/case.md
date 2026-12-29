@@ -22,8 +22,8 @@ reach, escrowed keys and a clean room that can be built in about two hours
 minimum viable company after a destructive attack. Click and collect is not part of the minimum
 viable company, but in September 2026 the CISO, who owns the vault, approved it as the first
 service outside it whose database, images and infrastructure code are kept in the vault
-*(assumed)*. The vault's own documents in the security architecture cases do not yet record that
-exception. Security operations works in
+*(assumed)*. The vault's own recovery plan, in the security architecture cases, added that
+exception in its version of 4 December 2026. Security operations works in
 the hybrid model, with an MDR provider at night and an on-call incident commander
 *(handbook 2.6)*.
 
