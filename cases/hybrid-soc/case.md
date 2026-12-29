@@ -2,8 +2,8 @@
 title: A hybrid security operations model
 summary: The retailer replaces a night service that sent emails nobody read with an MDR provider whose authority is set by asset class, writes and exercises an incident response plan before peak trading, and two years later finds most of its significant incidents itself and contains them at night in about 40 minutes.
 source:
-  title: Detection and Incident Response Handbook (release v1.0.0)
-  url: https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch02-security-operations-operating-model.qmd
+  title: Detection and Incident Response Handbook (release v1.14.0)
+  url: https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.14.0/manuscript/chapters/ch02-security-operations-operating-model.qmd
   section: "2.6"
 ---
 # A hybrid security operations model
@@ -107,4 +107,4 @@ both times, and both times the damage was faster than a call *(assumed)*.
 ## Provenance
 
 The figures come from Sections 1.6, 2.1 to 2.6, 4.1 to 4.6, 16.5, 20.1 and 23.6 of the
-*Detection and Incident Response Handbook* v1.0.0; the rest is listed in `assumptions.yaml`.
+*Detection and Incident Response Handbook* v1.14.0; the rest is listed in `assumptions.yaml`.

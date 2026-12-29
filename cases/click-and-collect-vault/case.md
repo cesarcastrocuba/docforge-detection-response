@@ -2,8 +2,8 @@
 title: Restoring click and collect from the recovery vault
 summary: A stolen browser session deletes the click and collect databases and their snapshots on a Sunday morning; the retailer restores the service in the recovery vault's clean room and reopens it 13 hours 50 minutes later, then learns from 4,000 text messages for orders already collected.
 source:
-  title: Detection and Incident Response Handbook (release v1.0.0)
-  url: https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch15-containment-eradication-recovery.qmd
+  title: Detection and Incident Response Handbook (release v1.14.0)
+  url: https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.14.0/manuscript/chapters/ch15-containment-eradication-recovery.qmd
   section: "15.6"
 ---
 # Restoring click and collect from the recovery vault
@@ -114,7 +114,7 @@ permanently. Nothing found before either case closed linked the incident to Sept
 
 The figures come from Sections 2.5, 2.6, 4.3, 7.2, 8.3, 8.4, 9.2, 9.5, 13.3, 14.3, 15.1,
 15.4, 15.5, 15.6, 17.1, 17.2, 18.2, 19.1, 19.2 and 19.3 of the *Detection and Incident Response
-Handbook* v1.0.0 and Section 21.6 of the *Security Architecture Handbook* v1.0.0; the rest is
+Handbook* v1.14.0 and Section 21.6 of the *Security Architecture Handbook* v1.14.0; the rest is
 listed in `assumptions.yaml`.
 
 ## Related cases in the library

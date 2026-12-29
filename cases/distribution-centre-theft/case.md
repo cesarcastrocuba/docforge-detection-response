@@ -2,8 +2,8 @@
 title: Data theft at a distribution centre
 summary: An adversary enters a distribution centre through the carrier file transfer server and steals the names and addresses of about 85,000 customers; the retailer scopes silently and contains nine hosts together in three and a half hours without stopping shipping, and a tenth two days later, meets five notification clocks, and learns from a second foothold and two different numbers sent to two authorities.
 source:
-  title: Detection and Incident Response Handbook (release v1.0.0)
-  url: https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.0.0/manuscript/chapters/ch12-triage-investigation-case-management.qmd
+  title: Detection and Incident Response Handbook (release v1.14.0)
+  url: https://github.com/cesarcastrocuba/handbook-detection-response/blob/v1.14.0/manuscript/chapters/ch12-triage-investigation-case-management.qmd
   section: "12.6"
 ---
 # Data theft at a distribution centre
@@ -97,7 +97,7 @@ transfer server was rebuilt behind the supplier access gateway *(handbook 15.2)*
 ## Provenance
 
 The figures come from Sections 2.6, 5.6, 6.3, 8.5, 10.2, 12.1, 12.4, 12.6, 14.5, 15.1, 15.2,
-18.3, 18.4, 18.6 and 22.4 of the *Detection and Incident Response Handbook* v1.0.0; the rest is
+18.3, 18.4, 18.6 and 22.4 of the *Detection and Incident Response Handbook* v1.14.0; the rest is
 listed in `assumptions.yaml`.
 
 ## Related cases in the library
