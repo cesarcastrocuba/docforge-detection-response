@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 968.0 196.0" width="968.0pt" height="196.0pt" role="img">
+<title>Diagram</title>
+<desc>Timeline of the incident in 8 entries.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<line x1="20.0" y1="75.0" x2="948.0" y2="75.0" stroke="#475467" stroke-width="1"/>
+<polygon points="948.0,75.0 940.0,79.0 940.0,71.0" fill="#475467"/>
+<line x1="78.0" y1="82.0" x2="78.0" y2="96.0" stroke="#475467" stroke-width="1"/>
+<line x1="194.0" y1="82.0" x2="194.0" y2="96.0" stroke="#475467" stroke-width="1"/>
+<line x1="310.0" y1="82.0" x2="310.0" y2="96.0" stroke="#475467" stroke-width="1"/>
+<line x1="426.0" y1="82.0" x2="426.0" y2="96.0" stroke="#475467" stroke-width="1"/>
+<line x1="542.0" y1="82.0" x2="542.0" y2="96.0" stroke="#475467" stroke-width="1"/>
+<line x1="658.0" y1="82.0" x2="658.0" y2="96.0" stroke="#475467" stroke-width="1"/>
+<line x1="774.0" y1="82.0" x2="774.0" y2="96.0" stroke="#475467" stroke-width="1"/>
+<line x1="890.0" y1="82.0" x2="890.0" y2="96.0" stroke="#475467" stroke-width="1"/>
+<rect x="22.0" y="20.0" width="460.0" height="22.0" fill="#EAF2FB" stroke="#2B6CB0" stroke-width="1"/>
+<text x="252.0" y="34.4" font-size="9.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Detect</text>
+<rect x="486.0" y="20.0" width="460.0" height="22.0" fill="#FDF2E9" stroke="#B54708" stroke-width="1"/>
+<text x="716.0" y="34.4" font-size="9.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Respond</text>
+<rect x="24.0" y="52.0" width="108.0" height="14.0" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="0"/>
+<text x="78.0" y="62.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#475467">20:14</text>
+<ellipse cx="78.0" cy="75.0" rx="7.0" ry="7.0" fill="#FFFFFF" stroke="#475467" stroke-width="1.5"/>
+<rect x="25.0" y="96.0" width="106.0" height="58.0" rx="6" ry="6" fill="#FFFFFF" stroke="#475467" stroke-width="1"/>
+<text x="78.0" y="112.2" font-size="8.5" text-anchor="middle" fill="#1A202C">A review with hidden</text>
+<text x="78.0" y="122.9" font-size="8.5" text-anchor="middle" fill="#1A202C">instructions is</text>
+<text x="78.0" y="133.5" font-size="8.5" text-anchor="middle" fill="#1A202C">published on a</text>
+<text x="78.0" y="144.1" font-size="8.5" text-anchor="middle" fill="#1A202C">coffee machine</text>
+<rect x="140.0" y="52.0" width="108.0" height="14.0" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="0"/>
+<text x="194.0" y="62.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#475467">07 Jul 05:05</text>
+<ellipse cx="194.0" cy="75.0" rx="7.0" ry="7.0" fill="#FFFFFF" stroke="#475467" stroke-width="1.5"/>
+<rect x="141.0" y="96.0" width="106.0" height="58.0" rx="6" ry="6" fill="#FFFFFF" stroke="#475467" stroke-width="1"/>
+<text x="194.0" y="117.6" font-size="8.5" text-anchor="middle" fill="#1A202C">The assistant first</text>
+<text x="194.0" y="128.2" font-size="8.5" text-anchor="middle" fill="#1A202C">shows the phishing</text>
+<text x="194.0" y="138.8" font-size="8.5" text-anchor="middle" fill="#1A202C">link</text>
+<rect x="256.0" y="52.0" width="108.0" height="14.0" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="0"/>
+<text x="310.0" y="62.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#475467">07 Jul 09:20</text>
+<ellipse cx="310.0" cy="75.0" rx="7.0" ry="7.0" fill="#FFFFFF" stroke="#475467" stroke-width="1.5"/>
+<rect x="257.0" y="96.0" width="106.0" height="58.0" rx="6" ry="6" fill="#FFFFFF" stroke="#475467" stroke-width="1"/>
+<text x="310.0" y="122.9" font-size="8.5" text-anchor="middle" fill="#1A202C">First loyalty</text>
+<text x="310.0" y="133.5" font-size="8.5" text-anchor="middle" fill="#1A202C">account taken over</text>
+<rect x="372.0" y="52.0" width="108.0" height="14.0" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="0"/>
+<text x="426.0" y="62.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#475467">09 Jul 06:10</text>
+<polygon points="426.0,68.0 433.0,75.0 426.0,82.0 419.0,75.0" fill="#FDE2E1" stroke="#B42318" stroke-width="1.5"/>
+<rect x="373.0" y="96.0" width="106.0" height="58.0" rx="6" ry="6" fill="#FFFFFF" stroke="#B42318" stroke-width="1"/>
+<text x="426.0" y="122.9" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#1A202C">Customer service</text>
+<text x="426.0" y="133.5" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#1A202C">reports the link</text>
+<rect x="488.0" y="52.0" width="108.0" height="14.0" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="0"/>
+<text x="542.0" y="62.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#475467">09 Jul 06:55</text>
+<polygon points="542.0,68.0 549.0,75.0 542.0,82.0 535.0,75.0" fill="#FDE2E1" stroke="#B42318" stroke-width="1.5"/>
+<rect x="489.0" y="96.0" width="106.0" height="58.0" rx="6" ry="6" fill="#FFFFFF" stroke="#B42318" stroke-width="1"/>
+<text x="542.0" y="128.2" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#1A202C">Level 2 declared</text>
+<rect x="604.0" y="52.0" width="108.0" height="14.0" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="0"/>
+<text x="658.0" y="62.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#475467">09 Jul 07:05</text>
+<rect x="651.0" y="68.0" width="14.0" height="14.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1.5"/>
+<rect x="605.0" y="96.0" width="106.0" height="58.0" rx="6" ry="6" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1"/>
+<text x="658.0" y="122.9" font-size="8.5" text-anchor="middle" fill="#1A202C">Review retrieval</text>
+<text x="658.0" y="133.5" font-size="8.5" text-anchor="middle" fill="#1A202C">disabled</text>
+<rect x="720.0" y="52.0" width="108.0" height="14.0" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="0"/>
+<text x="774.0" y="62.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#475467">09 Jul 12:30</text>
+<rect x="767.0" y="68.0" width="14.0" height="14.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1.5"/>
+<rect x="721.0" y="96.0" width="106.0" height="58.0" rx="6" ry="6" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1"/>
+<text x="774.0" y="122.9" font-size="8.5" text-anchor="middle" fill="#1A202C">Phishing site taken</text>
+<text x="774.0" y="133.5" font-size="8.5" text-anchor="middle" fill="#1A202C">down</text>
+<rect x="836.0" y="52.0" width="108.0" height="14.0" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="0"/>
+<text x="890.0" y="62.0" font-size="8.0" font-weight="bold" text-anchor="middle" fill="#475467">11 Jul 08:00</text>
+<polygon points="890.0,68.0 897.0,75.0 890.0,82.0 883.0,75.0" fill="#FDE2E1" stroke="#B42318" stroke-width="1.5"/>
+<rect x="837.0" y="96.0" width="106.0" height="58.0" rx="6" ry="6" fill="#FFFFFF" stroke="#B42318" stroke-width="1"/>
+<text x="890.0" y="128.2" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#1A202C">Authority notified</text>
+<g class="diagram-legend">
+<rect x="20.0" y="162.0" width="26.0" height="14.0" fill="#FFFFFF" stroke="#475467" stroke-width="1"/>
+<text x="51.0" y="172.0" font-size="8.0" text-anchor="start" fill="#444444">Event</text>
+<rect x="89.0" y="162.0" width="26.0" height="14.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1"/>
+<text x="120.0" y="172.0" font-size="8.0" text-anchor="start" fill="#444444">Response action</text>
+<rect x="202.0" y="162.0" width="26.0" height="14.0" fill="#FDE2E1" stroke="#B42318" stroke-width="1"/>
+<text x="233.0" y="172.0" font-size="8.0" text-anchor="start" fill="#444444">Milestone</text>
+</g>
+</g>
+</svg>
